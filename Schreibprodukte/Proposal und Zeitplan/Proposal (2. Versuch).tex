@@ -1,0 +1,112 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\title{Proposal für die Bachelor-Arbeit (2. Versuch)}
+\author{Cedric Beyel Djaga Minlam}
+\date{April 2022}
+
+\begin{document}
+
+\maketitle
+
+\section*{Thema der Arbeit: Der Dinic-Algorithmus}
+\vspace{0.5cm}
+Der 1969 von Yefin Dinitz in der UdSSR präsentierte Algorithmus zur Bestimmung eines maximalen Flusses in Flussnetzwerken war der erste stark polynomielle Algorithmus, der für dieses Problem gefunden wurde. Dennoch wurde er wegen des eisernen Vorhangs erst 1974 von Shimon Even und Alon Itai entdeckt und in der westlichen Hemisphäre popularisiert. Dass es bei der Übersetzung zu einem Fehler kam und der Algorithmus fortan als "Dinic's Algorithmus" bekannt wurde, tat der Popularität keinen Abbruch.
+
+\subsubsection*{Das Problem und der Algorithmus}
+Ich bin dem Max-Flow-Problem bereits in mehreren Vorlesungen begegnet, nicht nur in Optimierung B, sondern auch in "Datenstrukturen und Algorithmen" und in "Berechenbarkeit und Komplexität".
+Ein klares Zeichen dafür, dass das Problem an sich schnell erklärt ist, aber zahlreiche Ansatzpunkte liefert.
+Dadurch, dass das Konzept von Kapazitäten und der Frage nach dem optimalen Nutzen dieser Kapazitäten so allgemein ist, kann es auch in den verschiedensten Bereichen zur Anwendung kommen, von dem offensichtlichsten Bereich, der Infrastruktur, bis hin zum eher abstrakten Berechnen von maximalen Matchings in bipartiten Graphen (welches für sich sehr viele Anwendungen besitzt).
+Darüberhinaus können auch kompliziertere Flussnetzwerkprobleme wie das Berechnen von b-Flows auf das Lösen eines oder mehrerer Max-Flow-Instanzen reduziert werden.
+Klar ist, dass daher das stark polynomielle Finden maximaler Flüsse enorm bedeutend ist.
+
+Der Dinic-Algorithmus nutzt zur Reduktion der Laufzeit die übliche Waffe von schnellen Algorithmen: Das Erstellen und Instandhalten einer geeigneten Datenstruktur.
+In diesem Fall handelt es sich neben dem Residualgraphen um einen Levelgraphen, der zwar mehrfach aufs Neue erstellt, aber geschickt auf das Nötigste reduziert wird.
+So kann ein sogenannter blockierender Fluss anders als Vorgänger-Algorithmen in jedem Iterationsschritt den existierenden Fluss nicht nur um \emph{einen} kürzesten Pfad erhöhen, sondern gewissermaßen um \emph{so viele kürzeste Pfade wie nur möglich}.
+
+Der Nachteil des Erstellens und Instandhalten einer jeden Datenstruktur ist, dass diese zwar in der Regel Iterationsschritte spart, aber dafür mehr Rechenaufwand pro Schritt bedeutet.
+Es ist eine Sache rechnerisch im allgemeinen Fall eine kurze Laufzeit zu besitzen, aber am Ende ist das Ziel aller Algorithmen angewendet zu werden auf bestimmte Problemstellungen, bei denen jeweils nur bestimmte Arten von Instanzen vorkommen.
+Daher muss zusätzlich zur theoretischen Analyse der allgemeinen Laufzeit auch verglichen werden, ob sich der erhöhte Rechenaufwand in bestimmten Anwendungen tatsächlich lohnt.
+
+\subsubsection*{Der Plan}
+
+So komme ich zu meinem Vorhaben für meine Qualifikationsarbeit:
+In einem großen ersten Teil soll der Dinic-Algorithmus von allen Seiten durchleuchtet werden.
+Beginnend mit der Beschreibung der Umsetzung, werden Residualgraph und das Erstellen und "Zurechtschneiden" des Levelgraphens erklärt, sowie das Finden von blockierenden Flüssen in einem Zusammenspiel von Breiten- und Tiefensuche.
+Daraufhin muss noch der Beweis über die Korrektheit des Algorithmus erfolgen, wobei die grobe Idee des Satzes von Ford-Fulkerson aufgegriffen wird.
+Es folgt ein Beweis der Laufzeit, indem die zwei Schleifenebenen des Algorithmus jeweils untersucht und gezeigt wird, wie effektiv der Algorithmus arbeitet.
+Dann wird der Fokus auf spätere Anpassungen und deren Auswirkungen auf Laufzeit gerichtet werden, insbesondere soll dabei klar werden, welchen Teil des Algorithmus sie verbessern und wieso es sich tatsächlich um eine Verbesserung handelt.
+Zuletzt kommen dann noch Überlegungen über die möglichen Schwachstellen des Algorithmus, die schließlich überleiten zur Rechenstudie, welche den zweiten Hauptteil der Arbeit bilden soll.
+
+In der Rechenstudie wird also der Algorithmus von Dinitz mit anderen Algorithmen verglichen, mindestens mit einer selbstgeschriebenen Implementierung des Edmonds-Karp-Algorithmus, sowie einer möglichst simplen Umsetzung der Ford-Fulkerson-Methode.
+Denkbar sind auch vielleicht ganz andere Ansätze, aber da kann ich den ggf. notwendigen Aufwand und die Kandidaten noch gar nicht einschätzen.
+Um vollständig nachvollziehen zu können, wie, wann und warum ein Algorithmus schneller ist als ein anderer, soll die Rechenstudie jeweils an einer statistisch relevanten Anzahl an Graphen einer gewissen Kategorie durchgeführt werden.
+Dabei sollen die verschiedenen Kategorien möglichst auf verschiedene Anwendungsfälle zugeschnitten werden (bipartites Matching, Chip-Design, besonders dünn-/vollbesetzte Matrizen, etc...), wobei dann auch auf einem Graphen aufgetragen werden soll, wie die Algorithmen bei steigender Graphgröße arbeiten.
+Mithilfe der großen Zahl an Durchführungen sollen dann Aussagen für die verschiedene Graph-Kategorien getroffen werden, in der Hoffnung, dass sich rausstellt, dass sich der Dinic-Algorithmus im Vergleich zu seinen Alternativen in bestimmten Fällen besonders lohnt oder eben nicht.
+Dies soll dann in einer Erklärung/Interpretation der Ergebnisse als Auswertung des Arbeit fungieren, mit einem Ausblick in welche Richtung die Welt der Max-Flow-Algorithmen noch entwickeln kann.
+Ich gedenke möglichst viel der Algorithmen selbst zu programmieren, werde aber für die Umsetzung der Graphfunktionen (Nachbarnfinden, Eigenschaften abrufen, etc.) eine Bibliothek nutzen.
+
+\subsubsection*{Große Arbeitsschritte, die oben nur impliziert wurden}
+Es gibt einige Schritte die mir beim Verfassen des Proposals aufgefallen sind, die zentral für die Durchführung der Bachelorarbeit sind, aber nicht explizit oben genannt sind, wie z.B. das Verfassen der verschiedenen Beweise.
+\begin{itemize}
+    \item Sammeln von weiterer relevanter Literatur zu Max-Flow-Algorithmen, insbesondere Finden der Übersetzung des 4-seitigen russischen Originaldokument
+    \item Recherche der "aktuellen Marktlage" der Max-Flow-Algorithmen
+    \item Recherche zum Vergleichen von Programmlaufzeiten
+    \item Recherche: Wie sieht eine klassische Max-Flow-Instanz bei der Chiperstellung aus? Wie bei anderen Use-Cases?
+    \item Wählen einer Graphenbibliothek, die flexibel genug ist, um vergleichbare Ergebnisse für die benötigten unterschiedlichen Zugriffsarten zu ermöglichen
+\end{itemize}
+
+\vspace{1cm}
+
+\subsubsection*{Erster Entwurf einer Gliederung}
+
+\begin{enumerate}
+\item Einführung
+    \begin{itemize}
+        \item Thematische Einleitung (2 Seiten)
+        \begin{itemize}
+            \item Vorstellung des Themas und dessen Relevanz
+            \item Überblick über den "Ablauf"
+            \item Ziel der Arbeit
+        \end{itemize}
+        \item Problemdefinition, sowie Definition der relevanten Begriffe wie Residualgraph, Levelgraph, etc... (2 Seiten)
+        \item kurze Historie des Problems und Vorstellung der "Vorgänger"-Ansätze: Ford-Fulkerson-Methode und Edmons-Karp-Algorithmus (5 Seiten)
+    \end{itemize}
+
+\item Der Dinic-Algorithmus
+    \begin{itemize}
+        \item Entstehungsgeschichte und Popularisierung (2 Seiten)
+        \item Konzept und Grundidee, Ansatz mit Levelgraphen und blockierenden Flüssen (2 Seiten)
+        \item Konkrete Umsetzung mit Erklärung, Pseudo-Code (1 Seite)
+        \item Beweis der Korrektheit (1 Seite)
+        \item Laufzeit, inkl. Beweis (3 Seiten)
+        \item spätere Anpassungen und deren Auswirkungen (4 Seiten)
+        \item Erklärung von Schwachstellen des Dinic-Algorithmus (2 Seiten)
+    \end{itemize}
+
+\item Rechenstudie
+    \begin{itemize}
+        \item Erklärung der Absicht in diesem Teil (1 Seite)
+        \item Beschreibung des Vorgehens
+        \begin{itemize}
+            \item Erklärung der Graphkategorien (1 Seite)
+            \item Implementierung der teil-randomisierten Grapherstellung (1 Seite)
+            \item Vorstellung der Implementierungen von Ford-Fulkerson-Methode, Edmos-Karp-Alg und Dinic-Alg, mit kurzer Begründung (2 Seiten)
+            \item Beschreibung des Vergleichs bei der Algorithmenanwendung insbesondere Laufzeitberechnung (2 Seiten)
+        \end{itemize}
+        \item Hypothese, wie die Algorithmen jeweils abschneiden (2 Seiten)
+        \item Zusammenfassung der Ergebnisse (3 Seiten)
+    \end{itemize}
+
+\item Auswertung des Vergleichs
+    \begin{itemize}
+        \item Vergleich der Ergebnisse mit Hypothese (2 Seiten)
+        \item Einordnen der Ergebnisse: Probleme mit Umsetzung und wie gut sind die Graphkategorien repräsentiert/repräsentierbar? (2 Seiten)
+        \item Erklärung der verschiedenen Ergebnisse in den verschiedenen Kategorien, im Bezug auf das Konzept des Algorithmus (3 Seiten)
+        \item Interpretation der Ergebnisse für verschiedene Anwendungen (4 Seiten)
+        \item Ausblick und Vergleich mit anderen Algorithmen "auf dem Markt", vielleicht einen Ausblick auf künftige Entwicklung wagen (5 Seiten)
+    \end{itemize}
+\end{enumerate}
+Damit käme man aktuell auf etwas mehr als 50 Seiten Text, es wurden jedoch die Abschnittslängen jeweils sehr großzügig abgeschätzt.
+
+\end{document}

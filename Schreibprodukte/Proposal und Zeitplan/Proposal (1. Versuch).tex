@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\title{Proposal für die Bachelor-Arbeit}
+\author{Cedric Beyel Djaga Minlam}
+\date{März 2022}
+
+\begin{document}
+
+\maketitle
+
+\section*{Thema der Arbeit: Der Dinic-Algorithmus}
+\vspace{1.5cm}
+\subsection*{Einführung}
+\begin{itemize}
+    \item Thematische Einleitung mit einem Überblick über den "Ablauf" in der Arbeit, sowie ggf. das Ziel
+    \item Problemdefinition, sowie Definition der relevanten Begriffe wie Residualgraph, Levelgraph, etc... \textit {(Frage: Wie sehr sollte man englische Begriffe wie "blocking flow" übersetzen?)}
+    \item kurze Historie des Problems sowie Vorstellung der "Vorgänger"-Ansätze Ford-Fulkerson-Methode und Edmons-Karp-Algorithmus
+\end{itemize}
+
+\subsection*{Der Dinic-Algorithmus}
+\begin{itemize}
+    \item Entstehungsgeschichte und Popularisierung
+    \item Konzept und Grundidee, Ansatz mit Levelgraphen und blockierenden Flüssen, vielleicht noch Anpassungen die später dazukamen
+    \item Konkrete Umsetzung mit Erklärung, Pseudo-Code, der Breiten- und Tiefensuche als Schritte nennt, und z.B. insbesondere Erstellung von Levelgraphen und Finden von blockierenden Flüssen erklärt 
+    \item Kurze (!) Herleitung der worst-case-Laufzeit
+\end{itemize}
+
+\subsection*{Der Vergleich mit den früheren Ansätzen}
+\begin{itemize}
+    \item Erklärung der Absicht des Abschnitts, Vorstellung der grobe Idee: Vergleich der Dinic-Alg. mit Ford-Fulkerson-Methode und Edmonds-Karp-Alg. anhand von verschiedenen Kategorien von Graphen, Vergleich im Plot der durchschnittlichen Laufzeiten über der Anzahl Knoten
+    \item Beschreibung des Vorgehens
+    \begin{itemize}
+        \item Erklärung der Graphkategorien, aktuelle Kandidaten
+        \begin{itemize}
+            \item bipartite Graphen, die eine Hälfte verbunden mit Quelle, die andere mit Senke, Kapazität konstant
+            \item Graphen mit besonders vielen Kanten, (stark? wenig?) gestreute Kapazitäten?
+            \item Graphen mit besonders vielen unterschiedlich langen s-t-Pfaden (noch unklar, wie das konkret aussieht)
+            \item komplett zufällige Graphen
+            \item ... \textit {Frage: noch mehr? Wie sehr lohnt es sich bei den Kapazitäten zu variieren? Lohnt es sich einen Unterschied zwischen gerichteten oder ungerichteten Graphen zu machen?}
+        \end{itemize}
+        \item Implementierung der teil-randomisierten Grapherstellung \textit {Frage: Wie genau werden konkrete selbst geschriebene Java-Programme eingebunden? Sind es "nur" Anhänge, die im Hauptteil genau beschrieben werden?}
+        \item Gewählte Implementierungen von Ford-Fulkerson-Methode, Edmos-Karp-Alg und Dinic-Alg, mit kurzer Begründung
+        \item Beschreibung des Vergleichs bei der Algorithmenanwendung insbesondere Laufzeitberechnung \textit {Frage: Ist es doch sinnvoller Zeit als Rechenschritte zu messen? Schritte zählen (mein Favorit) wäre allgemeiner und reproduzierbarer, ist aber sicher deutlich aufwändiger, oder?}
+    \end{itemize}
+    \item Hypothese, spontane Einschätzung: Dinic ist besonders viel effektiver bei Graphen, in denen es viele gleichlange disjunkte s-t-Pfade gibt, bei den Graphen mit "besonders vielen unterschiedlich langen s-t-Pfaden ist der Unterschied nicht so groß.
+    \item Zusammenfassung der Ergebnisse \textit {Frage: Wie genau sollten die Ergebnisse festgehalten werden?}
+\end{itemize}
+
+\subsection*{Auswertung des Vergleichs}
+\begin{itemize}
+    \item Vergleich der Ergebnisse mit Hypothese
+    \item Einordnen der Ergebnisse: Probleme mit Umsetzung und wie gut sind die Graphkategorien repräsentiert/repräsentierbar?
+    \item Erklärung der verschiedenen Ergebnisse in den verschiedenen Kategorien, im Bezug auf das Konzept des Algorithmus
+    \item Interpretation der Ergebnisse für verschiedene Anwendungen
+    \item Ausblick und ganz grober Vergleich mit anderen Algorithmen, die inzwischen entwickelt wurden
+\end{itemize}
+\end{document}
