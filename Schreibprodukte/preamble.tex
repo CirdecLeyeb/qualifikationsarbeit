@@ -51,8 +51,6 @@
 \newcommand{\Q}{\ensuremath{\mathbb{Q}}}
 
 
-\usepackage{subfiles} % Best loaded last in the preamble
-
 %\title{Der Dinic-Algorithmus}
 %\subtitle{Der bekannteste Algorithmus Max-Flow-Probleme}
 %\author{Cedric Beyel Djaga Minlam}
@@ -61,7 +59,7 @@
 %nicht einrücken nach Absatz
 \setlength{\parindent}{0pt}
 
-% ================= Footnotes =================
+% ================= Footnotes und Zitate =================
 
 \bibliographystyle{apalike}
 \usepackage{chngcntr}
@@ -89,3 +87,11 @@
 % =============== Package Einstellungen & Sonstiges =============== 
 %Besondere Trennungen, die LaTeX nicht erkennt, können hier eingestellt werden
 \hyphenation{De-zi-mal-tren-nung}
+
+
+\usepackage{subfiles} % Best loaded last in the preamble
+\ifSubfilesClassLoaded{%Damit Zitate auch in den subfiles funktionieren
+	\AtEndDocument{
+		\bibliography{../Literatur}
+	}
+}{}

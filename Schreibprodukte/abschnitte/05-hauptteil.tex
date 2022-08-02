@@ -3,7 +3,7 @@
 \begin{document}
 
 \chapter{Grundlagen}
-\label{sec:grundlagen}
+\label{ch:grundlagen}
 
 \section{Frühere Ansätze}
 \label{sec:fruheransatze}
@@ -12,29 +12,137 @@ Ford und Fulkerson bringen die Idee von Residualgraphen rein, augmentierender Pf
 
 Arbeit von Edmonds und Karp erklären, die jedoch den originalen Algorithmus nur im Nachhinein geprägt hat.
 
-\section{Konzept des Dinic-Algorithmus}
-\label{sec:konzept}
 
-Idee
+\section{Konzept des ursprünglichen Dinic-Algorithmus}
+\label{sec:konzept_ursprunglich_DA}
+
+Gedankengang:
 \begin{itemize}
-	\item Kapazitäten
-	\item Flüsse
-	\item zulässige Flüsse
-	\item Residualgraphen
-	\item Levelgraph
-	\item Augmentierende Pfade
+	\item den reduzierten Levelgraphen aus dem Residualgraphen mit zwei gegenläufigen BFSen erstellen
+	\item Finden von augmentierenden Pfaden
+	\item Bereinigung des Levelgraphens (durch rekursives Links-/Rechtslöschen)
+	\item Wieso ist die Bereinigung ideal? (Hinweis: ideal = Nach jeder Iteration ist die Datenstruktur genau so, als wäre sie im letzten Schritt neu erstellt worden)
 \end{itemize}
 
+\paragraph*{PSEUDO-Code}
+bestehend aus Pfad-Finden-Und-Augmentieren, Linkslöschen, Rechtslöschen und der Hauptschleife.
+
+Achtung: Im folgenden wird mit "`Phase"' die äußere Schleife bezeichnet, in der in mehreren "`Iterationen"' augmentierende Pfade einer bestimmten Länge ermittelt werden. 
+
+\section{Korrektheit und Laufzeit des ursprünglichen Dinic-Algorithmus}
+\label{sec:korrektheit_ursprunglich_DA}
+
+\paragraph*{Satz} Die Bereinigung ist ideal, genauer gesagt: Besteht der Levelgraph nach jeder Iteration genau aus der Vereinigung aller kürzesten Pfade im Residualgraphen (bzgl. des augmentierten Flusses).
+
+Der "`frisch"' erstellte Levelgraph ist nach Konstruktion die Vereinigung aller kürzesten Pfade im Residualgraphen. Den Rest zeigt man mit Argumentierung über den Bereinigungsvorgang und die Veränderungen im Residualgraphen auf "`Vor-"' und "`Rückwärtskanten"' bezüglich des Levelgraphen.
+
+\paragraph*{Folgerung} Wenn im Levelgraphen für Länge $\ell$ kein augmentierender Pfad mehr existiert, gibt es im Residualgraphen auch keinen augmentierenden Pfad mit Länge $\ell$ oder weniger mehr.
+
+simple Schlussfolgerung aus vorherigen Satz. Im nächsten Schritt folgt daraus auch, dass der DA wie oben beschrieben terminiert und daher korrekt ist. (Die wichtigen Aussagen über den Zusammenhang von augmentierenden Pfaden und Maximalität von Flüssen werden im Teil~\ref{sec:fruheransatze} bei der Diskussion über die Ford-Fulkerson-Methode behandelt)
+
+\subsubsection*{Laufzeit}
+Im Algorithmus wird in der Phase mit dem Levelgraphen der Länge $\ell$ in jeder Iteration ein Pfad in $O(\ell)$ gefunden und augmentiert und in $O(|V|)$ wird der Graph bereinigt.
+
+Da in jeder Iteration mindestens eine Kante voll ausgeschöpft und damit aus dem Graphen entnommen wird, kann es in einer Phase maximal $O(|E|)$ Iterationen geben.
+
+Die Erstellung des Levelgraphen ist dabei mit einer Laufzeit von $O(|V| + |E|)$ neben den $O(|V|\cdot|E|$ anderen Operationen pro Phase vernachlässigbar.
+
+Weil es keinen augmentierenden Pfad geben kann, der länger ist als $|V|$, kann es maximal $O(|V|)$ Phasen geben. 
+
+Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $O(|V|^2\cdot |E|)$. 
+
+In Abschnitt~\ref{sec:schwachstellen} befindet sich dann ein Beispiel, bei der Laufzeit tatsächlich $O(|V|^2\cdot |E|)$ beträgt, da es sich um eine harte Grenze handelt.
 
 
-\section{Beispielkapitel No. 2}
-\label{sec:grundlagen2}
-\Blindtext
+
+\section{Anpassungen des DA durch Even und Itai}
+\label{sec:anpassungen_DA_Even_Itai}
+
+
+Gedankengang:
+\begin{itemize}
+	\item Ziel ist es nicht mehr eine ideale Datenstruktur zu haben und zu Erstellen, sondern den Kernnutzen von Levelgraphens zu nutzen: Blockierende Flüsse
+	\item Anforderungen an den Levelgraph: muss nur noch alle kürzesten Pfade \textit{enthalten}
+	\item Bei der Erstellung spart man sich somit die "`Rückwärts-BFS"', um den Graph zu reduzieren
+	\item Statt den Levelgraph aufwändig zu bereinigen, werden neue augmentierende Pfade per Tiefensuche gefunden, wobei "`Sackgassen"' beim Durchlaufen entfernt werden
+	\item weitere Tricks, die wahrscheinlich von der Arbeitsweise moderner Programmiersprachen beeinflusst sind [!!Prüfen!!]:
+	\begin{itemize}
+		\item Statt jedes mal den Residualfluss neu zu berechnen, akkumuliert man die blockierenden Flüsse und addiert alles am Ende der Phase
+		\item Statt Kanten zu entfernen, werden sie lediglich "`markiert"'
+		\item Der Levelgraph wird nicht tatsächlich erstellt, sondern durch "`Level-Markierungen"' simuliert
+	\end{itemize}	 
+\end{itemize}
+
+\paragraph*{PSEUDO-Code}
+bestehend aus BFS-für-Levelgraphen, DFS-zum-Augm-Pfad-Finden und der Hauptschleife.
+
+\textit{- Man sollte hierbei aufpassen, dass Interpretationen von einzelnen Elementen aus Abschnitt~\ref{sec:fruheransatze}, die von Even und Itai geändert wurden nicht zu Missverständnissen führen. Es wäre bestimmt auch möglich, die Struktur fürs bessere Verständnis an die Originalversion anzupassen und alle programmiertechnisch relevanten Teile in einen eigenen Abschnitt "`Implementation"'. Da könnte nämlich auch noch mehr darauf eingegangen werden, inwiefern man die komplexen Strukturen auf sinnvolle programmierbare Konstrukte reduziert.}
 
 
 
-\ifSubfilesClassLoaded{
-	\bibliography{../Literatur}
-}{}
+\section{Korrektheit und Laufzeit des DA durch Even und Itai}
+\label{sec:korrektheit_DA_Even_Itai}
+
+\paragraph*{Behauptung} Am Ende jeder Phase bildet die Summe der augmentierenden Flüsse einen blockierenden Fluss im Levelgraphen.
+
+Schlanker Beweis über das Vorkommen von nicht-markierten Kanten im Levelgraphen. 
+
+Folgerung: Da ein blockierender Fluss im Levelgraphen insbesondere bedeutet, dass kein Pfad von Quelle zur Senke existiert, folgt die Korrektheit des Algorithmus mit den gleichen Argumenten, wie in Abschnitt~\ref{sec:fruheransatze}.
+
+Es wäre auch ein anderer Beweis möglich, der von Even und Itai genannt wird: Dabei wird stattdessen direkt aus 
+
+
+\subsubsection*{Laufzeit}
+
+In jeder Iteration werden auf dem Levelgraphen maximal $\ell$ Schritte vorgenommen, bis entweder eine Sackgasse erreicht wird oder $t$. In beiden Fällen wird eine Kante entfernt, weshalb dabei pro Phase maximal $O(\ell \cdot |E|)=O(|V| \cdot |E|)$ benötigt werden.
+
+Die Erstellung des Levelgraphens ist wieder vernachlässigbar und so erhält man aus den exakt gleichen Gründen, wie in Abschnitt~\ref{sec:fruheransatze} eine Maximallaufzeit von $O(|V|^2\cdot |E|)$.
+
+
+\section{Weitere Entwicklung}
+\label{sec:weitere_entwicklung}
+
+\textit{- Hier fehlt noch ein wenig Konkretes, da die komplizierteren Algorithmen \dots kompliziert sind}
+
+
+Erwähnung, dass Laufzeit für Spezialfälle besonders niedrig gesetzt werden kann, mit Beispielen (am besten Beispiele, die vielleicht auch bei der Rechenstudie betrachtet werden, wie z.B. $O(|V|^{5/2})$ für bipartites Matching)
+
+Erklärung des Preflow-Push-Ansatzes (bekannt durch Karzanov), ggf. mit einem groben Pseudo-Code, als Vertiefung des Ansatzes über blockierende Flüsse, wobei der Residualgraph verworfen wird.
+
+Der Schritt der darüberhinaus geht, ist dann der Push-Relabel-Ansatz, der Preflows und Push-Operationen ähnlich denen von Karzanov nutzt [=Zitat (noch nicht in TeX eingerichtet)]. Für diesen Ansatz wurde in einer optimierten Version letzten Endes (2012!) eine allgemeine maximale Laufzeit von $O(|V| \cdot |E|)$ nachgewiesen. Dabei sollte erwähnt werden, dass hinter den Laufzeitoptimierungen schwere Datenstrukturen hängen.
+
+
+
+
+\section{Schwachstellen des DA}
+\label{sec:schwachstellen}
+
+Sollte sich ergeben, sobald das Negativ-Beispiel im Detail untersucht werden kann. Quelle mit Beispiel liegt auch schon vor.
+
+\paragraph*{Vorstellung:} Vorstellen des Negativ-Beispiels mit Laufzeit in $O(|V|^2\cdot |E|)$, nachweisen, dass Laufzeit tatsächlich sogar in $\Theta(|V|^2\cdot |E|)$ ist und erklären, welcher Teil des Algorithmus besonders aufwändig ist, bzw welche Operationen besonders oft durchgeführt werden müssen.
+
+\newpage
+
+\section*{Alternative Gliederung der Grundlagen (des Hauptteils?)}
+
+\renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}}
+
+\begin{enumerate}
+	\item Frühere Ansätze
+	\item Dinic-Algorithmus in der Originalform
+	\begin{enumerate}
+		\item Konzept
+		\item Korrektheit und Laufzeit
+	\end{enumerate}
+	\item Dinic-Algorithmus von Even und Itai
+	\begin{enumerate}
+		\item Änderungen gegenüber dem Original
+		\item Korrektheit und Laufzeit \textit{(in diesem Fall mit dem eigenen Beweis)}
+	\end{enumerate}
+	\item (Implementierung)
+	\item Schwachstellen des DA
+	\item Weitere Entwicklung
+\end{enumerate}
+
 
 \end{document}
