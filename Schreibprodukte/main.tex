@@ -1,0 +1,86 @@
+\documentclass[paper=a4,fontsize=12pt]{scrreprt}
+
+\include{preamble}
+
+% ================= Dokumentbeginn ================
+\begin{document}
+
+%Seiten ohne Kopf- und Fußzeile sowie Seitenzahl
+\pagestyle{empty}
+
+%Einfügen des Deckblatts als PDF
+\includepdf{abschnitte/01-Deckblatt} %Änderungen in abgelegten Word-Dateien vornehmen
+\includepdf{abschnitte/01-Titelblatt}
+
+%Leere Seite vor dem Vorwort
+\newpage 
+\thispagestyle{empty}
+\quad
+\addtocounter{page}{-1}
+\newpage
+
+%Vorwort
+\subfile{abschnitte/02-vorwort}
+
+\pagenumbering{Roman}
+
+\cleardoubleoddpage
+
+% pagestyle für gesamtes Dokument aktivieren
+%\pagestyle{fancy}
+\pagestyle{plain}
+
+%Inhaltsverzeichnis
+\addtocontents{toc}{\protect\thispagestyle{fancy}} %Kopfzeile 
+\tableofcontents
+\addcontentsline{toc}{chapter}{\mdseries\textsc{Inhaltsverzeichnis}}
+\clearpage
+
+%Abbildungsverzeichnis 
+\addtocontents{lof}{\protect\thispagestyle{fancy}}
+\listoffigures
+\addcontentsline{toc}{chapter}{\mdseries\textsc{\listfigurename}}
+\clearpage
+
+%Tabellenverzeichnis
+\addtocontents{lot}{\protect\thispagestyle{fancy}}
+\listoftables
+\addcontentsline{toc}{chapter}{\mdseries\textsc{\listtablename}}
+\clearpage
+
+%Abkürzungsverzeichnis
+\subfile{abschnitte/03-abkuerzungen}
+
+\clearpage
+
+\pagenumbering{arabic}
+
+%Einfügen der einzelnen Chapter
+
+\subfile{abschnitte/04-einfuehrung}
+
+\subfile{abschnitte/05-hauptteil}
+
+\subfile{abschnitte/06-rechenstudie}
+
+\subfile{abschnitte/07-auswertung}
+
+% =================== Anhang =========================
+\includepdf{abschnitte/08-Anhang}
+
+%Seitenanzahl in A-1, A-2 etc.
+\renewcommand*{\thepage}{A-\arabic{page}}
+
+%Literaturverzeichnis
+
+\bibliography{Literatur} %Einfach die abgelegte Citavi-Datei (Literatur.bib) mit euren verwendeten Quellen überschreiben und ~2 mal mit BibTex ausführen
+\addcontentsline{toc}{chapter}{Literaturverzeichnis}
+
+
+%Quellenverzeichnis
+
+\chapter*{Quellenverzeichnis}
+\markboth{Quellenverzeichnis}{}
+\addcontentsline{toc}{chapter}{Quellenverzeichnis}
+
+\end{document}

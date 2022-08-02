@@ -1,0 +1,91 @@
+
+
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+
+% Dokumentinformationen
+\usepackage[
+	pdftitle={Titel der Abschlussarbeit},
+	pdfsubject={},
+	pdfauthor={Euer Name},
+	pdfkeywords={},	
+	%Links nicht einrahmen
+	hidelinks
+]{hyperref}
+%Erweiterung bis auf Ebene 5 in Unterkapitel (falls mehr benötigt werden, Zahl erhöhen)
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+% Layout
+\usepackage[left= 2.5cm,right = 2cm, bottom = 4 cm]{geometry}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{acronym}
+
+% Umlaute in der Datei erlauben, auf Deutsch umstellen
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[english, ngerman]{babel}
+
+% Mathesymbole und Ähnliches
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{stmaryrd}
+
+% Blindtext, Grafiken und PDFs einfügen
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{blindtext}
+
+% Abbildungen
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc}
+
+% Reelle, Natürliche, Ganze, Rationale Zahlen
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+
+
+\usepackage{subfiles} % Best loaded last in the preamble
+
+%\title{Der Dinic-Algorithmus}
+%\subtitle{Der bekannteste Algorithmus Max-Flow-Probleme}
+%\author{Cedric Beyel Djaga Minlam}
+%\date{ }
+
+%nicht einrücken nach Absatz
+\setlength{\parindent}{0pt}
+
+% ================= Footnotes =================
+
+\bibliographystyle{apalike}
+\usepackage{chngcntr}
+%\counterwithout{footnote}{chapter} 
+
+% ================= Kopf- und Fußzeile =================
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{ \markboth{#1}{} }
+
+\fancyhead{}
+\fancyhead[LE, RO]{\thepage}%Nur für Buchdruck erforderlich, dann twoside in Zeile 3 hinzufügen
+\fancyhead[LO, RE]{\leftmark}
+
+\fancypagestyle{plain}{
+  \fancyhf{}%
+  \fancyhead[LE, RO]{\thepage}
+  \fancyhead[LO, RE]{\leftmark}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% =============== Package Einstellungen & Sonstiges =============== 
+%Besondere Trennungen, die LaTeX nicht erkennt, können hier eingestellt werden
+\hyphenation{De-zi-mal-tren-nung}

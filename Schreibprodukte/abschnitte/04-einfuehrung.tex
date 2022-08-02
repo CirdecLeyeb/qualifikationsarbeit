@@ -1,0 +1,100 @@
+\documentclass[../main.tex]{subfiles}
+\graphicspath{{\subfix{../figs/}}}
+
+\begin{document}
+
+\chapter{Einführung}
+\label{sec:einfuehrung}
+
+
+\section{Thematische Einleitung}
+\label{sec:thema_einleitung}
+
+Der 1969 von Yefin Dinitz in der UdSSR präsentierte Algorithmus zur Bestimmung eines maximalen Flusses in Flussnetzwerken war der erste stark polynomielle Algorithmus, der für dieses Problem gefunden wurde. Dennoch wurde er wegen des eisernen Vorhangs erst 1974 von Shimon Even und Alon Itai entdeckt und in der westlichen Hemisphäre popularisiert. Dass es bei der Übersetzung zu einem Fehler kam und der Algorithmus fortan als "Dinic's Algorithmus" bekannt wurde, tat der Popularität keinen Abbruch.
+
+\subsubsection*{Das Problem und der Algorithmus}
+Ich bin dem Max-Flow-Problem bereits in mehreren Vorlesungen begegnet, nicht nur in Optimierung B, sondern auch in "Datenstrukturen und Algorithmen" und in "Berechenbarkeit und Komplexität".
+Ein klares Zeichen dafür, dass das Problem an sich schnell erklärt ist, aber zahlreiche Ansatzpunkte liefert.
+Dadurch, dass das Konzept von Kapazitäten und der Frage nach dem optimalen Nutzen dieser Kapazitäten so allgemein ist, kann es auch in den verschiedensten Bereichen zur Anwendung kommen, von dem offensichtlichsten Bereich, der Infrastruktur, bis hin zum eher abstrakten Berechnen von maximalen Matchings in bipartiten Graphen (welches für sich sehr viele Anwendungen besitzt).
+Darüberhinaus können auch kompliziertere Flussnetzwerkprobleme wie das Berechnen von b-Flows auf das Lösen eines oder mehrerer Max-Flow-Instanzen reduziert werden.
+Klar ist, dass daher das stark polynomielle Finden maximaler Flüsse enorm bedeutend ist.
+
+Der Dinic-Algorithmus nutzt zur Reduktion der Laufzeit die übliche Waffe von schnellen Algorithmen: Das Erstellen und Instandhalten einer geeigneten Datenstruktur.
+In diesem Fall handelt es sich neben dem Residualgraphen um einen Levelgraphen, der zwar mehrfach aufs Neue erstellt, aber geschickt auf das Nötigste reduziert wird.
+So kann ein sogenannter blockierender Fluss anders als Vorgänger-Algorithmen in jedem Iterationsschritt den existierenden Fluss nicht nur um \emph{einen} kürzesten Pfad erhöhen, sondern gewissermaßen um \emph{so viele kürzeste Pfade wie nur möglich}.
+
+Der Nachteil des Erstellens und Instandhalten einer jeden Datenstruktur ist, dass diese zwar in der Regel Iterationsschritte spart, aber dafür mehr Rechenaufwand pro Schritt bedeutet.
+Es ist eine Sache rechnerisch im allgemeinen Fall eine kurze Laufzeit zu besitzen, aber am Ende ist das Ziel aller Algorithmen angewendet zu werden auf bestimmte Problemstellungen, bei denen jeweils nur bestimmte Arten von Instanzen vorkommen.
+Daher muss zusätzlich zur theoretischen Analyse der allgemeinen Laufzeit auch verglichen werden, ob sich der erhöhte Rechenaufwand in bestimmten Anwendungen tatsächlich lohnt. \footnote{\cite{K.Beucke.2007}}
+
+
+\subsubsection*{Der Plan}
+
+So komme ich zu meinem Vorhaben für meine Qualifikationsarbeit:
+In einem großen ersten Teil soll der Dinic-Algorithmus von allen Seiten durchleuchtet werden.
+Beginnend mit der Beschreibung der Umsetzung, werden Residualgraph und das Erstellen und "Zurechtschneiden" des Levelgraphens erklärt, sowie das Finden von blockierenden Flüssen in einem Zusammenspiel von Breiten- und Tiefensuche.
+Daraufhin muss noch der Beweis über die Korrektheit des Algorithmus erfolgen, wobei die grobe Idee des Satzes von Ford-Fulkerson aufgegriffen wird.
+Es folgt ein Beweis der Laufzeit, indem die zwei Schleifenebenen des Algorithmus jeweils untersucht und gezeigt wird, wie effektiv der Algorithmus arbeitet.
+Dann wird der Fokus auf spätere Anpassungen und deren Auswirkungen auf Laufzeit gerichtet werden, insbesondere soll dabei klar werden, welchen Teil des Algorithmus sie verbessern und wieso es sich tatsächlich um eine Verbesserung handelt.
+Zuletzt kommen dann noch Überlegungen über die möglichen Schwachstellen des Algorithmus, die schließlich überleiten zur Rechenstudie, welche den zweiten Hauptteil der Arbeit bilden soll.
+
+In der Rechenstudie wird also der Algorithmus von Dinitz mit anderen Algorithmen verglichen, mindestens mit einer selbstgeschriebenen Implementierung des Edmonds-Karp-Algorithmus, sowie einer möglichst simplen Umsetzung der Ford-Fulkerson-Methode.
+Denkbar sind auch vielleicht ganz andere Ansätze, aber da kann ich den ggf. notwendigen Aufwand und die Kandidaten noch gar nicht einschätzen.
+Um vollständig nachvollziehen zu können, wie, wann und warum ein Algorithmus schneller ist als ein anderer, soll die Rechenstudie jeweils an einer statistisch relevanten Anzahl an Graphen einer gewissen Kategorie durchgeführt werden.
+Dabei sollen die verschiedenen Kategorien möglichst auf verschiedene Anwendungsfälle zugeschnitten werden (bipartites Matching, Chip-Design, besonders dünn-/vollbesetzte Matrizen, etc...), wobei dann auch auf einem Graphen aufgetragen werden soll, wie die Algorithmen bei steigender Graphgröße arbeiten.
+Mithilfe der großen Zahl an Durchführungen sollen dann Aussagen für die verschiedene Graph-Kategorien getroffen werden, in der Hoffnung, dass sich rausstellt, dass sich der Dinic-Algorithmus im Vergleich zu seinen Alternativen in bestimmten Fällen besonders lohnt oder eben nicht.
+Dies soll dann in einer Erklärung/Interpretation der Ergebnisse als Auswertung des Arbeit fungieren, mit einem Ausblick in welche Richtung die Welt der Max-Flow-Algorithmen noch entwickeln kann.
+Ich gedenke möglichst viel der Algorithmen selbst zu programmieren, werde aber für die Umsetzung der Graphfunktionen (Nachbarnfinden, Eigenschaften abrufen, etc.) eine Bibliothek nutzen.
+
+
+
+
+\section{Problemdefinition}
+\label{sec:problemdefinition}
+
+formale Definition von:
+\begin{itemize}
+	\item Kapazitäten
+	\item Flüsse
+	\item zulässige Flüsse
+	\item Residualgraphen
+	\item Levelgraph
+	\item Augmentierende Pfade
+\end{itemize}
+
+
+
+\section{Historie des Max-Flow-Problems}
+\label{sec:historie}
+
+Es war einmal vor langer Zeit ein Problem, das nicht leicht lösbar schien.
+
+1969
+
+Ford and Fulkerson
+
+eiserner Vorhang
+
+Yefim Dinitz
+
+Edmonds and Karp
+
+Shimon Even and Itai
+
+Goldberg, Orlin, King, Rao, Tarjan Laufzeitverbesserung
+
+
+
+\begin{figure}[bh]
+\centering
+\includegraphics[width=3cm]{cedric}
+
+\label{fig:img1}
+\caption{Ein Mensch}
+\end{figure}
+
+\ifSubfilesClassLoaded{
+	\bibliography{../Literatur}
+}{}
+
+\end{document}
