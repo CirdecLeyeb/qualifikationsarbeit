@@ -206,10 +206,9 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
-### Umlauts ###
-*[!a-zA-Z0-9_. -]*
 #Misc
 Literatur/Bearbeiten der Literatur/*
 Literatur/Ford-Fulkerson/*
-Schreibprodukte/Vorlage/ TeX/*
 Programmieren/__pycache__/*
+Schreibprodukte/Vorlage\ TeX/*
+Git\ Bash.lnk
