@@ -10,7 +10,7 @@
 \section{Thematische Einleitung}
 \label{sec:thema_einleitung}
 
-\subsection*{Aktuell 1:1 der Text des Proposals}
+\subsection*{Aktuell noch 1:1 der Text des Proposals}
 
 Der 1969 von Yefin Dinitz in der UdSSR präsentierte Algorithmus zur Bestimmung eines maximalen Flusses in Flussnetzwerken war der erste stark polynomielle Algorithmus, der für dieses Problem gefunden wurde. Dennoch wurde er wegen des eisernen Vorhangs erst 1974 von Shimon Even und Alon Itai entdeckt und in der westlichen Hemisphäre popularisiert. Dass es bei der Übersetzung zu einem Fehler kam und der Algorithmus fortan als "Dinic's Algorithmus" bekannt wurde, tat der Popularität keinen Abbruch.
 
@@ -60,10 +60,14 @@ formale Definition von:
 	\item Flüsse
 	\item zulässige Flüsse
 	\item Residualgraphen
-	\item Levelgraph
+	\item Levelgraph und reduzierter Levelgraph
 	\item Augmentierende Pfade
 \end{itemize}
 
+\paragraph*{Übersicht} über gröbste Idee hinter dem Algorithmus: 
+Input: Netzwerk mit Kantenkapzitäten, Output: Funktion, die Kanten einen Fluss zuführt
+
+In diesem Teil sollte vllt auch darauf eingegangen werden, dass einige Autoren besondere 
 
 
 \section{Historie des Max-Flow-Problems}
@@ -71,19 +75,21 @@ formale Definition von:
 
 Es war einmal vor langer Zeit ein Problem, das nicht leicht lösbar schien.
 
-1969
-
 Ford and Fulkerson
 
 eiserner Vorhang
 
-Yefim Dinitz
+1969 hat Dinitz den Algorithmus erfunden
 
-Edmonds and Karp
+1971, Arbeit Edmonds and Karp, ohne Wissen von der Arbeit von Dinitz
 
-Shimon Even and Itai
+1974, Shimon Even and Alon Itai kommen in Kontakt mit "Dinic's" Algorithmus
 
-Goldberg, Orlin, King, Rao, Tarjan Laufzeitverbesserung
+1979 Even veröffentlicht erstmals seine Version des Algorithmus
+
+1991 wurde das Originaldokument erstmals aufs Englisch verfasst
+
+über die 90er und 00er Jahre wurden von Goldberg, Orlin, King, Rao, Tarjan zahlreiche Laufzeitverbesserung geliefert, wobei insbesondere die hinter dem Algorithmus liegende Datenstruktur immer komplexer wurde und letzten Endes mit dem anschaulichen blockierenden FLuss nichts mehr zu tun hat.
 
 
 
