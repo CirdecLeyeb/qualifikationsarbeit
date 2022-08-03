@@ -1,192 +1,45 @@
 # Der Dinic-Algorithmus -- von Cedric Beyel
 
-# Zeitplan für die Bachelor-Arbeit
+Stand des Readme: 03.08.2022
 
-16.07.2022
+## Anleitung für Gäste
 
-Grobe Gliederung:
+Die Arbeit befindet sich in der Datei `Schreibarbeit/build/main.pdf`
+Unter `Schreibarbeit/abschnitte/pdfs` können die Kapitel einzeln aufgerufen werden. Nach jeder Änderung sollte die ausführbare Datei `Schreibprodukte/kompiliere_alle_abschnitte.exe` ausgeführt werden um die Dokumente für die einzelnen Kapitel zu aktualisieren.
+Generell sollte darauf geachtet werden, dass bei jeglichem Kompilieren von .tex-Dokumenten, die Ausgabe immer in den Unterordner build geleitet wird, da es sonst sehr schnell unübersichtlich wird!
 
-1.  Einführung
 
-    a.  Thematische Einleitung
+## aktuelle Gliederung:
 
-    b.  Problemdefinition
+| Kapitel  | Abschnitte  |
+| ------------ | ------------ |
+| davor | Inhaltsverzeichnis <br> Abbildungsverzeichnis <br> Tabellenverzeichnis <br> Abkürzungsverzeichnis |
+| Einführung  | 1.1 thematische Einleitung <br> 1.2 Problemdefinition <br> 1.3 Historie des Problems |
+| Hauptteil  | 2.1 Frühere Ansätze <br> 2.2 Konzept originaler DA <br> 2.3 Korrektheit und Laufzeit originaler DA <br> 2.4 Konzept DA von Even und Itai <br> 2.5 Konzept DA von Even und Itai <br> 2.6 Weitere Entwicklung <br> 2.7 Schwachstellen des DA  |
+| Rechenstudie | 3.1 Absicht und Ziel <br> 3.2 Beschreibung des Vorgehens <br> 3.2.1 Konkrete Implementierung der Algorithmen <br> 3.2.2 Erklärung der Graphkategorien <br> 3.2.3 Erstellung der teilrandomisierten Graph <br> 3.2.4 Laufzeitvergleich <br> 3.3 Hypothese <br> 3.4 Zusammenfassung der Ergebnisse   |
+| 4 Auswertung | 4.1 Bewertung der Hypothese <br> 4.2 Erklären der Ergebnisse <br> 4.3 Einordnen der Ergebnisse <br> 4.4 Interpretation in verschiedenen Anwendungen <br> 4.5 Ausblick und Vergleich mit anderen Algorithmen  |
+| danach | Literaturverzeichnis <br> Quellenverzeichnis |
 
-    c.  Historie des Problems/frühere Ansätze
 
-2.  Hauptteil (Theorie-Teil)
-
-    a.  Entstehungsgeschichte
-
-    b.  Konzept
-
-    c.  Umsetzung inkl. Pseudo-Code
-
-    d.  Korrektheit
-
-    e.  Laufzeit
-
-    f.  Spätere Anpassungen
-
-    g.  Schwachstellen des DA
-
-3.  Rechenstudie
-
-    a.  Vorhaben
-
-    b.  Beschreibung des Vorgehens
-
-    c.  Erklärung der Implementierungen
-
-    d.  Hypothese
-
-    e.  Zusammenfassung der Ergebnisse
-
-4.  Auswertung
-
-    a.  Vergleich der Ergebnisse mit der Hypothese
-
-    b.  Einordnen der Ergebnisse
-
-    c.  Interpretation
-
-    d.  Ausblick
-
-Schritte in meiner Schreibarbeit:
-
-1.  Erste Formulierung -- Festhalten des Schreibplans mit etwa einem
-    Stichpunkt pro Satz
-
-2.  Ausformulieren -- Bilden vollständiger Sätze
-
-3.  Überarbeiten -- Formulierungen und Formatierung anpassen,
-    Dokumentstruktur „zurechtrücken"
-
-+-------------------+-------------------------------------------------+
-| 18.07. -- 31.07.: | -   Finden und Ordnen von relevanter Literatur  |
-|                   |     (Erstellung Lit.-Verzeichnis)               |
-|                   |                                                 |
-|                   | -   Erstellen des Dokuments, in dem Textblöcke  |
-|                   |     später eingefügt werden                     |
-|                   |                                                 |
-|                   | -   Festlegen eines roten Fadens für            |
-|                   |     Theorie-Teil und Auswertung (deutlich       |
-|                   |     konkreter als in der Gliederung)            |
-|                   |                                                 |
-|                   | > Ausformulieren: Einleitung -                  |
-|                   | > „Problemdefinition"                           |
-|                   |                                                 |
-|                   | -   „Historie des Problems/frühere Ansätze"     |
-+===================+=================================================+
-| 01.08. -- 07.08.: | -   **Beratungstreffen** zum eingeschlagenen    |
-|                   |     Weg beim Theorie-Teil                       |
-|                   |                                                 |
-|                   | -   Anmeldung der Arbeit                        |
-|                   |                                                 |
-|                   | -   Implementierung der ausgewählten            |
-|                   |     Algorithmen (aktuelle Liste: Edmonds-Karp,  |
-|                   |     Dinitz' Algorithmus in der ursprünglichen   |
-|                   |     Form, DA von Even und Itai, Implementation  |
-|                   |     des DA von Cherkassky)                      |
-|                   |                                                 |
-|                   | > Erste Formulierungen: Hauptteil -             |
-|                   | > „Entstehungsgeschichte"                       |
-|                   |                                                 |
-|                   | -   „Konzept"                                   |
-|                   |                                                 |
-|                   | -   „Umsetzung inkl. Pseudo-Code"               |
-+-------------------+-------------------------------------------------+
-| 08.08. -- 18.08.: | > Erste Formulierungen: Hauptteil -             |
-|                   | > „Korrektheit"                                 |
-|                   |                                                 |
-|                   | -   „Laufzeit"                                  |
-|                   |                                                 |
-|                   | -   „spätere Anpassungen"                       |
-|                   |                                                 |
-|                   | -   „Schwachstellen des DA"                     |
-+-------------------+-------------------------------------------------+
-| 19.08. -- 21.08.: | -   Graphkategorien für Rechenstudie überlegen  |
-|                   |                                                 |
-|                   | -   gezielte Grapherstellung implementieren     |
-|                   |                                                 |
-|                   | > Erste Formulierungen: Rechenstudie -          |
-|                   | > „Vorhaben"                                    |
-|                   |                                                 |
-|                   | -   „Beschreibung des Vorgehens"                |
-+-------------------+-------------------------------------------------+
-| 22.08. -- 31.08.: | -   **Beratungstreffen** zu Formulierung des    |
-|                   |     Hauptteils und zur Rechenstudie             |
-|                   |                                                 |
-|                   | -   Durchführung der Rechenstudie               |
-|                   |                                                 |
-|                   | > Erste Formulierungen: Rechenstudie -          |
-|                   | > „Erklärung der Implementierungen"             |
-|                   | >                                               |
-|                   | > Ausformulieren: Hauptteil (Teil I)            |
-|                   | >                                               |
-|                   | > Rechenstudie -- „Hypothese"                   |
-+-------------------+-------------------------------------------------+
-| 01.09. -- 07.09.: | -   Ordnen der Ergebnisse der Rechenstudie      |
-|                   |                                                 |
-|                   | > Erste Formulierungen: Rechenstudie -          |
-|                   | > „Zusammenfassung der Ergebnisse"              |
-|                   | >                                               |
-|                   | > Auswertung - „Vergleich mit Hypothese"        |
-|                   |                                                 |
-|                   | -   „Einordnen der Ergebnisse"                  |
-|                   |                                                 |
-|                   | > Ausformulieren: Hauptteil (Teil II)           |
-|                   | >                                               |
-|                   | > Überarbeiten: Einleitung                      |
-+-------------------+-------------------------------------------------+
-| 08.09. -- 14.09.: | -   **Beratungstreffen** zu Ergebnissen der     |
-|                   |     Rechenstudie und Auswertung                 |
-|                   |                                                 |
-|                   | > Erste Formulierungen: Auswertung - „Erklärung |
-|                   | > der Ergebnisse",                              |
-|                   |                                                 |
-|                   | -   „Interpretation"                            |
-|                   |                                                 |
-|                   | -   „Ausblick"                                  |
-|                   |                                                 |
-|                   | > Ausformulieren: Hauptteil (Teil III)          |
-|                   | >                                               |
-|                   | > Rechenstudie - „Vorhaben",                    |
-|                   |                                                 |
-|                   | -   „Beschreibung des Vorgehens"                |
-|                   |                                                 |
-|                   | -   „Erklärung der Implementierungen"           |
-+-------------------+-------------------------------------------------+
-| 15.09. -- 25.09.  | -   Erstellen der Grafiken mit den Ergebnissen  |
-|                   |     der Rechenstudie                            |
-|                   |                                                 |
-|                   | > Ausformulieren: Rechenstudie -                |
-|                   | > „Zusammenfassung der Ergebnisse"              |
-|                   | >                                               |
-|                   | > Auswertung - „Vergleich mit Hypothese"        |
-|                   |                                                 |
-|                   | -   „Einordnen der Ergebnisse"                  |
-|                   |                                                 |
-|                   | -   „Interpretation"                            |
-|                   |                                                 |
-|                   | -   „Ausblick"                                  |
-|                   |                                                 |
-|                   | > Überarbeiten: Hauptteil                       |
-+-------------------+-------------------------------------------------+
-| 26.09. -- 09.10.  | -   Struktur des LaTeX-Dokuments finalisieren   |
-|                   |                                                 |
-|                   | > Überarbeiten: Hauptteil                       |
-|                   | >                                               |
-|                   | > Rechenstudie                                  |
-+-------------------+-------------------------------------------------+
-| 10.10. -- 16.10.  | > Überarbeiten: Rechenstudie                    |
-|                   | >                                               |
-|                   | > Auswertung                                    |
-|                   |                                                 |
-|                   | -   Gegenlesen lassen                           |
-+-------------------+-------------------------------------------------+
-| 17.10. -- 31.10.  | -   Puffer, falls Arbeitsaufwand unterschätzt   |
-|                   |     wurde                                       |
-|                   |                                                 |
-|                   | -   Abgabe                                      |
-+-------------------+-------------------------------------------------+
+### Mile-Stones
+- [x] LaTeX-Template an eigene Gliederung anpassen
+- [x] LaTeX-Projekt mit Subfiles strukturieren
+- [x] Erster Entwurf für Einführung
+- [x] Erster Entwurf für Hauptteil
+- [x] Git zum Laufen bringen
+- [ ] Das Erstellen der einzelnen-Dokumente schlauer gestalten (mit Datum der letzten Änderung von tex und pdf)
+- [ ] Quellen in Literature.bib eintragen
+- [ ] Ersten Pseudo-Code verfassen
+- [ ] Entscheidung welche Graphenkategorien umsetzbar sind
+- [ ] DA nach Cherkassky umsetzen
+- [ ] Preflow-Push im Detail verstehen
+- [ ] Preflow-Push in Python umsetzen
+- [ ] Push-Relabel (vielleicht?) verstehen, am besten sogar O(|V|\*|E|)-Version
+	- [ ] (falls realistisch umsetzbar) umsetzen
+- [ ] Mile-Stone-Liste erweitern
+- [ ] ...
+- [ ] ...
+- [ ] Arbeit drucken und einreichen
+- [ ] Vortrag für Kolloquium vorbereiten
+- [ ] Kolloquium
+- [ ] Freude!
