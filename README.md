@@ -6,6 +6,7 @@ Stand des Readme: 03.08.2022
 
 Die Arbeit befindet sich in der Datei `Schreibarbeit/build/main.pdf`
 Unter `Schreibarbeit/abschnitte/pdfs` können die Kapitel einzeln aufgerufen werden. Nach jeder Änderung sollte die ausführbare Datei `Schreibprodukte/kompiliere_alle_abschnitte.exe` ausgeführt werden um die Dokumente für die einzelnen Kapitel zu aktualisieren.
+Leider funktioniert das bislang nur auf meinem Computer.
 Generell sollte darauf geachtet werden, dass bei jeglichem Kompilieren von .tex-Dokumenten, die Ausgabe immer in den Unterordner build geleitet wird, da es sonst sehr schnell unübersichtlich wird!
 
 
@@ -27,7 +28,7 @@ Generell sollte darauf geachtet werden, dass bei jeglichem Kompilieren von .tex-
 - [x] Erster Entwurf für Einführung
 - [x] Erster Entwurf für Hauptteil
 - [x] Git zum Laufen bringen
-- [ ] Das Erstellen der einzelnen-Dokumente schlauer gestalten (mit Datum der letzten Änderung von tex und pdf)
+- [x] Das Erstellen der einzelnen-Dokumente schlauer gestalten (mit Datum der letzten Änderung von tex und pdf)
 - [ ] Quellen in Literature.bib eintragen
 - [ ] Ersten Pseudo-Code verfassen
 - [ ] Entscheidung welche Graphenkategorien umsetzbar sind
