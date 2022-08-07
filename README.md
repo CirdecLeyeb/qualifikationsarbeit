@@ -30,6 +30,7 @@ Generell sollte darauf geachtet werden, dass bei jeglichem Kompilieren von .tex-
 - [x] Git zum Laufen bringen
 - [x] Das Erstellen der einzelnen-Dokumente schlauer gestalten (mit Datum der letzten Änderung von tex und pdf)
 - [ ] Quellen in Literature.bib eintragen
+- [ ] Kyrillische Buchstaben reparieren
 - [ ] Ersten Pseudo-Code verfassen
 - [ ] Entscheidung welche Graphenkategorien umsetzbar sind
 - [ ] DA nach Cherkassky umsetzen

@@ -1,5 +1,3 @@
-
-
 \usepackage{graphicx}
 \graphicspath{{figs/}}
 
@@ -22,18 +20,19 @@
 \usepackage{fancyhdr}
 \usepackage{acronym}
 
-% Umlaute in der Datei erlauben, auf Deutsch umstellen
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[utf8]{inputenc}
-\usepackage[english, ngerman]{babel}
-
 % Mathesymbole und Ähnliches
 \usepackage{amsmath}
 \usepackage{mathtools}
 \usepackage{amssymb}
 \usepackage{microtype}
 \usepackage{stmaryrd}
+
+% Umlaute in der Datei erlauben, auf Deutsch umstellen, Kyrilischen Text einfügen
+\usepackage[T2A]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[english, russian, ngerman]{babel}
+\newcommand{\russiantext}[1]{\textmicrotypecontext{activate=false}{#1}}
 
 % Blindtext, Grafiken und PDFs einfügen
 \usepackage{graphicx}
@@ -50,12 +49,6 @@
 \newcommand{\Z}{\ensuremath{\mathbb{Z}}}
 \newcommand{\Q}{\ensuremath{\mathbb{Q}}}
 
-
-%\title{Der Dinic-Algorithmus}
-%\subtitle{Der bekannteste Algorithmus Max-Flow-Probleme}
-%\author{Cedric Beyel Djaga Minlam}
-%\date{ }
-
 %nicht einrücken nach Absatz
 \setlength{\parindent}{0pt}
 
@@ -63,7 +56,6 @@
 
 \bibliographystyle{apalike}
 \usepackage{chngcntr}
-%\counterwithout{footnote}{chapter} 
 
 % ================= Kopf- und Fußzeile =================
 \pagestyle{fancy}
