@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+	\node [dot] (u) at (-4,0) {$u$};
+	\node [dot] (v) at (-2,0) {$v$};
+	\path[edges]
+		(u) edge node[pos=0.5, above,sloped] {\fandc{f}{c}} (v);
+	\node [dot] (s) at (0,0) {$s$};
+	\node [dot] (1) at (1.5,1.2) {1};
+	\node [dot] (2) at (1.5,-1.2) {2};
+	\node [dot] (3) at (4.5,1.2) {3};
+	\node [dot] (4) at (4.5,-1.2) {4};
+	\node [dot] (t) at (6,0) {$t$};
+	\path[edges]
+		(s) edge node[pos=0.5, above,sloped] {\fandc{4}{6}} (1)
+		(s) edge node[pos=0.5, below,sloped] {\fandc{1}{2}} (2)
+		(1) edge node[pos=0.5, above,sloped] {\fandc{1}{4}} (3)
+		(1) edge node[pos=0.5, below,sloped] {\fandc{3}{3}} (4)
+		(2) edge node[pos=0.5, below,sloped] {\fandc{1}{1}} (4)
+		(3) edge node[pos=0.5, above,sloped] {\fandc{1}{5}} (t)
+		(4) edge node[pos=0.5, below,sloped] {\fandc{4}{4}} (t);
+\end{tikzpicture}

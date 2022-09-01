@@ -26,28 +26,47 @@
 \usepackage{amssymb}
 \usepackage{microtype}
 \usepackage{stmaryrd}
+\usepackage{amsthm}		%theorem-umgebungen etc
 
 % Umlaute in der Datei erlauben, auf Deutsch umstellen, Kyrilischen Text einfügen
-\usepackage[T2A]{fontenc}
+\usepackage[T2A,T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[utf8]{inputenc}
 \usepackage[english, russian, ngerman]{babel}
-\newcommand{\russiantext}[1]{\textmicrotypecontext{activate=false}{#1}}
+\DeclareRobustCommand{\russiantext}[1]{
+	\textmicrotypecontext{activate=false}{
+		{\fontencoding{T2A}\selectfont#1}
+	}
+}
 
 % Blindtext, Grafiken und PDFs einfügen
 \usepackage{graphicx}
 \usepackage{pdfpages}
 \usepackage{blindtext}
 
-% Abbildungen
+% Algorithmen, Sätze, Definitionen
+\usepackage{algorithm2e}
+\RestyleAlgo{ruled}
+\theoremstyle{plain}
+\newtheorem{satz}{Satz}[chapter]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+
+% Abbildungen von Graphen
 \usepackage{tikz}
-\usetikzlibrary{arrows,calc}
+\usetikzlibrary{arrows,calc,arrows.meta} 
+\tikzset{dot/.style={circle, draw=black, fill=white}}
+\tikzstyle{edges} = [thick, draw=black, -Stealth, shorten <=1pt, shorten >=1pt]
+\newcommand{\fandc}[2]{
+	${\color{green} #1}/{\color{red} #2}$
+}
 
 % Reelle, Natürliche, Ganze, Rationale Zahlen
 \newcommand{\R}{\ensuremath{\mathbb{R}}}
 \newcommand{\N}{\ensuremath{\mathbb{N}}}
 \newcommand{\Z}{\ensuremath{\mathbb{Z}}}
 \newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\renewcommand{\l}{\ensuremath{\ell}}
 
 %nicht einrücken nach Absatz
 \setlength{\parindent}{0pt}
@@ -81,8 +100,8 @@
 \hyphenation{De-zi-mal-tren-nung}
 
 
-\usepackage{subfiles} % Best loaded last in the preamble
-\ifSubfilesClassLoaded{%Damit Zitate auch in den subfiles funktionieren
+\usepackage{subfiles}
+\ifSubfilesClassLoaded{ % Damit Zitate auch in den subfiles funktionieren
 	\AtEndDocument{
 		\bibliography{../Literatur}
 	}

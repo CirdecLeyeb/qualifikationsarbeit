@@ -8,13 +8,150 @@
 \section{Frühere Ansätze}
 \label{sec:fruheransatze}
 
+
+Wir beginnen mit den grundlegenden Definitionen. Das Zentrum der Arbeit bilden dabei die Netzwerke und Flüsse, auf denen operiert werden soll.
+
+\begin{definition}
+	\label{def:netzwerk}
+	Ein Netzwerk $(G,c,s,t)$ besteht aus einem einfachen, gerichteten Graphen $G = (V, E)$ mit Kantenkapazitäten $c : E \mapsto \R_0^+$ und $s, t \in V$ als Quelle und Senke
+\end{definition}
+\begin{definition}
+	\label{def:fluss}
+	Ein Fluss $f$ ist eine kantenweise definierte Funktion $f : E \mapsto \R_0^+$, wobei $f(u,v) > 0 \Rightarrow f(v,u) =0$, falls $(v,u) \in E$
+\end{definition}
+
+Man beachte hierbei, dass hier keine entgegengesetzten Kanten ausgeschlossen werden, es ist also durchaus möglich, dass für Knoten $u,v \in V$ sowohl $(u,v)$ als auch $(v,u)$ im Graphen enthalten sind und positive Kantenkapazitäten erhalten. In der Literatur wird dies häufig ausgeschlossen, indem bei positiven Kapazitäten in entgegengesetzten Richtungen nur die Differenz in die Betrachtung miteinbezogen wird. Dies ist hier nicht der Fall, da die Möglichkeit von Fluss in beiden Richtungen zwischen zwei Knoten in einigen Anwendungsfällen von entscheidender Bedeutung ist. 
+
+Es sei angemerkt, dass im folgenden die Notation der Kapazitäts und der Flussfunktion nicht streng gesehen wird, konkret ist für eine Kante $e = (u,v)$ mit $f(u,v)$ immer $f\left((u,v)\right)$ gemeint.
+
+\begin{definition}
+	\label{def:flussnetzwerk}
+	Ein Flussnetzwerk $(G,c,s,t,f)$ besteht aus dem Netzwerk $(G,c,s,t)$ und einem Fluss $f$, der in jeder Kante aus $G$ wohldefiniert ist.
+\end{definition}
+\begin{definition}
+	\label{def:valid_fluss}
+	Ein zulässiger Fluss $f$ erfüllt im Flussnetzwerk $(G,u,s,t, f)$ folgende Eigenschaften:
+	\begin{itemize}
+		\item Flusserhaltung: $\forall \ v \in V \setminus \{ s,t \} : \sum_{\substack{u \in V \\ (u,v) \in E}} f(u,v) = \sum_{\substack{w \in V \\ (v,w) \in E}} f(v,w)$
+		\item Kapazitätsbeschränkung: $\forall \ e \in E : f(e) \leq c(e)$
+	\end{itemize}
+\end{definition}
+
+Mit der Flusserhaltung und der Kapazitätsbeschränkung wird das garantiert, was man sich intuitiv unter einem Fluss vorstellt: Zum einen müssen an jedem Knotenpunkt genauso viele Einheiten eingehen wie ausgehen, es entstehen und "`verschwinden"' Einheiten nur an der Quelle und an der Senke. Zum anderen wird an keiner Kante mehr Fluss zugelassen, als von der Kapazität vorgegeben. Daraus folgt auch, dass bei der Flussberechnung Kanten mit einer Kapazität von $0$ nichtig sind, da einem zulässigen Fluss eine Rolle spielen können. Somit kann man auch vereinfachend als Standard für alle nicht-existente Kanten $e \not \in E$ definieren: $c(e) = f(e) = 0$ 
+
+Im folgenden werden Flussnetzwerke wie in Abbildung~\ref{fig:Beispiel_Flussnetzwerk} mit farbigen Markierungn an jeder Kante mit dem jeweiligen Fluss und der Kapazitäten dargestellt.
+
+\begin{figure}[h!]
+	\centering
+	\input{../figs/2_1_1_flow_example}
+	\caption{ein Netzwerk mit zulässigem Fluss}
+	\label{fig:Beispiel_Flussnetzwerk}
+\end{figure}
+
+Beide Flüsse in Abbildung~\ref{fig:nicht_zulassigeFlusse} sind nicht zulässig, da im linken die Flusserhaltung in den Knoten $1$ und $3$ nicht erfüllt ist und im anderen die Kapazitätsbeschränkung in den Kanten $(s,2)$ und $(2,4)$ verletzt wird.
+
+
+\begin{figure}[h]
+	\centering
+	\input{../figs/2_1_2_invalid_flows_example}
+ 	\caption{nicht-zulässige Flüsse}
+	\label{fig:nicht_zulassigeFlusse}
+\end{figure}
+
+Die Stärke und Effizienz eines Algorithmus wird maßgeblich durch die dahinter liegende Datenstruktur bestimmt. L.R. Ford Jr. und D.R. Fulkerson stellten 1962 den Residualgraphen vor, in dem für jede Kante Kapazität und existierender Fluss zu einer Residualkapazität zusammengefasst werden. Damit erhält man jeweils einen Wert dafür, wie viele Einheiten auf einer Kante, in eine bestimmte Richtung zusätzlich zum bestehenden Fluss geschickt werden kann.
+
+\begin{definition}
+	\label{def:Residualgraph}
+	Für ein Flussnetzwerk $(G,c,s,t,f)$ ist der Residualgraph $G_f = (V, E_f)$ mit Residualkapazitäten $c_f : V \times V \mapsto \R_0^+$ folgendermaßen definiert:
+	\begin{itemize}
+		\item $\forall \ u,v \in V : c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$
+		\item $E_f = \left\{(u,v) \in V \times V | c_f(u,v) > 0  \right\}$
+	\end{itemize}
+\end{definition}
+
+Die Residuakapazität ist als Funktion für zulässige Flüsse $f$ wohldefiniert, da $c(e) = f(e) = 0$ automatisch gilt für Kanten $e \not \in E$ und in jedem zulässigen Fluss $f(e)$ von oben durch $c(e)$, wodurch auch ein Wert im $\R_0^+$ garantiert ist.
+
+
+\begin{figure}[h]
+	\centering
+	\input{../figs/2_1_3_resid_Graph_example}
+	\label{fig:Beispiel_Residualgraph}
+	\caption{ein Flussnetzwerk mit dem dazugehörigen Residualgraphen}
+\end{figure}
+
+
+\begin{itemize}
+	\item Algorithmus ist stark durch dahinterliegende Datenstruktur
+	\item Ford und Fulkerson entwickelten den Residualgraphen, um festzuhalten, üsber welche Pfade ein Fluss verbessert werden kann
+	\item DEFINITION: Residualgraph, resultierend aus Fluss, augmentieren über einen Pfad
+	\item ABBILDUNG: Residualgraph, resultierend aus Fluss, mit ganz verschiedenen Kantenarten (leere, halb- und vollausgefüllte Kante), vllt mit Augmentation, oben Flussnetzwerk, darunter zugehöriger Residualgraph
+	\item Die Ford-Fulkerson-Methode besteht darin, dass nacheinander immer weiter augementierende Pfade gefunden werden, über die der Fluss maximal augmentiert (aka die minimale Restkapazität der beteiligten Kanten)
+	\item Satz: Wenn Fluss nicht weiter augmentiert werden kann, ist er maximal! - kann man das ohne Min-Cut zeigen?
+	\item Beweis Korrektheit der Methode
+	\item Satz: Algorithmus terminiert bei ganzzahligen, endlichen Graphen
+	\item Beweis, dass der Fluss in jedem Schritt um mindestens eins größer wird, und weil Fluss z.B. durch ausgehende Kanten von s begrenzt ist, muss Algorithmus daher terminieren. Bemerkung, dass daraus auch die Terminierung auf Graphen mit rationalen Kapazitäten folgt, wenn man mit kgV(Nenners) multipliziert.
+	\item Laufzeit abhängig von maximalen Fluss, Beispiel mit Doppeldreieck-Graph
+	\item Gegenbeispiel schön anschaulich
+\end{itemize}
+
+\begin{itemize}
+	\item Edmond und Karp haben herausgefunden, dass man Terminierung garantieren kann, wenn man immer auf dem (bezüglich Kantenzahl) kürzesten Pfad augmentiert.
+	\item deren Arbeit wurde 1970 veröffentlicht und hatte auf die Originalform des DA keinen Einfluss, interessanterweise aber ist die Grundidee dem DA nicht unähnlich, sich die augmentierenden Pfade der Länge nach sortiert anzuschauen
+	\item PSEUDO-CODE: Edmonds-Karp-Algorithmus
+	\item das Finden der kürzesten Pfade lässt sich schnell per Breitensuche umsetzen, ist also auch effektiv umsetzbar
+	\item Skizzierung des Beweises, dass die Länge der gefundenen Pfade schwach monoton steigt und wegen Bottleneck-Kanten-argument, nach maximal $\frac{mn}{2}$ Schritten beendet wird, wobei jeder Schritt $O(m +n)$ ist, da Breitensuche
+\end{itemize}
+
 Ford und Fulkerson bringen die Idee von Residualgraphen rein, augmentierender Pfad. Kurz skizzieren, wieso die Methode korrekt ist, aber im reellen Fall unbedingt terminiert (1,5-2 Seiten, inklusive 1-2 Graphen)
 
-Arbeit von Edmonds und Karp erklären, die jedoch den originalen Algorithmus nur im Nachhinein geprägt hat.
+Arbeit von Edmonds und Karp erklären, die jedoch den originalen Algorithmus nur im Nachhinein geprägt hat.\cite{Korte.2018}
+
+%% This declares a command \Comment
+%% The argument will be surrounded by /* ... */
+\SetKwComment{Comment}{/* }{ */}
+
+\begin{algorithm}
+\caption{An algorithm with caption}\label{alg:two}
+\KwData{$n \geq 0$}
+\KwResult{$y = x^n$}
+$y \gets 1$\;
+$X \gets x$\;
+$N \gets n$\;
+\While{$N \neq 0$}{
+  \eIf{$N$ is even}{
+    $X \gets X \times X$\;
+    $N \gets \frac{N}{2}$ \Comment*[r]{This is a comment}
+  }{\If{$N$ is odd}{
+      $y \gets y \times X$\;
+      $N \gets N - 1$\;
+    }
+  }
+}
+\end{algorithm}
 
 
-\section{Konzept des ursprünglichen Dinic-Algorithmus}
+\section{Originalfassung von Yefim Dinitz}
+
+\subsection*{Konzept und Ablauf}
 \label{sec:konzept_ursprunglich_DA}
+
+\begin{itemize}
+	\item Idee von Dinitz: Zusätzlich zum Residualgraphen eine weitere Reduktion durchführen, die Beschränkung auf den Levelgraphen
+	\item DEFINITION, Levelgraph $G_f^{\l}$, reduzierter Levelgraph $\overset{\circ}{G_f^{\l}}$,$G_f^{\l \, \text{(red)}}$,
+	\item Wenn \l{} die kürzeste Pfadlänge im Residualgraphen ist, sind im Levelgraphen genau alle Pfade der Länge \l{} enthalten im Residualgraphen enthalten, dadurch wird das Finden von augmentierenden Pfaden zum Auswählen eines beliebigen Nachfolgers im Levelgraphen reduziert und man erhält garantiert nach \l{} Schritten einen augmentierenden Pfad, da es keine Sackgassen gibt und jeder Pfad zu $t$ führt.
+	\item reduzierte Levelgrapherstellung wird durch doppelte BFS erreicht
+	\item Nach dem Augmentieren, wird der Levelgraph mithilfe von rekursiven Aufrufen so getrimmt, dass alle Pfade, die eine nun saturierte Kante umfassen, nicht mehr vorkommen
+	\item Zunächst jede saturierte (u,v) nehmen und auf die entsprechende Queue setzen, dann rekursiven Aufruf starten, je nach dem ob eingehende/ausgehende Kanten existieren.
+	\item Sobald der Levelgraph leer ist, gibt es keinen augmentierende Pfade der Länge \l{} mehr und die Phase wird beendet
+	\item PSEUDO-CODE: Levelgraph-Trimmen
+	\item statt jedes mal im Residualgraphen jede Augmentierung einzutragen, wird auf dem Levelgraphen ein temporärer Fluss erstellt, der am Ende der Phase, gesammelt in den Residualgraphen hinzugefügt wird.
+	\item der temporäre Fluss bildet im Levelgraphen einen blockierenden Fluss
+	\item DEFINITION, blockierender Fluss
+	\item ABBILDUNG, ResidGraph, Levelgraph, ein Schritt in Algorithmus, blockierender Fluss, ende der Phase, addieren
+	\item PSEUDO-CODE: Dinits-original-algo, Levelgrapherstellung per doppel-BFS
+\end{itemize}
+
+
 
 Gedankengang:
 \begin{itemize}
@@ -29,7 +166,7 @@ bestehend aus Pfad-Finden-Und-Augmentieren, Linkslöschen, Rechtslöschen und de
 
 Achtung: Im folgenden wird mit "`Phase"' die äußere Schleife bezeichnet, in der in mehreren "`Iterationen"' augmentierende Pfade einer bestimmten Länge ermittelt werden. 
 
-\section{Korrektheit und Laufzeit des ursprünglichen Dinic-Algorithmus}
+\subsection*{Korrektheit und Laufzeit}
 \label{sec:korrektheit_ursprunglich_DA}
 
 \paragraph*{Satz} Die Bereinigung ist ideal, genauer gesagt: Besteht der Levelgraph nach jeder Iteration genau aus der Vereinigung aller kürzesten Pfade im Residualgraphen (bzgl. des augmentierten Flusses).
@@ -58,6 +195,7 @@ In Abschnitt~\ref{sec:schwachstellen} befindet sich dann ein Beispiel, bei der L
 \section{Anpassungen des DA durch Even und Itai}
 \label{sec:anpassungen_DA_Even_Itai}
 
+\subsection*{Konzept und Ablauf}
 
 Gedankengang:
 \begin{itemize}
@@ -80,7 +218,7 @@ bestehend aus BFS-für-Levelgraphen, DFS-zum-Augm-Pfad-Finden und der Hauptschle
 
 
 
-\section{Korrektheit und Laufzeit des DA durch Even und Itai}
+\subsection*{Korrektheit und Laufzeit des DA durch Even und Itai}
 \label{sec:korrektheit_DA_Even_Itai}
 
 \paragraph*{Behauptung} Am Ende jeder Phase bildet die Summe der augmentierenden Flüsse einen blockierenden Fluss im Levelgraphen.
@@ -98,6 +236,17 @@ In jeder Iteration werden auf dem Levelgraphen maximal $\ell$ Schritte vorgenomm
 
 Die Erstellung des Levelgraphens ist wieder vernachlässigbar und so erhält man aus den exakt gleichen Gründen, wie in Abschnitt~\ref{sec:fruheransatze} eine Maximallaufzeit von $O(|V|^2\cdot |E|)$.
 
+\section{Implementierung des DA}
+\label{sec:Implementierung_DA}
+
+
+
+\section{Schwachstellen des DA}
+\label{sec:schwachstellen}
+
+Sollte sich ergeben, sobald das Negativ-Beispiel im Detail untersucht werden kann. Quelle mit Beispiel liegt auch schon vor.
+
+\paragraph*{Vorstellung:} Vorstellen des Negativ-Beispiels mit Laufzeit in $O(|V|^2\cdot |E|)$, nachweisen, dass Laufzeit tatsächlich sogar in $\Theta(|V|^2\cdot |E|)$ ist und erklären, welcher Teil des Algorithmus besonders aufwändig ist, bzw welche Operationen besonders oft durchgeführt werden müssen.
 
 \section{Weitere Entwicklung}
 \label{sec:weitere_entwicklung}
@@ -111,38 +260,6 @@ Erklärung des Preflow-Push-Ansatzes (bekannt durch Karzanov), ggf. mit einem gr
 
 Der Schritt der darüberhinaus geht, ist dann der Push-Relabel-Ansatz, der Preflows und Push-Operationen ähnlich denen von Karzanov nutzt [=Zitat (noch nicht in TeX eingerichtet)]. Für diesen Ansatz wurde in einer optimierten Version letzten Endes (2012!) eine allgemeine maximale Laufzeit von $O(|V| \cdot |E|)$ nachgewiesen. Dabei sollte erwähnt werden, dass hinter den Laufzeitoptimierungen schwere Datenstrukturen hängen.
 
-
-
-
-\section{Schwachstellen des DA}
-\label{sec:schwachstellen}
-
-Sollte sich ergeben, sobald das Negativ-Beispiel im Detail untersucht werden kann. Quelle mit Beispiel liegt auch schon vor.
-
-\paragraph*{Vorstellung:} Vorstellen des Negativ-Beispiels mit Laufzeit in $O(|V|^2\cdot |E|)$, nachweisen, dass Laufzeit tatsächlich sogar in $\Theta(|V|^2\cdot |E|)$ ist und erklären, welcher Teil des Algorithmus besonders aufwändig ist, bzw welche Operationen besonders oft durchgeführt werden müssen.
-
-\newpage
-
-\section*{Alternative Gliederung der Grundlagen (des Hauptteils?)}
-
-\renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}}
-
-\begin{enumerate}
-	\item Frühere Ansätze
-	\item Dinic-Algorithmus in der Originalform
-	\begin{enumerate}
-		\item Konzept
-		\item Korrektheit und Laufzeit
-	\end{enumerate}
-	\item Dinic-Algorithmus von Even und Itai
-	\begin{enumerate}
-		\item Änderungen gegenüber dem Original
-		\item Korrektheit und Laufzeit \textit{(in diesem Fall mit dem eigenen Beweis)}
-	\end{enumerate}
-	\item (Implementierung)
-	\item Schwachstellen des DA
-	\item Weitere Entwicklung
-\end{enumerate}
 
 
 \end{document}
