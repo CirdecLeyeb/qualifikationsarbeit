@@ -288,3 +288,16 @@ def preflow_push_nach_KorteVygen(G, s, t):
                 done.add(last_active_v)
     return temp_flow
 
+def reset_Graph(G):
+    for (u,v) in G.edges:
+        if "weight" in G[u][v]:
+            if "res" in G[u][v]:
+                del G[u][v]["res"]
+            if "f" in G[u][v]:
+                G[u][v]["f"] = 0
+        else:
+            G.remove_edge(u,v)    
+    for n, data in G.nodes.items():
+        for entry in [d for d in data]:
+            if entry != "subset":
+                del G.nodes[n][entry]

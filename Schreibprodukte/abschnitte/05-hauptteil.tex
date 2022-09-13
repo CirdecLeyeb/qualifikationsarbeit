@@ -58,7 +58,7 @@ Beide Flüsse in Abbildung~\ref{fig:nicht_zulassigeFlusse} sind nicht zulässig,
 	\label{fig:nicht_zulassigeFlusse}
 \end{figure}
 
-Die Stärke und Effizienz eines Algorithmus wird maßgeblich durch die dahinter liegende Datenstruktur bestimmt. L.R. Ford Jr. und D.R. Fulkerson stellten 1962 den Residualgraphen vor, in dem für jede Kante Kapazität und existierender Fluss zu einer Residualkapazität zusammengefasst werden. Damit erhält man jeweils einen Wert dafür, wie viele Einheiten auf einer Kante, in eine bestimmte Richtung zusätzlich zum bestehenden Fluss geschickt werden kann.
+Die Stärke und Effizienz eines Algorithmus wird maßgeblich durch die dahinter liegende Datenstruktur bestimmt. L.R. Ford Jr. und D.R. Fulkerson stellten 1962 den Residualgraphen vor \cite{Ford.1962}, in dem für jede Kante Kapazität und existierender Fluss zu einer Residualkapazität zusammengefasst werden. Damit erhält man jeweils einen Wert dafür, wie viele Einheiten auf einer Kante, in eine bestimmte Richtung zusätzlich zum bestehenden Fluss geschickt werden kann.
 
 \begin{definition}
 	\label{def:Residualgraph}
@@ -79,12 +79,9 @@ Die Residuakapazität ist als Funktion für zulässige Flüsse $f$ wohldefiniert
 	\caption{ein Flussnetzwerk mit dem dazugehörigen Residualgraphen}
 \end{figure}
 
+Wie Ford und Fulkerson in einem 
 
 \begin{itemize}
-	\item Algorithmus ist stark durch dahinterliegende Datenstruktur
-	\item Ford und Fulkerson entwickelten den Residualgraphen, um festzuhalten, üsber welche Pfade ein Fluss verbessert werden kann
-	\item DEFINITION: Residualgraph, resultierend aus Fluss, augmentieren über einen Pfad
-	\item ABBILDUNG: Residualgraph, resultierend aus Fluss, mit ganz verschiedenen Kantenarten (leere, halb- und vollausgefüllte Kante), vllt mit Augmentation, oben Flussnetzwerk, darunter zugehöriger Residualgraph
 	\item Die Ford-Fulkerson-Methode besteht darin, dass nacheinander immer weiter augementierende Pfade gefunden werden, über die der Fluss maximal augmentiert (aka die minimale Restkapazität der beteiligten Kanten)
 	\item Satz: Wenn Fluss nicht weiter augmentiert werden kann, ist er maximal! - kann man das ohne Min-Cut zeigen?
 	\item Beweis Korrektheit der Methode

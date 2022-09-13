@@ -3,6 +3,7 @@ import time
 import random
 import graph_generation as generate
 from collections import defaultdict
+import sensible_implementation as impl
 import numpy as np
 
 
@@ -42,6 +43,12 @@ def all_nodes_reachable_from (G, n = "s"):
             reachable |= {key for key, value in G[n].items()}
     return out
 
+def alg_and_string (alg):
+    if type(alg) is str:
+        return getattr(impl, alg), alg
+    else:
+        return alg, alg.__name__
+
 def algorithm_correctness (alg, 
                smallest_n = 0, 
                graph_types = ["create_rand_bipart_dir_network", 
@@ -49,6 +56,8 @@ def algorithm_correctness (alg,
                              "create_rand_network", 
                              "get_rand_weight_graph"],
               specific_graph = None):
+    alg, alg_string = alg_and_string(alg)
+    
     error = False
     if specific_graph:
         graph_types = ["specific graph"]
@@ -84,7 +93,7 @@ def algorithm_correctness (alg,
             time_passed = time.time() - start
             n *= 2
     if not error:
-        print("All tests have been passed")
+        print(alg_name + " has passed all tests.")
         return True
     return False
     
@@ -93,6 +102,7 @@ def time_spent(alg,
                graph_type = "create_rand_bipart_dir_network",
                num_of_tries = 10,
                specific_graphs = None):
+    alg, alg_string = alg_and_string(alg)
 
     output = []
     
@@ -118,4 +128,44 @@ def time_spent(alg,
             time_passed = time.time() - start
             times_with_this_n.append(time_passed)
         output.append((n, np.mean(times_with_this_n)))
+    return output
+    
+def compare_runtimes(algs, 
+               node_count = [100, 125, 150], 
+               graph_type = "create_rand_bipart_dir_network",
+               num_of_tries = 10,
+               specific_graphs = None):
+    list_of_comb = [alg_and_string(alg) for alg in algs]
+    
+    output = defaultdict(lambda : [])
+    
+    if specific_graphs:
+        num_of_tries = len(specific_graphs)
+    else:
+        specific_graphs = [None for _ in range(num_of_tries)]
+        
+   
+    print("Simulating: ", graph_type)
+    graph_generator = getattr(generate, graph_type)
+    for n in node_count:
+        print("Creating graphs with n =", n)
+        times_with_this_n = defaultdict(lambda : [])
+        for i in range(num_of_tries):
+            G = specific_graphs[i] or graph_generator(n)
+            if "fixed_start" in G.graph:
+                s, t = G.graph["fixed_start"]
+            else:
+                s, t = random.choices(list(G.nodes), k = 2)
+            o = 0
+            for alg, alg_name in list_of_comb:
+                start = time.time()
+                calculated_flow = alg(G, s, t)
+                time_passed = time.time() - start
+                #output[o].append((n, time_passed))
+                impl.reset_Graph(G)
+                times_with_this_n[o].append(time_passed)
+                o += 1
+            
+        for alg_name in times_with_this_n:
+             output[alg_name].append((n, np.mean(times_with_this_n[alg_name])))
     return output
