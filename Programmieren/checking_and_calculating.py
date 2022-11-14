@@ -93,7 +93,7 @@ def algorithm_correctness (alg,
             time_passed = time.time() - start
             n *= 2
     if not error:
-        print(alg_name + " has passed all tests.")
+        print(alg_string + " has passed all tests.")
         return True
     return False
     
