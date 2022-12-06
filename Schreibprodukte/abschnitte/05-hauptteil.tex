@@ -20,13 +20,13 @@ Wir beginnen mit den grundlegenden Definitionen. Das Zentrum der Arbeit bilden d
 	Ein Fluss $f$ ist eine kantenweise definierte Funktion $f : E \mapsto \R_0^+$, wobei $f(u,v) > 0 \Rightarrow f(v,u) =0$, falls $(v,u) \in E$
 \end{definition}
 
-Man beachte hierbei, dass hier keine entgegengesetzten Kanten ausgeschlossen werden, es ist also durchaus möglich, dass für Knoten $u,v \in V$ sowohl $(u,v)$ als auch $(v,u)$ im Graphen enthalten sind und positive Kantenkapazitäten erhalten. In der Literatur wird dies häufig ausgeschlossen, indem bei positiven Kapazitäten in entgegengesetzten Richtungen nur die Differenz in die Betrachtung miteinbezogen wird. Dies ist hier nicht der Fall, da die Möglichkeit von Fluss in beiden Richtungen zwischen zwei Knoten in einigen Anwendungsfällen von entscheidender Bedeutung ist. 
+Man beachte hierbei, dass hier keine entgegengesetzten Kanten ausgeschlossen werden, es ist also durchaus möglich, dass für Knoten $u,v \in V$ sowohl $(u,v)$ als auch $(v,u)$ im Graphen enthalten sind und beide unterschiedliche Kantenkapazitäten erhalten. In der Literatur wird dies häufig ausgeschlossen, indem bei positiven Kapazitäten in entgegengesetzten Richtungen nur die Differenz in die Betrachtung miteinbezogen wird. Dies ist hier nicht der Fall, da die Möglichkeit von Fluss in beiden Richtungen zwischen zwei Knoten in einigen Anwendungsfällen von entscheidender Bedeutung ist. 
 
-Es sei angemerkt, dass im folgenden die Notation der Kapazitäts und der Flussfunktion nicht streng gesehen wird, konkret ist für eine Kante $e = (u,v)$ mit $f(u,v)$ immer $f\left((u,v)\right)$ gemeint.
+Es sei angemerkt, dass im folgenden die Notation der Kapazitäts- und der Flussfunktion nicht streng gesehen wird, konkret ist für eine Kante $e = (u,v)$ mit $f(u,v)$ immer $f\left((u,v)\right)$ gemeint.
 
 \begin{definition}
 	\label{def:flussnetzwerk}
-	Ein Flussnetzwerk $(G,c,s,t,f)$ besteht aus dem Netzwerk $(G,c,s,t)$ und einem Fluss $f$, der in jeder Kante aus $G$ wohldefiniert ist.
+	Ein Flussnetzwerk $(G,c,s,t,f)$ besteht aus dem Netzwerk $(G,c,s,t)$ und einem Fluss $f$, der in jeder Kante aus $G$ wohldefiniert ist. Der \emph{Wert} eines Flusses ist definiert als $\text{val}(f) = \sum_{e\in \delta^-(s)}f(e)$, wobei $\delta^-(s)$ die Menge der ausgehenden Kanten von $s$ darstellt.
 \end{definition}
 \begin{definition}
 	\label{def:valid_fluss}
@@ -34,12 +34,13 @@ Es sei angemerkt, dass im folgenden die Notation der Kapazitäts und der Flussfu
 	\begin{itemize}
 		\item Flusserhaltung: $\forall \ v \in V \setminus \{ s,t \} : \sum_{\substack{u \in V \\ (u,v) \in E}} f(u,v) = \sum_{\substack{w \in V \\ (v,w) \in E}} f(v,w)$
 		\item Kapazitätsbeschränkung: $\forall \ e \in E : f(e) \leq c(e)$
+		\item Eindeutige Flussrichtung: $\forall \ \{(u,v), (v,u)\} \subset E : f(u,v) = 0 \lor f(v,u) = 0$
 	\end{itemize}
 \end{definition}
 
-Mit der Flusserhaltung und der Kapazitätsbeschränkung wird das garantiert, was man sich intuitiv unter einem Fluss vorstellt: Zum einen müssen an jedem Knotenpunkt genauso viele Einheiten eingehen wie ausgehen, es entstehen und "`verschwinden"' Einheiten nur an der Quelle und an der Senke. Zum anderen wird an keiner Kante mehr Fluss zugelassen, als von der Kapazität vorgegeben. Daraus folgt auch, dass bei der Flussberechnung Kanten mit einer Kapazität von $0$ nichtig sind, da einem zulässigen Fluss eine Rolle spielen können. Somit kann man auch vereinfachend als Standard für alle nicht-existente Kanten $e \not \in E$ definieren: $c(e) = f(e) = 0$ 
+Mit Flusserhaltung und Kapazitätsbeschränkung wird das garantiert, was man sich intuitiv unter einem Fluss vorstellt: Zum einen müssen an jedem Knotenpunkt genauso viele Einheiten eingehen wie ausgehen, es entstehen und "`verschwinden"' Einheiten nur an der Quelle und an der Senke. Zum anderen wird an keiner Kante mehr Fluss zugelassen, als von der Kapazität vorgegeben. Außerdem darf nicht zwischen zwei Knoten Fluss in beide Richtungen existieren. Daraus folgt auch, dass bei der Flussberechnung Kanten mit einer Kapazität von $0$ nichtig sind, da diese nicht in einem zulässigen Fluss eine Rolle spielen können. Somit kann man auch vereinfachend als Standard für alle nicht-existente Kanten $e \not \in E$ definieren: $c(e) = f(e) = 0$ 
 
-Im folgenden werden Flussnetzwerke wie in Abbildung~\ref{fig:Beispiel_Flussnetzwerk} mit farbigen Markierungn an jeder Kante mit dem jeweiligen Fluss und der Kapazitäten dargestellt.
+Im folgenden werden Flussnetzwerke wie in Abbildung~\ref{fig:Beispiel_Flussnetzwerk} mit farbigen Markierungen an jeder Kante mit dem jeweiligen Fluss und der Kapazitäten dargestellt.
 
 \begin{figure}[h!]
 	\centering
@@ -69,7 +70,7 @@ Die Stärke und Effizienz eines Algorithmus wird maßgeblich durch die dahinter 
 	\end{itemize}
 \end{definition}
 
-Die Residuakapazität ist als Funktion für zulässige Flüsse $f$ wohldefiniert, da $c(e) = f(e) = 0$ automatisch gilt für Kanten $e \not \in E$ und in jedem zulässigen Fluss $f(e)$ von oben durch $c(e)$, wodurch auch ein Wert im $\R_0^+$ garantiert ist.
+Die Residualkapazität ist als Funktion für zulässige Flüsse $f$ wohldefiniert, da $c(e) = f(e) = 0$ automatisch gilt für Kanten $e \not \in E$ und in jedem zulässigen Fluss $f(e)$ von oben durch $c(e)$, wodurch auch ein Wert im $\R_0^+$ garantiert ist.
 
 
 \begin{figure}[h]
@@ -79,33 +80,136 @@ Die Residuakapazität ist als Funktion für zulässige Flüsse $f$ wohldefiniert
 	\caption{ein Flussnetzwerk mit dem dazugehörigen Residualgraphen}
 \end{figure}
 
-Wie Ford und Fulkerson in einem 
+Augmentierende Pfade sind in der Ford-Fulkerson-Methode das Mittel, welches die Flüsse iterativ verbessert und idealerweise zu einem Maximum führt. Das Ziel ist es entlang eines $s$-$t$-Pfad den aktuellen zulässigen, aber noch nicht maximalen Fluss $f$ um einen bestimmtern Wert $\gamma$ zu verbessern.
 
+\begin{definition}
+	\label{def:augment_pfad}
+	Für ein Flussnetzwerk $(G,c,s,t,f)$ mit Residualkapazitäten $c_f$ ist ein augmentierender Pfad $P = (e_1, e_2, ..., e_{\ell})$ ein einfacher (kreisfreier) $s$-$t$-Pfad mit einem Wert $\gamma > 0$, sodass $\forall \, e_i \in P: c_f(e_i) \geq \gamma$.
+\end{definition} 
+
+Sei $f$ ein zulässiger Fluss, mit einem augmentierenden Pfad $P = (e_1, e_2, ..., e_{\ell})$ und einem Wert $\gamma > 0$. $f$ wird nun entlang von $P$ um $\gamma$ augmentiert, sprich es wird $f'$ wie folgt definiert:
+$$f'(u,v) = \left\{ \begin{matrix}
+f(u,v) + \gamma & \text{falls } f(u,v) \geq 0 \land (u,v) \in P\\
+\max\{0, f(u,v) - \gamma\} & \text{falls } f(u,v) > 0 \land (v,u) \in P\\
+\max\{0, \gamma - f(v,u)\}  & \text{falls } f(v,u) > 0 \land (u,v) \in P\\
+0  & \text{falls } f(v,u) > 0 \land (v,u) \in P\\
+f(u,v) & \text{sonst}
+\end{matrix}\right.$$
+\footnote{vielleicht stattdessen augment Pfade in normalen Graphen definieren und dann im Residualgraphen äquivalent finden?
+}
+
+\begin{figure}[h]
+	\centering
+	\input{../figs/2_1_4_augment_path_example}
+	\label{fig:Beispiel_Augment_path}
+	\caption{ein Flussnetzwerk mit dem dazugehörigen Residualgraphen}
+\end{figure}
+
+\paragraph*{Behauptung} Nach dem augmentieren ist $f'$ ebenfalls ein zulässiger Fluss. Dies ist auch intuitiv klar, da ein augmentierender Pfad über die Restkapazitäten definiert ist.
+
+Zeige, dass $f'$ alle drei Eigenschaften eines zulässigen Flusses besitzt:
+
+Betrachte für die eindeutige Flussrichtung und Kapazitätsbeschränkung nur gegenläufige Kantenpaare zu betrachten, die teilweise in $P$ enthalten sind, da sich der Fluss auf allen anderen Kantenpaaren gegenüber $f$ nicht verändert und die Eigenschaften nach Voraussetzung bereits erfüllt sind. Sei also $(u,v), (v,u)$ mit $(u,v) \in P$. Dann gilt nach Definition $\gamma \leq c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$. 
 \begin{itemize}
-	\item Die Ford-Fulkerson-Methode besteht darin, dass nacheinander immer weiter augementierende Pfade gefunden werden, über die der Fluss maximal augmentiert (aka die minimale Restkapazität der beteiligten Kanten)
-	\item Satz: Wenn Fluss nicht weiter augmentiert werden kann, ist er maximal! - kann man das ohne Min-Cut zeigen?
-	\item Beweis Korrektheit der Methode
-	\item Satz: Algorithmus terminiert bei ganzzahligen, endlichen Graphen
-	\item Beweis, dass der Fluss in jedem Schritt um mindestens eins größer wird, und weil Fluss z.B. durch ausgehende Kanten von s begrenzt ist, muss Algorithmus daher terminieren. Bemerkung, dass daraus auch die Terminierung auf Graphen mit rationalen Kapazitäten folgt, wenn man mit kgV(Nenners) multipliziert.
-	\item Laufzeit abhängig von maximalen Fluss, Beispiel mit Doppeldreieck-Graph
-	\item Gegenbeispiel schön anschaulich
+	\item[]Falls $f(u,v) > 0$
+	\begin{align*}
+		f'(u,v) &= f(u,v) + \gamma  \\
+		&\leq f(u,v) + c_f(u,v)  \\
+		&= f(u,v) + c(u,v) - f(u,v) + f(v,u)  \\
+		&= c(u,v) + 0 \\
+		f'(v,u) &= 0 \leq c(v,u)
+	\end{align*}
+	\item[]Falls $f(v,u) > 0$
+	\begin{align*}
+		f'(u,v) &= \max\{0, \gamma - f(v,u)\} \\
+		&\leq \max\{0, c_f(u,v) - f(v,u)\} \\
+		&= \max\{0, c(u,v) - f(u,v) + f(v,u)-f(v,u)\} \\
+		&= \max\{0, c(u,v) + 0\}\leq c(u,v) \\
+		f'(v,u) &= \max\{0, f(v,u) - \gamma\} \\
+		&\leq \max\{0, f(v,u)\} \leq c(v,u)
+	\end{align*}
 \end{itemize}
 
+Sei $v_i$ ein Knoten im Pfad $P$, jedoch weder $s$ noch $t$. Daher gibt es $v_{i-1}, v_{i+1}$, sodass $(v_{i-1}, v_i), (v_i, v_{i+1}) \in P$. Dann gilt:
 \begin{itemize}
-	\item Edmond und Karp haben herausgefunden, dass man Terminierung garantieren kann, wenn man immer auf dem (bezüglich Kantenzahl) kürzesten Pfad augmentiert.
+	\item[]Falls $f(v_{i-1}, v_i) \geq 0 \land f(v_i, v_{i-1}) = 0$
+	\begin{align*}
+		f'(v_{i-1}, v_i) - f'(v_i, v_{i-1}) &= f(v_{i-1}, v_i) + \gamma + 0 \\
+		&= f(v_{i-1}, v_i) - 0 + \gamma \\
+		&= f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + \gamma
+	\end{align*}
+	\item[]Falls $f(v_i, v_{i-1}) > 0 \land f(v_{i-1}, v_i) = 0$
+	\begin{align*}
+		f'(v_{i-1}, v_i) - f'(v_i, v_{i-1}) &= \max\{0, \gamma - f(v_i, v_{i-1})\} - (\max\{0, f(v_i, v_{i-1}) - \gamma\}) \\
+		&= \max\{0, \gamma - f(v_i, v_{i-1})\} + (\min\{0, \gamma - f(v_i, v_{i-1}) \} \\
+		&= 0 + \gamma - f(v_i, v_{i-1}) \\
+		&= f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + \gamma
+	\end{align*}
+	\item[]Falls $f(v_i, v_{i+1}) \geq 0 \land f(v_{i+1}, v_i) = 0$
+	\begin{align*}
+		f'(v_{i+1}, v_i) - f'(v_i, v_{i+1}) &= 0 - \left( f(v_i, v_{i+1}) + \gamma \right)\\
+		&= f(v_{i+1}, v_i) - f(v_i, v_{i+1}) - \gamma		
+	\end{align*}
+	\item[]Falls $f(v_{i-1}, v_i) \geq 0 \land f(v_i, v_{i-1}) = 0$
+	\begin{align*}
+		f'(v_{i+1}, v_i) - f'(v_i, v_{i+1}) &= \max\{0, f(v_{i+1}, v_i) - \gamma\} - \left(  \max\{0, \gamma - f(v_{i+1}, v_i)\} \right)\\
+		&= \max\{0, f(v_{i+1}, v_i) - \gamma\} + \left(  \min\{0, f(v_{i+1}, v_i) - \gamma\} \right)\\
+		&= 0 + f(v_{i+1}, v_i) - \gamma \\
+		&= f(v_{i+1}, v_i) - 0 - \gamma \\
+		&= f(v_{i+1}, v_i) - f(v_i, v_{i+1}) - \gamma		
+	\end{align*}
+
+	\item[] Insgesamt gilt in jedem Fall
+	$$ f'(v_{i-1}, v_i) - f'(v_i, v_{i-1}) + f'(v_{i+1}, v_i) - f'(v_i, v_{i+1}) = f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + \gamma + f(v_{i+1}, v_i) - f(v_i, v_{i+1}) - \gamma = f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + f(v_{i+1}, v_i) - f(v_i, v_{i+1})$$
+\end{itemize}
+
+Darauf folgt für die Flusserhaltung in $v_i$:
+\begin{align*}
+	&\sum_{u \in V} f'(u,v_i) - \sum_{w \in V} f'(v_i, w) \\
+	= &f'(v_{i-1}, v_i) + f'(v_{i+1}, v_i) + \sum_{u \in V \setminus \{v_{i-1}, v_{i+1}\}} f'(u,v_i) - f'(v_i, v_{i-1}) - f'(v_i, v_{i+1}) - \sum_{w \in V \setminus \{v_{i-1}, v_{i+1}\}} f'(v_i, w) \\
+	= &f'(v_{i-1}, v_i) - f'(v_i, v_{i-1}) + f'(v_{i+1}, v_i) - f'(v_i, v_{i+1}) + \sum_{u \in V \setminus \{v_{i-1}, v_{i+1}\}} f'(u,v_i) - \sum_{w \in V \setminus \{v_{i-1}, v_{i+1}\}} f'(v_i, w) \\
+	= &f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + \gamma + f(v_{i+1}, v_i) - f(v_i, v_{i+1}) - \gamma + \sum_{u \in V \setminus \{v_{i-1}, v_{i+1}\}} f(u,v_i) - \sum_{w \in V \setminus \{v_{i-1}, v_{i+1}\}} f(v_i, w) \\
+	= &\sum_{u \in V} f(u,v_i) - \sum_{w \in V} f(v_i, w)
+\end{align*}	
+
+Da die Flusssumme somit in jedem Knoten auf dem Pfad mit Ausnahme von $s$ und $t$ nicht verändert, wird die Flusserhaltung aufrechterhalten. Zusammen mit der oben nachgewiesenen Eindeutigkeit der Flussrichtung und den eingehaltenen Kapazitätsbeschränkungen ist $f'$ damit wieder ein zulässiger Fluss. In AbbildungXXX ist ein solcher augmentierender Pfad im Residualgraphen eingezeichnet, sowie der resultierende Fluss $f'$.
+
+Die Ford-Fulkerson-Methode besteht darin, dass nacheinander immer weiter augmentierende Pfade gefunden werden. Eine zentrale Aussage ist hierbei, dass ein Fluss genau dann maximal ist, wenn es keinen augmentierenden Pfad gibt. Dadurch ergibt sich eine ziemlich simple Methode, bei der einfache $s$-$t$-Pfade im Residualgraphen gesucht werden. Da im Residualgraphen nur Kanten mit positiver Residualkapazität enthalten erhält man auf diese Art unweigerlich einen augmentierenden Pfad. Es stellt sich jedoch die Frage, wie viele Iterationen zu einem Ende führen oder ob es Fälle gibt, in denen trotz unendlich vieler Iterationen noch keine optimale Lösung gefunden wird.
+
+Leider gibt es für die allgemeine Formulierung zwei Beispiele, die ausnutzen, wie unkonkret die Ford-Fulkerson-Methode ist.
+
+In Anhang XXX ist ein Beispiel von einem reellwertigen Netzwerk gezeigt, in dem unendlich viele Augmentierungen durchgeführt werden können, ohne dass das Maximum erreicht wird (es ist z.B. nicht sinnvoll um einen Wert $\gamma$ zu augmentieren, der nicht möglichst hoch ist). Immerhin gilt für die Methode von Ford und Fulkerson, dass bei ganzzahligen Kapazitätswerten alle sinnvollen augmentierenden Pfade auch ganzzahlig sind. Dadurch, dass alle augmentierenden Pfade ganzzahlig sind und mit jeder Augmentierung der Wert des Flusses daher um einen ganzzahligen Wert steigt, ist in diesem Fall die Anzahl der Augmentierungen durch den Wert des maximalen Fluss beschränkt. In Abbildung XXX werden z.B. bis zu $2N$ Schritte benötigt um den Netzwerkfluss von $0$ 0 zu einem Maximum zu führen. 
+
+Der erste Algorithmus, der im Westen bekannt wurde mit eine stark polynomiellen Laufzeit\footnote{d.h. dessen Laufzeit unabhängig von den Kantenkapazitäten ist und nur noch durch die Anzahl an Knoten und Kanten bedingt ist}, war die Variante, wie sie von Edmonds und Karp vorgeschlagen wurde. Die Änderung war denkbar simpel, bei der Auswahl des augmentierenden Pfad wird zusätzlich konkretisiert, dass es sich um einen \emph{kürzesten} Pfad von $s$ nach $t$ in $G_f$ handeln soll.
+
+\begin{algorithm}
+\caption{Edmonds-Karp-Algorithmus}\label{alg:edmonds-karp}
+\KwData{$G = (V, E)$ mit Kantenkapazitäten $c: E \to \R^+_0$}
+\KwResult{$f: E \to \R^+_0$}
+ \Comment*[r]{Falls nicht bereits ein zulässiger Fluss gegeben ist}
+$\forall\, e \in E: f(e) = 0$\;
+$\forall\, (u,v) \in E: c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$\;
+\While{$\exists$ augmentierender Pfad}{
+	$P \gets $ ein kürzester augmentierender Pfad \;
+  	$\gamma \gets \min\{c_f(e)|e \in P\}$ \;
+  	augmentiere $f$ entlang von $P$ um $\gamma$\;
+}
+\end{algorithm}
+
+
+
+\begin{itemize}
+	\item Edmonds und Karp haben herausgefunden, dass man Terminierung garantieren kann, wenn man immer auf dem (bezüglich Kantenzahl) kürzesten Pfad augmentiert.
 	\item deren Arbeit wurde 1970 veröffentlicht und hatte auf die Originalform des DA keinen Einfluss, interessanterweise aber ist die Grundidee dem DA nicht unähnlich, sich die augmentierenden Pfade der Länge nach sortiert anzuschauen
 	\item PSEUDO-CODE: Edmonds-Karp-Algorithmus
 	\item das Finden der kürzesten Pfade lässt sich schnell per Breitensuche umsetzen, ist also auch effektiv umsetzbar
 	\item Skizzierung des Beweises, dass die Länge der gefundenen Pfade schwach monoton steigt und wegen Bottleneck-Kanten-argument, nach maximal $\frac{mn}{2}$ Schritten beendet wird, wobei jeder Schritt $O(m +n)$ ist, da Breitensuche
 \end{itemize}
 
-Ford und Fulkerson bringen die Idee von Residualgraphen rein, augmentierender Pfad. Kurz skizzieren, wieso die Methode korrekt ist, aber im reellen Fall unbedingt terminiert (1,5-2 Seiten, inklusive 1-2 Graphen)
-
 Arbeit von Edmonds und Karp erklären, die jedoch den originalen Algorithmus nur im Nachhinein geprägt hat.\cite{Korte.2018}
 
 %% This declares a command \Comment
 %% The argument will be surrounded by /* ... */
-\SetKwComment{Comment}{/* }{ */}
 
 \begin{algorithm}
 \caption{An algorithm with caption}\label{alg:two}
