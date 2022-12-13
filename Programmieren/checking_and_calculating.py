@@ -13,8 +13,8 @@ def flow_correctness(G, s, t):
     for u, v, val in G.edges.data('f', default = 0):
         node_balance[u] -= val
         node_balance[v] += val
-        if G[u][v]["weight"] < val:
-            faulty_edges[(u,v)] = (G[u][v]["weight"], val)
+        if G[u][v]["weight"] < val and abs(val - G[u][v]["weight"]) > 1e-14:
+            faulty_edges[(u,v)] = (G[u][v]["weight"], val, val - G[u][v]["weight"])
     unbalanced_nodes = {}
     for n in G:
         if abs(node_balance[n]) > 1e-14:
@@ -62,12 +62,15 @@ def algorithm_correctness (alg,
     if specific_graph:
         graph_types = ["specific graph"]
     
+    print(f"++++++ Commencing Test on ++++++\n{alg_string}\n________________________________")
+    
     for graph_type in graph_types:
-        print("Testing: ", graph_type)
+        print("Testing: ", graph_type, end = "\t")
         generate_graph = specific_graph or getattr(generate, graph_type)
         time_passed = 0
         n = smallest_n or 75
         while time_passed < 1:
+            print(n, end = "\t")
             test_graph = specific_graph or generate_graph(n)
             start = time.time()
             if "fixed_start" in test_graph.graph:
@@ -76,22 +79,24 @@ def algorithm_correctness (alg,
                 s, t = random.choices(list(test_graph.nodes), k = 2)
             correct_flow_val = nx.maximum_flow(test_graph, s, t, capacity="weight")[0]
             calculated_flow = alg(test_graph, s, t)
+            if type(calculated_flow) is tuple:
+                calculated_flow = calculated_flow[-1]
+            
             correctness = flow_correctness(test_graph, s, t)
             if correctness[0]:
-                print("Correct Flow", end="\t")
                 if abs(correct_flow_val - calculated_flow) > 1e-12:
-                    print("Potenzial nicht ausgereizt: ", calculated_flow, correct_flow_val, 
+                    print("\nPotenzial nicht ausgereizt: ", calculated_flow, correct_flow_val, 
                           "diff", np.abs(correct_flow_val - calculated_flow))
                     error = True
-                else:
-                    print("is maximal")
             else:
+                print("")
                 for s in correctness[1:]:
                      print(s)
                 print("Error with: ", graph_type, n)
                 return False
             time_passed = time.time() - start
             n *= 2
+        print("")
     if not error:
         print(alg_string + " has passed all tests.")
         return True
