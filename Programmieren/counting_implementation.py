@@ -3,46 +3,6 @@ import queue
 from collections import defaultdict
 import operator
 
-class operation_counter():
-    def __init__(self):
-        self.ops = defaultdict(int)
-        
-    def __str__(self):
-        return str(self.ops)
-        
-    def __repr__(self):
-        return str(self)
-    
-    def op(self, func, *param):
-        return self.do(operator, func, *param)
-        
-    def do(self, obj, func, *param, count = 1):
-        self.ops[func] += count
-        if len(param) == 0:
-            return getattr(obj, func)()
-        return getattr(obj, func)(*param)
-        
-    def do_param(self, obj, func, *param, **named_param):
-        self.ops[func] += 1
-        if len(param) == 0:
-            return getattr(obj, func)()
-        return getattr(obj, func)(*param, **named_param)
-        
-    def func(self, funct, *param, count = 1):
-        self.ops[funct] += count
-        if len(param) == 0:
-            return funct()
-        return funct(*param)
-        
-    def get_max(self, a, b):
-        self.ops["get_max"] += 1
-        return max(a, b)
-        
-    def get_min(self, a, b):
-        self.ops["get_min"] += 1
-        return max(a, b)
-
-
 ######### main_algorithms #########
 
 def very_slow_ford_fulkerson (G, s = "s", t = "t"):
@@ -126,19 +86,22 @@ def augment_along_Path_simplistic (G, P, count, val = None):
     if not val:
         val = count.func(min, [G[u][v]["res"] for u, v in path], count = len(path))      ###
     for u,v in path:
-        G[u][v]["f"] = count.op("iadd", G[u][v]["f"], val)                               ###
+        G[u][v]["f"] = count.op("iadd", G[u][v]["f"],  count.get_max(0, count.op("sub", val, G[v][u]["f"])))      ###
         G[v][u]["f"] = count.get_max(0, count.op("sub", G[v][u]["f"], val))              ###
             
-def find_path_with_res_DFS(G, s, t, count, current_path = None):
+def find_path_with_res_DFS(G, s, t, count, current_path = None, visited = None):
     if not current_path:                                 ###
         current_path = []                                ###
-    current_path = count.op("iconcat", current_path, [s])###
+    if not visited:
+        visited = count.func(set)                        ###
+    count.do(current_path, "append", s)                  ###
+    count.do(visited, "add", s)                          ###
     if count.op("eq", s, t):                             ###
         return current_path
     
     for neighbor in G[s]:
-        if not count.op("contains", current_path, neighbor) and count.op("gt", G[s][neighbor]["res"], 0):         ###
-            next_path = find_path_with_res_DFS(G, neighbor, t, count, current_path)
+        if not count.op("contains", visited, neighbor) and count.op("gt", G[s][neighbor]["res"], 0):         ###
+            next_path = find_path_with_res_DFS(G, neighbor, t, count, current_path, visited)
             if next_path:
                 return next_path
             else:
@@ -170,7 +133,7 @@ def augment_in_res_graph (G, P, count):
     val = count.func(min, [G[u][v]["res"] for u, v in path], count = len(path))           ###
     for (u,v) in path:
         G[u][v]["res"] = count.get_max(0, count.op("sub", G[u][v]["res"], val))         ###
-        G[v][u]["res"] = count.op("iadd", G[u][v]["res"], val)                          ###
+        G[v][u]["res"] = count.op("iadd", G[v][u]["res"], val)                          ###
 
 def rank_all_dist_BFS(G, s, t, count):
     visited = {s}
@@ -196,7 +159,7 @@ def augment_with_DFS_no_backtrack(G, current, t, count, current_path = None):
     for next_node in G[current]:
         if (count.op("eq", G.nodes[next_node]["dist"],  G.nodes[current]["dist"] + 1) and 
                                      count.op("gt", G[current][next_node]["res"], 0)):    ###
-            current_path = count.op("iconcat", current_path, [(current, next_node)])                      ###
+            count.do(current_path, "append", (current, next_node))                      ###
             if count.op("eq", next_node, t):             ###
                 eps = count.func(min, [G[u][v]["res"] for u, v in current_path], count = len(current_path)) ###
                 for (u,v) in current_path:
@@ -316,8 +279,7 @@ def preflow_push_nach_KorteVygen(G, s, t, count):
                 if count.op("gt", data_struct[u][0], 0):                                                             ###
                     for v in successor[u]:
                         if count.op("lt", temp_flow[(u,v)], G[u][v]["res"]) and not count.op("contains", done, v):   ###
-                            delta = count.get_min(count.op("sub", G[u][v]["res"], 
-                                                           temp_flow[(u,v)]), data_struct[u][0])                     ###
+                            delta = count.get_min(count.op("sub", G[u][v]["res"], temp_flow[(u,v)]), data_struct[u][0])        ###
                             temp_flow[(u,v)] = count.op("iadd", temp_flow[(u,v)], delta)                             ###
                             data_struct[u][0] = count.op("isub", data_struct[u][0], delta)                           ###
                             data_struct[v][0] = count.op("iadd", data_struct[v][0], delta)                           ###
@@ -351,3 +313,78 @@ def reset_Graph(G):
         for entry in [d for d in data]:
             if entry != "subset":
                 del G.nodes[n][entry]
+                
+
+
+class operation_counter():
+    def __init__(self):
+        self.ops = defaultdict(int)
+        
+    def __str__(self):
+        sorted_outcome = {}
+        sorted_outcome = self.summarize()
+        return str(sorted_outcome)
+        
+    def __repr__(self):
+        return str(self)
+    
+    def op(self, func, *param):
+        return self.do(operator, func, *param)
+        
+    def do(self, obj, func, *param, count = 1):
+        self.ops[func] += count
+        if len(param) == 0:
+            return getattr(obj, func)()
+        return getattr(obj, func)(*param)
+        
+    def do_param(self, obj, func, *param, **named_param):
+        self.ops[func] += 1
+        if len(param) == 0:
+            return getattr(obj, func)()
+        return getattr(obj, func)(*param, **named_param)
+        
+    def func(self, funct, *param, count = 1):
+        self.ops[funct] += count
+        if len(param) == 0:
+            return funct()
+        return funct(*param)
+        
+    def get_max(self, a, b):
+        self.ops["get_max"] += 1
+        return max(a, b)
+        
+    def get_min(self, a, b):
+        self.ops["get_min"] += 1
+        return min(a, b)
+    
+    def summarize(self):
+        sorted_outcome = {}
+        sorted_outcome["arithmetic"] = (self.ops['sub'] + 
+                                        self.ops['add'] + 
+                                        self.ops['iadd'] + 
+                                        self.ops['isub'])
+        sorted_outcome["HashSet_op"] = (self.ops['contains'] + 
+                                        self.ops['has_edge'] + 
+                                        self.ops['add_edge'])
+        sorted_outcome["Queue_op"] = (self.ops['put'] + 
+                                        self.ops['empty'] + 
+                                        self.ops["get"])
+        sorted_outcome["comparison"] = (self.ops['gt'] + 
+                                        self.ops['eq'] + 
+                                        self.ops['ne'] + 
+                                        self.ops['lt'] +
+                                        self.ops['get_min'] +
+                                        self.ops['get_max'])
+        sorted_outcome["List_op_constant_time"] = (self.ops['append'] + 
+                                        self.ops['pop'])
+        sorted_outcome["List_op_lin_time"] = (self.ops['reverse'] +
+                                              self.ops['pairwise'])
+        sorted_outcome["min"] = self.ops['<built-in function min>']
+        return sorted_outcome        
+        
+        
+        
+        
+        
+        
+

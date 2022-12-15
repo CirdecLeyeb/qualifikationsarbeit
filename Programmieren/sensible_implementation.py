@@ -17,6 +17,7 @@ def very_slow_ford_fulkerson (G, s = "s", t = "t"):
         flow_sum += G[s][v]["f"]
     return flow_sum
 
+
 def simple_Edmonds_Karp (G, s = "s", t = "t"):
     initResidGraph(G)
     P = find_path_with_res_BFS(G, s, t)
@@ -24,7 +25,8 @@ def simple_Edmonds_Karp (G, s = "s", t = "t"):
         augment_in_res_graph (G, P)
         P = find_path_with_res_BFS(G, s, t)
     return residual_graph_to_flow(G, s, t)
-                
+           
+    
 def dinic_nach_cherkassky_no_backtrack(G, s = "s", t = "t"):
     initResidGraph(G)
     rank_all_dist_BFS(G, s, t)
@@ -32,7 +34,8 @@ def dinic_nach_cherkassky_no_backtrack(G, s = "s", t = "t"):
         augment_with_DFS_no_backtrack(G, s, t)
         rank_all_dist_BFS(G, s, t)
     return residual_graph_to_flow(G, s, t)
-                
+
+
 def dinic_nach_cherkassky(G, s = "s", t = "t"):
     initResidGraph(G)
     nodes_to_reset = set(G.nodes)
@@ -41,7 +44,8 @@ def dinic_nach_cherkassky(G, s = "s", t = "t"):
         augment_with_DFS(G, s, t)
         rank_all_dist_BFS_smart(G, s, t, nodes_to_reset)
     return residual_graph_to_flow(G, s, t)
-                
+
+
 def dinic_nach_cherkassky_old(G, s = "s", t = "t"):
     initResidGraph(G)
     rank_all_dist_BFS(G, s, t)
@@ -49,7 +53,8 @@ def dinic_nach_cherkassky_old(G, s = "s", t = "t"):
         augment_with_DFS(G, s, t)
         rank_all_dist_BFS(G, s, t)
     return residual_graph_to_flow(G, s, t)
-        
+
+
 def max_flow_by_preflow_push(G, s = "s", t = "t"):
     initResidGraph(G)
     additional_flow = preflow_push_nach_KorteVygen(G, s, t)
@@ -59,6 +64,7 @@ def max_flow_by_preflow_push(G, s = "s", t = "t"):
             G[v][u]["res"] += additional_flow[(u,v)]
         additional_flow = preflow_push_nach_KorteVygen(G, s, t)
     return residual_graph_to_flow(G, s, t)
+
 
 
 
@@ -80,19 +86,22 @@ def augment_along_Path_simplistic (G, P, val = None):
     if not val:
         val = min([G[u][v]["res"] for u, v in path])
     for u,v in path:
-        G[u][v]["f"] += val
+        G[u][v]["f"] += max(0, val - G[v][u]["f"])
         G[v][u]["f"] = max(0, G[v][u]["f"] - val)
             
-def find_path_with_res_DFS(G, s, t, current_path = None):
+def find_path_with_res_DFS(G, s, t, current_path = None, visited = None):
     if not current_path:
         current_path = []
-    current_path += [s]
+    if not visited:  #############
+        visited = set() ##########
+    current_path.append(s)##########
+    visited.add(s) ######
     if s == t:
         return current_path
     
     for neighbor in G[s]:
-        if neighbor not in current_path and G[s][neighbor]["res"] > 0:
-            next_path = find_path_with_res_DFS(G, neighbor, t, current_path)
+        if neighbor not in visited and G[s][neighbor]["res"] > 0:#########
+            next_path = find_path_with_res_DFS(G, neighbor, t, current_path, visited)
             if next_path:
                 return next_path
             else:
@@ -149,7 +158,7 @@ def augment_with_DFS_no_backtrack(G, current, t, current_path = None):
         current_path = []
     for next_node in G[current]:
         if G.nodes[next_node]["dist"] ==  G.nodes[current]["dist"] + 1 and G[current][next_node]["res"] > 0:
-            current_path += [(current, next_node)]
+            current_path.append((current, next_node))
             if next_node == t:
                 eps = min(G[u][v]["res"] for u,v in current_path)
                 for (u,v) in current_path:
@@ -162,6 +171,7 @@ def augment_with_DFS_no_backtrack(G, current, t, current_path = None):
                 if current_path:
                     current_path.pop()
 
+                    
 def rank_all_dist_BFS_smart(G, s, t, nodes_to_reset = []):
     for n in nodes_to_reset:
         G.nodes[n]["dist"] = float("inf")
@@ -204,6 +214,8 @@ def augment_with_DFS(G, current, t, current_path = None):
         current_path.pop()
         return current_path[-1]
 
+    
+    
 def residual_graph_to_flow(G, s, t):
     for (u,v) in G.edges:
         G[u][v]["f"] = max(0, G[u][v]["weight"] - G[u][v]["res"])
@@ -287,6 +299,7 @@ def preflow_push_nach_KorteVygen(G, s, t):
                     data_struct[last_active_v][0] = 0
                 done.add(last_active_v)
     return temp_flow
+
 
 def reset_Graph(G):
     for (u,v) in G.edges:

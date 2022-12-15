@@ -12,7 +12,7 @@
 \begin{itemize}
 	\item Ziel ist es nun zu untersuchen, wie anfällig der Dinic-Algorithmus ist, in den worst-case-Fall zu fallen
 	\item Dazu der Vergleich mit verschiedenen Härtegraden, und die Frage, ob der Preflow-Push-Algorithmus, der meistens schon der Default-Algorithmus ist, besser perfomt oder ähnliche Schwachstellen aufweist.
-	\item noch was
+	\item Es wird mit networkx unter python gearbeitet...
 \end{itemize}
 
 \subsection{Erklärung der Graphkategorien}
@@ -21,32 +21,37 @@
 
 \begin{itemize}
 	\item 3 Graphkategorien aktuell angestrebt: Scheduling, GrabCut, Flow-Balanced-Bipartition
-	\item Dazu der Vergleich mit verschiedenen Härtegraden, und die Frage, ob der Preflow-Push-Algorithmus, der meistens schon der Default-Algorithmus ist, besser perfomt oder ähnliche Schwachstellen aufweist.
+	\item Beschreibung der Graphen und wie die Beispiele gewählt/zufällig erstellt werden
 	\item noch was
 \end{itemize}
 
-\subsection{Erstellung der teilrandomisierten Graph}
-\label{subsec:erstellung_graphen}
-%\blindtext
 
-\subsection{Laufzeitvergleich}
+\subsection{Laufzeit- und Operationsvergleich}
 \label{subsec:laufzeitvergleich}
-%\blindtext
+
+\begin{itemize}
+	\item Erkläre, dass Schleifen und einzelne Operationen gezählt werden sollen.
+	\item im Anhang beschreiben, dass es einmal die "normale", aber lesbare Implementierung gibt, und dann die hoffnungslos unlesbare Version, die nur zum auslesen der Operationen ist.
+\end{itemize}
 
 \subsection{Hypothese}
 \label{sec:hypothese}
-%\blindtext
+
+Ich gehe davon aus, dass dinic insbesondere beim Matching extrem viel Aufwand spart, aber beim GrabCut hoffnungslos hinter preflow-push bleibt. 
 
 \section{Zusammenfassung der Ergebnisse}
 \label{sec:ergebnisse}
-%\blindtext
+
+Mögichst schön darstellen, ein paar Graphen, wahrscheinlich Balken in drei Farben für die drei Algorithmen, nach Anzahl der Operationen für kleine $n$ und für sehr große $n$.
 
 \subsection{Evaluation der Hypothese}
 \label{sec:bewertung_hypothese}
 
-%\blindtext
+Ich hatte natürlich recht.
 
 \section{Einordnen der Ergebnisse}
 \label{sec:einordnen}
+
+Ja, preflow-push ist schneller, meistens, aber man sollte beachten, dass auch schon bei den kleineren Beispielen öfters ungenauigkeiten, durch Auslöschungen reinkommen, die zwar in einem 0/1-Netzwerk nicht relevant sind, aber bei Zufallswerten sich stark kumulieren. Gleichzeitig sei auch gesagt, dass die Implementation von Preflow-push nicht gerade optimal war!!
 
 \end{document}

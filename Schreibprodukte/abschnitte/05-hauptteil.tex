@@ -32,9 +32,9 @@ Es sei angemerkt, dass im folgenden die Notation der Kapazitäts- und der Flussf
 	\label{def:valid_fluss}
 	Ein zulässiger Fluss $f$ erfüllt im Flussnetzwerk $(G,u,s,t, f)$ folgende Eigenschaften:
 	\begin{itemize}
-		\item Flusserhaltung: $\forall \ v \in V \setminus \{ s,t \} : \sum_{\substack{u \in V \\ (u,v) \in E}} f(u,v) = \sum_{\substack{w \in V \\ (v,w) \in E}} f(v,w)$
 		\item Kapazitätsbeschränkung: $\forall \ e \in E : f(e) \leq c(e)$
 		\item Eindeutige Flussrichtung: $\forall \ \{(u,v), (v,u)\} \subset E : f(u,v) = 0 \lor f(v,u) = 0$
+		\item Flusserhaltung: $\forall \ v \in V \setminus \{ s,t \} : \sum_{\substack{u \in V \\ (u,v) \in E}} f(u,v) - \sum_{\substack{w \in V \\ (v,w) \in E}} f(v,w) = 0$
 	\end{itemize}
 \end{definition}
 
@@ -45,7 +45,7 @@ Im folgenden werden Flussnetzwerke wie in Abbildung~\ref{fig:Beispiel_Flussnetzw
 \begin{figure}[h!]
 	\centering
 	\input{../figs/2_1_1_flow_example}
-	\caption{ein Netzwerk mit zulässigem Fluss}
+	\caption{Beispielnetzwerk mit zulässigem Fluss}
 	\label{fig:Beispiel_Flussnetzwerk}
 \end{figure}
 
@@ -55,7 +55,7 @@ Beide Flüsse in Abbildung~\ref{fig:nicht_zulassigeFlusse} sind nicht zulässig,
 \begin{figure}[h]
 	\centering
 	\input{../figs/2_1_2_invalid_flows_example}
- 	\caption{nicht-zulässige Flüsse}
+ 	\caption{Beispiele für nicht-zulässige Flüsse}
 	\label{fig:nicht_zulassigeFlusse}
 \end{figure}
 
@@ -77,10 +77,41 @@ Die Residualkapazität ist als Funktion für zulässige Flüsse $f$ wohldefinier
 	\centering
 	\input{../figs/2_1_3_resid_Graph_example}
 	\label{fig:Beispiel_Residualgraph}
-	\caption{ein Flussnetzwerk mit dem dazugehörigen Residualgraphen}
+	\caption{Flussnetzwerk mit dem dazugehörigen Residualgraphen}
 \end{figure}
 
-Augmentierende Pfade sind in der Ford-Fulkerson-Methode das Mittel, welches die Flüsse iterativ verbessert und idealerweise zu einem Maximum führt. Das Ziel ist es entlang eines $s$-$t$-Pfad den aktuellen zulässigen, aber noch nicht maximalen Fluss $f$ um einen bestimmtern Wert $\gamma$ zu verbessern.
+Für ein Netzwerk mit gegebenen Kantenkapazitäten kann man auch eindeutig, sofern existent, aus dem Residualnetzwerk einen zugehörigen, zulässigen Fluss berechnen mit $f(u,v) = \max(0, c(u,v) - c_f(u,v))$. Dadurch kann auch alleine im Residualnetzwerk abgelesen werden, ob ein Fluss zulässig ist. 
+
+\paragraph*{Behauptung}Wenn zu einem Netzwerk $(G,c,s,t)$ nichtnegative Werte $c_f(e)$ gegeben sind, sodass
+\begin{enumerate}
+	\item[(1)] Auf jeder Doppelkante $(u,v), (v,u)$ gilt $$c(u,v) -c_f(u,v) = -(c(v,u) - c_f(v,u))$$
+	\item[(2)] An jedem Knoten $v \in V \setminus \{ s,t \}$ gilt
+	$$\sum_{u \in V} c(u,v) = \sum_{u \in V} c_f(u,v)$$
+\end{enumerate}
+dann ist durch $f(e) = \max(0, c(e) - c_f(e)) \, \forall e \in E$ ein zulässiger Fluss $f$ gegeben, der als Residualkapazitäten $c_f$ besitzt.
+
+\begin{itemize}
+	\item[]\textbf{Kapazitätsbeschränkung}: Sei $e \in E$ beliebig:\\
+	$f(e) = \max(0, c(e) - c_f(e)) \leq c(e) \quad$, da $c(e) \geq 0$ und $c_f(e) \geq 0$.
+	\item[]\textbf{Eindeutige Flussrichtung}: Angenommen $f(u,v) > 0$
+	\begin{align*}
+		&f(u,v) > 0 \\
+		\impl &c(u,v) - c_f(u,v) > 0 \\
+		\impl &c(v,u) - c_f(v,u) < 0 \quad \text{, wg. (1)}\\
+		\impl & f(v,u) = \max(0, c(v,u) - c_f(v,u)) = 0
+	\end{align*}
+	\item[]\textbf{Flusserhaltung}: Für ein $v \in V \setminus \{ s,t \}$
+	\begin{align*}
+		&\sum_{u \in V} f(u,v) - \sum_{w \in V} f(v,w) = \sum_{u \in V} f(u,v) - f(v,u) \quad \text{da $G$ symm.} \\
+		=&\sum_{u \in V} \max(0, c(u,v) - c_f(u,v)) - \max(0, c(v,u) - c_f(v,u)) \\
+		=&\sum_{u \in V} \max(0, c(u,v) - c_f(u,v)) - \max(0, -(c(u,v) - c_f(u,v))) \quad \text{, wg. (1)}\\
+		=&\sum_{u \in V} \max(0, c(u,v) - c_f(u,v)) + \min(0, c(u,v) - c_f(u,v)) \\
+		=&\sum_{u \in V} 0 + c(u,v) - c_f(u,v) \\
+		=&\sum_{u \in V} c(u,v) - \sum_{u \in V} c_f(u,v) = 0 \quad \text{, wg. (2)}
+	\end{align*}
+\end{itemize}
+
+Augmentierende Pfade sind in der Ford-Fulkerson-Methode das Mittel, welches den Fluss iterativ verbessert und idealerweise zu einem Maximum führt. Das Ziel ist es entlang eines $s$-$t$-Pfad den aktuellen zulässigen, aber noch nicht maximalen Fluss $f$ um einen bestimmtern Wert $\gamma$ zu verbessern.
 
 \begin{definition}
 	\label{def:augment_pfad}
@@ -95,84 +126,35 @@ f(u,v) + \gamma & \text{falls } f(u,v) \geq 0 \land (u,v) \in P\\
 0  & \text{falls } f(v,u) > 0 \land (v,u) \in P\\
 f(u,v) & \text{sonst}
 \end{matrix}\right.$$
-\footnote{vielleicht stattdessen augment Pfade in normalen Graphen definieren und dann im Residualgraphen äquivalent finden?
-}
+
+Entsprechung im Residualgraphen!
 
 \begin{figure}[h]
 	\centering
 	\input{../figs/2_1_4_augment_path_example}
 	\label{fig:Beispiel_Augment_path}
-	\caption{ein Flussnetzwerk mit dem dazugehörigen Residualgraphen}
+	\caption{Augmentierung im Flussnetzwerk und zugehörigen Residualgraphen}
 \end{figure}
 
-\paragraph*{Behauptung} Nach dem augmentieren ist $f'$ ebenfalls ein zulässiger Fluss. Dies ist auch intuitiv klar, da ein augmentierender Pfad über die Restkapazitäten definiert ist.
+\paragraph*{Behauptung} Durch Augmentieren eines zulässigen Flusses $f$ mit $P$ und $\gamma$ wie oben definiert entsteht ein ebenfalls zulässiger Fluss $f'$.
 
-Zeige, dass $f'$ alle drei Eigenschaften eines zulässigen Flusses besitzt:
-
-Betrachte für die eindeutige Flussrichtung und Kapazitätsbeschränkung nur gegenläufige Kantenpaare zu betrachten, die teilweise in $P$ enthalten sind, da sich der Fluss auf allen anderen Kantenpaaren gegenüber $f$ nicht verändert und die Eigenschaften nach Voraussetzung bereits erfüllt sind. Sei also $(u,v), (v,u)$ mit $(u,v) \in P$. Dann gilt nach Definition $\gamma \leq c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$. 
+Zeige, dass durch Augmentieren die Anforderungen an den Residualgraphen erhalten bleiben.
 \begin{itemize}
-	\item[]Falls $f(u,v) > 0$
-	\begin{align*}
-		f'(u,v) &= f(u,v) + \gamma  \\
-		&\leq f(u,v) + c_f(u,v)  \\
-		&= f(u,v) + c(u,v) - f(u,v) + f(v,u)  \\
-		&= c(u,v) + 0 \\
-		f'(v,u) &= 0 \leq c(v,u)
-	\end{align*}
-	\item[]Falls $f(v,u) > 0$
-	\begin{align*}
-		f'(u,v) &= \max\{0, \gamma - f(v,u)\} \\
-		&\leq \max\{0, c_f(u,v) - f(v,u)\} \\
-		&= \max\{0, c(u,v) - f(u,v) + f(v,u)-f(v,u)\} \\
-		&= \max\{0, c(u,v) + 0\}\leq c(u,v) \\
-		f'(v,u) &= \max\{0, f(v,u) - \gamma\} \\
-		&\leq \max\{0, f(v,u)\} \leq c(v,u)
-	\end{align*}
+	\item[(1)]Sei $(u,v), (v,u)$ eine Doppekante, sodass $(u,v) \in P$. Dann gilt $c_{f'}(u,v) = c_{f}(u,v) - \gamma$ und  $c_{f'}(v, u) = c_{f}(v, u) + \gamma$.
+		\begin{align*}
+			&c_{f'}(u,v) + c_{f'}(v,u) = c_{f}(u,v) - \gamma + c_{f}(v, u) + \gamma = c_f(u,v) + c_f(v, u) \\
+			\impl & c(u,v) - c_{f'}(u,v) = -(c(v,u) - c_{f'}(v,u))
+		\end{align*}
+	\item[(2)]Sei $v \in V \setminus \{ s,t \}$, ein Knoten in $P$. Dann gibt es $u, w \in V$, sodass $(u,v), (v,w) \in P$. Da $P$ ein einfacher Pfad ist, gilt für alle anderen $y \in V$: $c_{f'}(y,v) = c_f(y,v)$
+		\begin{align*}
+			\sum_{u \in V} c_{f'}(u,v) = &\sum_{y \in V \setminus\{u,w\}} c_{f'}(y,v) + c_{f'}(u,v) + c_{f'}(w,v) \\
+			 = &\sum_{y \in V \setminus\{u,w\}} c_f(y,v) + c_f(u,v) - \gamma + c_f(w,v) + \gamma \\
+			 = &\sum_{y \in V \setminus\{u,w\}} c_f(y,v) + c_f(u,v) + c_f(w,v) \\
+			 = &\sum_{u \in V} c_f(u,v) = \sum_{u \in V} c(u,v) \quad \text{da $f$ bereits zulässig}
+		\end{align*}		 
 \end{itemize}
 
-Sei $v_i$ ein Knoten im Pfad $P$, jedoch weder $s$ noch $t$. Daher gibt es $v_{i-1}, v_{i+1}$, sodass $(v_{i-1}, v_i), (v_i, v_{i+1}) \in P$. Dann gilt:
-\begin{itemize}
-	\item[]Falls $f(v_{i-1}, v_i) \geq 0 \land f(v_i, v_{i-1}) = 0$
-	\begin{align*}
-		f'(v_{i-1}, v_i) - f'(v_i, v_{i-1}) &= f(v_{i-1}, v_i) + \gamma + 0 \\
-		&= f(v_{i-1}, v_i) - 0 + \gamma \\
-		&= f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + \gamma
-	\end{align*}
-	\item[]Falls $f(v_i, v_{i-1}) > 0 \land f(v_{i-1}, v_i) = 0$
-	\begin{align*}
-		f'(v_{i-1}, v_i) - f'(v_i, v_{i-1}) &= \max\{0, \gamma - f(v_i, v_{i-1})\} - (\max\{0, f(v_i, v_{i-1}) - \gamma\}) \\
-		&= \max\{0, \gamma - f(v_i, v_{i-1})\} + (\min\{0, \gamma - f(v_i, v_{i-1}) \} \\
-		&= 0 + \gamma - f(v_i, v_{i-1}) \\
-		&= f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + \gamma
-	\end{align*}
-	\item[]Falls $f(v_i, v_{i+1}) \geq 0 \land f(v_{i+1}, v_i) = 0$
-	\begin{align*}
-		f'(v_{i+1}, v_i) - f'(v_i, v_{i+1}) &= 0 - \left( f(v_i, v_{i+1}) + \gamma \right)\\
-		&= f(v_{i+1}, v_i) - f(v_i, v_{i+1}) - \gamma		
-	\end{align*}
-	\item[]Falls $f(v_{i-1}, v_i) \geq 0 \land f(v_i, v_{i-1}) = 0$
-	\begin{align*}
-		f'(v_{i+1}, v_i) - f'(v_i, v_{i+1}) &= \max\{0, f(v_{i+1}, v_i) - \gamma\} - \left(  \max\{0, \gamma - f(v_{i+1}, v_i)\} \right)\\
-		&= \max\{0, f(v_{i+1}, v_i) - \gamma\} + \left(  \min\{0, f(v_{i+1}, v_i) - \gamma\} \right)\\
-		&= 0 + f(v_{i+1}, v_i) - \gamma \\
-		&= f(v_{i+1}, v_i) - 0 - \gamma \\
-		&= f(v_{i+1}, v_i) - f(v_i, v_{i+1}) - \gamma		
-	\end{align*}
-
-	\item[] Insgesamt gilt in jedem Fall
-	$$ f'(v_{i-1}, v_i) - f'(v_i, v_{i-1}) + f'(v_{i+1}, v_i) - f'(v_i, v_{i+1}) = f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + \gamma + f(v_{i+1}, v_i) - f(v_i, v_{i+1}) - \gamma = f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + f(v_{i+1}, v_i) - f(v_i, v_{i+1})$$
-\end{itemize}
-
-Darauf folgt für die Flusserhaltung in $v_i$:
-\begin{align*}
-	&\sum_{u \in V} f'(u,v_i) - \sum_{w \in V} f'(v_i, w) \\
-	= &f'(v_{i-1}, v_i) + f'(v_{i+1}, v_i) + \sum_{u \in V \setminus \{v_{i-1}, v_{i+1}\}} f'(u,v_i) - f'(v_i, v_{i-1}) - f'(v_i, v_{i+1}) - \sum_{w \in V \setminus \{v_{i-1}, v_{i+1}\}} f'(v_i, w) \\
-	= &f'(v_{i-1}, v_i) - f'(v_i, v_{i-1}) + f'(v_{i+1}, v_i) - f'(v_i, v_{i+1}) + \sum_{u \in V \setminus \{v_{i-1}, v_{i+1}\}} f'(u,v_i) - \sum_{w \in V \setminus \{v_{i-1}, v_{i+1}\}} f'(v_i, w) \\
-	= &f(v_{i-1}, v_i) - f(v_i, v_{i-1}) + \gamma + f(v_{i+1}, v_i) - f(v_i, v_{i+1}) - \gamma + \sum_{u \in V \setminus \{v_{i-1}, v_{i+1}\}} f(u,v_i) - \sum_{w \in V \setminus \{v_{i-1}, v_{i+1}\}} f(v_i, w) \\
-	= &\sum_{u \in V} f(u,v_i) - \sum_{w \in V} f(v_i, w)
-\end{align*}	
-
-Da die Flusssumme somit in jedem Knoten auf dem Pfad mit Ausnahme von $s$ und $t$ nicht verändert, wird die Flusserhaltung aufrechterhalten. Zusammen mit der oben nachgewiesenen Eindeutigkeit der Flussrichtung und den eingehaltenen Kapazitätsbeschränkungen ist $f'$ damit wieder ein zulässiger Fluss. In AbbildungXXX ist ein solcher augmentierender Pfad im Residualgraphen eingezeichnet, sowie der resultierende Fluss $f'$.
+In AbbildungXXX ist ein solcher augmentierender Pfad im Residualgraphen eingezeichnet, sowie der resultierende Fluss $f'$.
 
 Die Ford-Fulkerson-Methode besteht darin, dass nacheinander immer weiter augmentierende Pfade gefunden werden. Eine zentrale Aussage ist hierbei, dass ein Fluss genau dann maximal ist, wenn es keinen augmentierenden Pfad gibt. Dadurch ergibt sich eine ziemlich simple Methode, bei der einfache $s$-$t$-Pfade im Residualgraphen gesucht werden. Da im Residualgraphen nur Kanten mit positiver Residualkapazität enthalten erhält man auf diese Art unweigerlich einen augmentierenden Pfad. Es stellt sich jedoch die Frage, wie viele Iterationen zu einem Ende führen oder ob es Fälle gibt, in denen trotz unendlich vieler Iterationen noch keine optimale Lösung gefunden wird.
 
