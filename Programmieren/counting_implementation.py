@@ -5,8 +5,8 @@ import operator
 
 ######### main_algorithms #########
 
-def very_slow_ford_fulkerson (G, s = "s", t = "t"):
-    count = operation_counter()                               ###
+def very_slow_ford_fulkerson (G, s = "s", t = "t", count = None):
+    count = count or operation_counter()                      ###
     initResidGraph(G, count)
     path = find_path_with_res_DFS(G, s, t, count)
     while path:
@@ -18,8 +18,8 @@ def very_slow_ford_fulkerson (G, s = "s", t = "t"):
         flow_sum = count.op("iadd", flow_sum, G[s][v]["f"])   ###
     return count, flow_sum
 
-def simple_Edmonds_Karp (G, s = "s", t = "t"):
-    count = operation_counter()                               ###
+def Edmonds_Karp (G, s = "s", t = "t", count = None):
+    count = count or operation_counter()                      ###
     initResidGraph(G, count)
     P = find_path_with_res_BFS(G, s, t, count)
     while P:
@@ -27,8 +27,8 @@ def simple_Edmonds_Karp (G, s = "s", t = "t"):
         P = find_path_with_res_BFS(G, s, t, count)
     return count, residual_graph_to_flow(G, s, t, count)
                 
-def dinic_nach_cherkassky_no_backtrack(G, s = "s", t = "t"):
-    count = operation_counter()                               ###
+def dinic_nach_cherkassky_no_backtrack(G, s = "s", t = "t", count = None):
+    count = count or operation_counter()                      ###
     initResidGraph(G, count)
     rank_all_dist_BFS(G, s, t, count)
     while count.op("lt", G.nodes[t]["dist"], float("inf")):   ###
@@ -36,8 +36,8 @@ def dinic_nach_cherkassky_no_backtrack(G, s = "s", t = "t"):
         rank_all_dist_BFS(G, s, t, count)
     return count, residual_graph_to_flow(G, s, t, count)
                 
-def dinic_nach_cherkassky(G, s = "s", t = "t"):
-    count = operation_counter()                               ###
+def dinic(G, s = "s", t = "t", count = None):
+    count = count or operation_counter()                      ###
     initResidGraph(G, count)
     nodes_to_reset = count.func(set, G.nodes)                 ###
     rank_all_dist_BFS_smart(G, s, t, count, nodes_to_reset)
@@ -46,8 +46,8 @@ def dinic_nach_cherkassky(G, s = "s", t = "t"):
         rank_all_dist_BFS_smart(G, s, t, count, nodes_to_reset)
     return count, residual_graph_to_flow(G, s, t, count)
                 
-def dinic_nach_cherkassky_old(G, s = "s", t = "t"):
-    count = operation_counter()                               ###
+def dinic_nach_cherkassky_old(G, s = "s", t = "t", count = None):
+    count = count or operation_counter()                      ###
     initResidGraph(G, count)
     rank_all_dist_BFS(G, s, t, count)
     while count.op("lt", G.nodes[t]["dist"], float("inf")):   ###
@@ -55,8 +55,8 @@ def dinic_nach_cherkassky_old(G, s = "s", t = "t"):
         rank_all_dist_BFS(G, s, t, count)
     return count, residual_graph_to_flow(G, s, t, count)
         
-def max_flow_by_preflow_push(G, s = "s", t = "t"):
-    count = operation_counter()                               ###
+def preflow_push(G, s = "s", t = "t", count = None):
+    count = count or operation_counter()                      ###
     initResidGraph(G, count)
     additional_flow = preflow_push_nach_KorteVygen(G, s, t, count)
     while count.op("gt", len(additional_flow), 0):            ###
@@ -78,6 +78,9 @@ def initResidGraph (G, count):
             G[u][v]["f"] = 0                             ###
         if not count.do(G, "has_edge", v, u):            ###
             count.do_param(G, "add_edge", v, u, weight = 0, f = 0, not_in_og_graph = True, res = G[u][v]["f"]) ###
+        elif not "f" in G[v][u]:
+            G[v][u]["f"] = 0
+            G[v][u]["res"] = G[u][v]["f"]
         res = count.op("add", count.op("sub", G[u][v]["weight"], G[u][v]["f"]), G[v][u]["f"])            ###
         G[u][v]["res"] = count.get_max(0, res)           ###
     
@@ -359,27 +362,27 @@ class operation_counter():
     
     def summarize(self):
         sorted_outcome = {}
-        sorted_outcome["arithmetic"] = (self.ops['sub'] + 
+        sorted_outcome["Arithm. Operation"] = (self.ops['sub'] + 
                                         self.ops['add'] + 
                                         self.ops['iadd'] + 
                                         self.ops['isub'])
-        sorted_outcome["HashSet_op"] = (self.ops['contains'] + 
+        sorted_outcome["Speicherzugriff"] = (self.ops['contains'] + 
                                         self.ops['has_edge'] + 
                                         self.ops['add_edge'])
-        sorted_outcome["Queue_op"] = (self.ops['put'] + 
+        sorted_outcome["Speicherzugriff"] += (self.ops['put'] + 
                                         self.ops['empty'] + 
                                         self.ops["get"])
-        sorted_outcome["comparison"] = (self.ops['gt'] + 
+        sorted_outcome["Vergleich"] = (self.ops['gt'] + 
                                         self.ops['eq'] + 
                                         self.ops['ne'] + 
                                         self.ops['lt'] +
                                         self.ops['get_min'] +
                                         self.ops['get_max'])
-        sorted_outcome["List_op_constant_time"] = (self.ops['append'] + 
+        sorted_outcome["Speicherzugriff"] += (self.ops['append'] + 
                                         self.ops['pop'])
-        sorted_outcome["List_op_lin_time"] = (self.ops['reverse'] +
-                                              self.ops['pairwise'])
-        sorted_outcome["min"] = self.ops['<built-in function min>']
+        sorted_outcome["Speicherzugriff"] += (self.ops['reverse'] +
+                                        self.ops['pairwise'])
+        sorted_outcome["Vergleich"] += self.ops['<built-in function min>']
         return sorted_outcome        
         
         

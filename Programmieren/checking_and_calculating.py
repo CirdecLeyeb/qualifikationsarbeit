@@ -4,6 +4,7 @@ import random
 import graph_generation as generate
 from collections import defaultdict
 import sensible_implementation as impl
+import counting_implementation as count
 import numpy as np
 import matplotlib.pyplot as pt
 
@@ -54,10 +55,10 @@ def alg_and_string (alg):
 
 def algorithm_correctness (alg, 
                smallest_n = 0, 
-               graph_types = ["create_rand_bipart_dir_network", 
-                             "create_real_rand_bipart_dir_network",
-                             "create_rand_network", 
-                             "get_rand_weight_graph"],
+               graph_types = ["rand_bipart_dir_network", 
+                             "real_rand_bipart_dir_network",
+                             "rand_network", 
+                             "rand_weight_graph"],
               specific_graph = None,
               max_time = 1):
     alg, alg_string = alg_and_string(alg)
@@ -108,7 +109,7 @@ def algorithm_correctness (alg,
     
 def time_spent(alg, 
                node_count = [100, 125, 150], 
-               graph_type = "create_rand_bipart_dir_network",
+               graph_type = "rand_bipart_dir_network",
                num_of_tries = 10,
                specific_graphs = None):
     alg, alg_string = alg_and_string(alg)
@@ -141,7 +142,7 @@ def time_spent(alg,
     
 def compare_runtimes(algs, 
                node_count = [100, 125, 150], 
-               graph_type = "create_rand_bipart_dir_network",
+               graph_type = "rand_bipart_dir_network",
                num_of_tries = 10,
                specific_graphs = None):
     list_of_comb = [alg_and_string(alg) for alg in algs]
@@ -178,10 +179,99 @@ def compare_runtimes(algs,
         for alg_name in times_with_this_n:
              output[alg_name].append((n, np.mean(times_with_this_n[alg_name])))
     return output
-    
-def compare_ops(algs, 
+
+def compare_ops(alg_names, 
                node_count = [100, 125, 150], 
-               graph_type = "create_rand_bipart_dir_network",
+               graph_type = "complicated_scheduling_network",
+               num_of_tries = 10,
+               specific_graphs = None):
+    
+    list_of_comb = [(getattr(impl, alg), getattr(count, alg), alg) for alg in alg_names]
+    output = defaultdict(lambda : defaultdict(lambda : defaultdict(lambda : [])))
+    
+    if specific_graphs:
+        num_of_tries = 1
+        node_count = [len(G) for G in specific_graphs]
+    else:
+        specific_graphs = [[None for __ in range(num_of_tries)] for _ in node_count]
+   
+    print("Simulating: ", graph_type)
+    graph_generator = getattr(generate, graph_type)
+    for n_iterator in range(len(node_count)):
+        n = node_count[n_iterator]
+        print("Creating graphs with n ≈", n)
+        for i in range(num_of_tries):
+            G = specific_graphs[n_iterator].pop() or graph_generator(n)
+            s, t = G.graph["fixed_start"]
+            for simple_alg, count_alg, alg_name in list_of_comb:
+                operations_count = count_alg(G, s, t)[0].summarize()
+                impl.reset_Graph(G)
+                start = time.time()
+                simple_alg(G, s, t)
+                time_passed = time.time() - start
+                output["time"][alg_name][len(G)].append(time_passed)
+                impl.reset_Graph(G)
+                for keyw in operations_count:
+                    output[keyw][alg_name][len(G)].append(operations_count[keyw])
+    return dict(output)
+
+def plot_compare_ops(alg_names, 
+               node_count = [100, 125, 150], 
+               graph_type = "complicated_scheduling_network",
+               num_of_tries = 10,
+               specific_graphs = None):
+    data = compare_ops(alg_names = alg_names, 
+               node_count = node_count, 
+               num_of_tries = num_of_tries,
+               graph_type = graph_type,
+               specific_graphs = specific_graphs)
+    
+    node_count = set()
+    for keyw in data:
+        for alg_name in alg_names:
+            node_count.update(set(data[keyw][alg_name]))
+    node_count = sorted(list(node_count))
+      
+    for op in data:
+        for alg_name in alg_names:
+            pt.plot(node_count, [np.mean(data[op][alg_name][n]) for n in node_count], "x:")
+        #pt.xticks(x, operations)
+        pt.xlabel(op)
+        pt.legend(alg_names)
+        pt.show()
+
+        
+        ######################################################
+def plot_compare_ops_old(algs, 
+               node_count = [100, 125, 150], 
+               graph_type = "rand_bipart_dir_network",
+               num_of_tries = 10,
+               specific_graphs = None):
+    data = compare_ops(algs, node_count, graph_type, num_of_tries, specific_graphs)
+    alg_names = [alg_and_string(alg)[1] for alg in algs]
+        ######################################################
+    operations = set()
+    for alg in data[node_count[-1]]:
+        operations.update([keyw for keyw in data[node_count[-1]][alg] if data[node_count[-1]][alg][keyw] > 0])
+    operations = list(operations)
+    x = np.arange(len(operations))
+        ######################################################
+    for n in data:
+        width = 0.6 / len(alg_names)
+        off_set = - 0.3 + width/2
+        for alg in alg_names:
+            pt.bar(x + off_set, [data[n][alg][op] for op in operations], width)
+            off_set += width
+        pt.xticks(x, operations)
+        pt.xlabel("operations")
+        pt.legend(alg_names)
+        pt.show()
+        ######################################################
+
+        ######################################################
+def compare_ops_old(algs, 
+               node_count = [100, 125, 150], 
+               graph_type = "rand_bipart_dir_network",
                num_of_tries = 10,
                specific_graphs = None):
     list_of_comb = [alg_and_string(alg) for alg in algs]
@@ -192,8 +282,7 @@ def compare_ops(algs,
         num_of_tries = len(specific_graphs)
     else:
         specific_graphs = [None for _ in range(num_of_tries)]
-        
-   
+        ######################################################
     print("Simulating: ", graph_type)
     graph_generator = getattr(generate, graph_type)
     for n in node_count:
@@ -205,45 +294,18 @@ def compare_ops(algs,
                 s, t = G.graph["fixed_start"]
             else:
                 s, t = random.choices(list(G.nodes), k = 2)
-            o = 0
             for alg, alg_name in list_of_comb:
                 operations_count = alg(G, s, t)[0].summarize()
                 impl.reset_Graph(G)
                 for keyw in operations_count:
                     times_with_this_n[alg_name][keyw].append(operations_count[keyw])
-                o += 1
             
         for alg, alg_name in list_of_comb:
             for keyw in operations_count:
                 output[n][alg_name][keyw] = np.mean(times_with_this_n[alg_name][keyw])
     return dict(output)
+          ######################################################
 
-def plot_compare_ops(algs, 
-               node_count = [100, 125, 150], 
-               graph_type = "create_rand_bipart_dir_network",
-               num_of_tries = 10,
-               specific_graphs = None):
-    data = compare_ops(algs, node_count, graph_type, num_of_tries, specific_graphs)
-    alg_names = [alg_and_string(alg)[1] for alg in algs]
-    
-    operations = set()
-    for alg in data[node_count[-1]]:
-        operations.update([keyw for keyw in data[node_count[-1]][alg] if data[node_count[-1]][alg][keyw] > 0])
-    operations = list(operations)
-    x = np.arange(len(operations))
-    
-    for n in data:
-        width = 0.6 / len(alg_names)
-        off_set = - 0.3 + width/2
-        for alg in alg_names:
-            pt.bar(x + off_set, [data[n][alg][op] for op in operations], width)
-            off_set += width
-        pt.xticks(x, operations)
-        pt.xlabel("operations")
-        pt.legend(alg_names)
-        pt.show()
-        
-        
         
         
         

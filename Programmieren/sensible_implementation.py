@@ -18,7 +18,7 @@ def very_slow_ford_fulkerson (G, s = "s", t = "t"):
     return flow_sum
 
 
-def simple_Edmonds_Karp (G, s = "s", t = "t"):
+def Edmonds_Karp (G, s = "s", t = "t"):
     initResidGraph(G)
     P = find_path_with_res_BFS(G, s, t)
     while P:
@@ -36,7 +36,7 @@ def dinic_nach_cherkassky_no_backtrack(G, s = "s", t = "t"):
     return residual_graph_to_flow(G, s, t)
 
 
-def dinic_nach_cherkassky(G, s = "s", t = "t"):
+def dinic(G, s = "s", t = "t"):
     initResidGraph(G)
     nodes_to_reset = set(G.nodes)
     rank_all_dist_BFS_smart(G, s, t, nodes_to_reset)
@@ -55,7 +55,7 @@ def dinic_nach_cherkassky_old(G, s = "s", t = "t"):
     return residual_graph_to_flow(G, s, t)
 
 
-def max_flow_by_preflow_push(G, s = "s", t = "t"):
+def preflow_push(G, s = "s", t = "t"):
     initResidGraph(G)
     additional_flow = preflow_push_nach_KorteVygen(G, s, t)
     while additional_flow:
@@ -65,6 +65,67 @@ def max_flow_by_preflow_push(G, s = "s", t = "t"):
         additional_flow = preflow_push_nach_KorteVygen(G, s, t)
     return residual_graph_to_flow(G, s, t)
 
+def find_min_cut_edges(G, s = "s"):
+    current_cut_set = set()
+    next_nodes = {s}
+    cut_edges = defaultdict(list)
+
+    while next_nodes:
+        current_cut_set |= next_nodes
+        nodes_to_check = {u for u in next_nodes}
+        next_nodes = set()
+        for u in nodes_to_check:
+            for v in G[u]:
+                if not v in current_cut_set and not v in next_nodes:
+                    if G[u][v]["res"] > 0:
+                        next_nodes.add(v)
+                        if v in cut_edges:
+                            del cut_edges[v]
+                    else:
+                        cut_edges[v].append(u)
+    output = set()
+    for v in cut_edges:
+        output |= {(u,v) for u in cut_edges[v]}
+    return output
+
+def find_min_cut_nodes(G, s = "s"):
+    current_cut_set = set()
+    next_nodes = {s}
+    cut_edges = defaultdict(list)
+
+    while next_nodes:
+        current_cut_set |= next_nodes
+        nodes_to_check = {u for u in next_nodes}
+        next_nodes = set()
+        for u in nodes_to_check:
+            for v in G[u]:
+                if not v in current_cut_set and not v in next_nodes:
+                    if G[u][v]["res"] > 0:
+                        next_nodes.add(v)
+    return current_cut_set
+
+def find_min_cut_tuple(G, s = "s"):
+    current_cut_nodes = set()
+    next_nodes = {s}
+    cut_edges = defaultdict(list)
+
+    while next_nodes:
+        current_cut_nodes |= next_nodes
+        nodes_to_check = {u for u in next_nodes}
+        next_nodes = set()
+        for u in nodes_to_check:
+            for v in G[u]:
+                if not v in current_cut_nodes and not v in next_nodes:
+                    if G[u][v]["res"] > 0:
+                        next_nodes.add(v)
+                        if v in cut_edges:
+                            del cut_edges[v]
+                    else:
+                        cut_edges[v].append(u)
+    min_cut_edges = set()
+    for v in cut_edges:
+        min_cut_edges |= {(u,v) for u in cut_edges[v]}
+    return current_cut_nodes, min_cut_edges
 
 
 
@@ -78,6 +139,9 @@ def initResidGraph (G):
             G[u][v]["f"] = 0
         if not G.has_edge(v, u):
             G.add_edge(v, u, weight = 0, f = 0, not_in_og_graph = True, res = G[u][v]["f"])
+        elif not "f" in G[v][u]:
+            G[v][u]["f"] = 0
+            G[v][u]["res"] = G[u][v]["f"]
         res = G[u][v]["weight"] - G[u][v]["f"] + G[v][u]["f"]
         G[u][v]["res"] = max(0, res)
     

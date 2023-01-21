@@ -80,13 +80,6 @@ def bipart_network (G, positions = -1, s = "s", t = "t"):
     
 def layered_network (G, positions = -1, keywrd = "subset"):
     coloring = ["black" if (val == 0) else "red" for e,val in nx.get_edge_attributes(G, "f").items()]
-    if not "bipartite_layout" in G.graph:
-        X1, X2 = nx.bipartite.sets(G, top_nodes = range(1, int(len(G)/2)))
-        G.add_nodes_from(X1, subset = 1)
-        G.add_nodes_from(X2, subset = 2)
-        G.nodes["s"]["subset"] = 0
-        G.nodes["t"]["subset"] = 3
-        keywrd = "subset"
     positions = nx.multipartite_layout(G, subset_key = keywrd)
     nx.draw_networkx_nodes(G, pos = positions)
     nx.draw_networkx_labels(G, pos = positions)
