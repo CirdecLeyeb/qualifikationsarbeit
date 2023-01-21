@@ -7,9 +7,10 @@
 
 \section{Frühere Ansätze}
 \label{sec:fruheransatze}
-
+\subsection{Definition von Netzwerk, Fluss und Residualkapazität}
 
 Wir beginnen mit den grundlegenden Definitionen. Das Zentrum der Arbeit bilden dabei die Netzwerke und Flüsse, auf denen operiert werden soll.
+\TODO{} Ändere das "'Wir"'
 
 \begin{definition}
 	\label{def:netzwerk}
@@ -17,16 +18,16 @@ Wir beginnen mit den grundlegenden Definitionen. Das Zentrum der Arbeit bilden d
 \end{definition}
 \begin{definition}
 	\label{def:fluss}
-	Ein Fluss $f$ ist eine kantenweise definierte Funktion $f : E \mapsto \R_0^+$, wobei $f(u,v) > 0 \Rightarrow f(v,u) =0$, falls $(v,u) \in E$
+	Ein Fluss $f$ ist eine kantenweise definierte Funktion $f : E \mapsto \R_0^+$, wobei $f(u,v) > 0 \impl f(v,u) = 0$, falls $(v,u) \in E$
 \end{definition}
 
-Man beachte hierbei, dass hier keine entgegengesetzten Kanten ausgeschlossen werden, es ist also durchaus möglich, dass für Knoten $u,v \in V$ sowohl $(u,v)$ als auch $(v,u)$ im Graphen enthalten sind und beide unterschiedliche Kantenkapazitäten erhalten. In der Literatur wird dies häufig ausgeschlossen, indem bei positiven Kapazitäten in entgegengesetzten Richtungen nur die Differenz in die Betrachtung miteinbezogen wird. Dies ist hier nicht der Fall, da die Möglichkeit von Fluss in beiden Richtungen zwischen zwei Knoten in einigen Anwendungsfällen von entscheidender Bedeutung ist. 
+Es sei hierbei hervorgehoben, dass keine entgegengesetzten Kanten ausgeschlossen werden, es ist also durchaus möglich, dass für Knoten $u,v \in V$ sowohl $(u,v)$ als auch $(v,u)$ im Graphen enthalten sind und beide unterschiedliche Kantenkapazitäten erhalten. In der Literatur wird dies häufig ausgeschlossen, indem bei positiven Kapazitäten in entgegengesetzten Richtungen nur die Differenz in die Betrachtung miteinbezogen wird. Dies ist hier nicht der Fall, da die Möglichkeit von Fluss in beiden Richtungen zwischen zwei Knoten in einigen Anwendungsfällen von entscheidender Bedeutung ist. 
 
 Es sei angemerkt, dass im folgenden die Notation der Kapazitäts- und der Flussfunktion nicht streng gesehen wird, konkret ist für eine Kante $e = (u,v)$ mit $f(u,v)$ immer $f\left((u,v)\right)$ gemeint.
 
 \begin{definition}
 	\label{def:flussnetzwerk}
-	Ein Flussnetzwerk $(G,c,s,t,f)$ besteht aus dem Netzwerk $(G,c,s,t)$ und einem Fluss $f$, der in jeder Kante aus $G$ wohldefiniert ist. Der \emph{Wert} eines Flusses ist definiert als $\text{val}(f) = \sum_{e\in \delta^-(s)}f(e)$, wobei $\delta^-(s)$ die Menge der ausgehenden Kanten von $s$ darstellt.
+	Ein Flussnetzwerk $(G,c,s,t,f)$ besteht aus dem Netzwerk $(G,c,s,t)$ und einem Fluss $f$, der in jeder Kante aus $G$ wohldefiniert ist. Der \emph{Wert} eines Flusses ist definiert als $\text{val}(f) := \sum_{e\in \delta^-(s)}f(e)$, wobei $\delta^-(s)$ die Menge der ausgehenden Kanten von $s$ darstellt.
 \end{definition}
 \begin{definition}
 	\label{def:valid_fluss}
@@ -38,11 +39,11 @@ Es sei angemerkt, dass im folgenden die Notation der Kapazitäts- und der Flussf
 	\end{itemize}
 \end{definition}
 
-Mit Flusserhaltung und Kapazitätsbeschränkung wird das garantiert, was man sich intuitiv unter einem Fluss vorstellt: Zum einen müssen an jedem Knotenpunkt genauso viele Einheiten eingehen wie ausgehen, es entstehen und "`verschwinden"' Einheiten nur an der Quelle und an der Senke. Zum anderen wird an keiner Kante mehr Fluss zugelassen, als von der Kapazität vorgegeben. Außerdem darf nicht zwischen zwei Knoten Fluss in beide Richtungen existieren. Daraus folgt auch, dass bei der Flussberechnung Kanten mit einer Kapazität von $0$ nichtig sind, da diese nicht in einem zulässigen Fluss eine Rolle spielen können. Somit kann man auch vereinfachend als Standard für alle nicht-existente Kanten $e \not \in E$ definieren: $c(e) = f(e) = 0$ 
+Mit Flusserhaltung und Kapazitätsbeschränkung wird das garantiert, was intuitiv zu einem Fluss passt: Zum einen müssen an jedem Knotenpunkt genauso viele Einheiten eingehen wie ausgehen, es entstehen und verschwinden Einheiten nur an der Quelle und an der Senke. Zum anderen wird an keiner Kante mehr Fluss zugelassen, als von der Kapazität vorgegeben. Außerdem darf nicht zwischen zwei Knoten Fluss in beide Richtungen existieren. Daraus folgt auch, dass bei der Flussberechnung Kanten mit einer Kapazität von $0$ nichtig sind, da diese nicht in einem zulässigen Fluss eine Rolle spielen können. Somit wird auch vereinfachend als Standard für alle nicht-existente Kanten $e \not \in E$ definiert: $c(e) = f(e) = 0$ 
 
 Im folgenden werden Flussnetzwerke wie in Abbildung~\ref{fig:Beispiel_Flussnetzwerk} mit farbigen Markierungen an jeder Kante mit dem jeweiligen Fluss und der Kapazitäten dargestellt.
 
-\begin{figure}[h!]
+\begin{figure}[h]
 	\centering
 	\input{../figs/2_1_1_flow_example}
 	\caption{Beispielnetzwerk mit zulässigem Fluss}
@@ -59,37 +60,40 @@ Beide Flüsse in Abbildung~\ref{fig:nicht_zulassigeFlusse} sind nicht zulässig,
 	\label{fig:nicht_zulassigeFlusse}
 \end{figure}
 
-Die Stärke und Effizienz eines Algorithmus wird maßgeblich durch die dahinter liegende Datenstruktur bestimmt. L.R. Ford Jr. und D.R. Fulkerson stellten 1962 den Residualgraphen vor \cite{Ford.1962}, in dem für jede Kante Kapazität und existierender Fluss zu einer Residualkapazität zusammengefasst werden. Damit erhält man jeweils einen Wert dafür, wie viele Einheiten auf einer Kante, in eine bestimmte Richtung zusätzlich zum bestehenden Fluss geschickt werden kann.
+Die Stärke und Effizienz eines Algorithmus wird maßgeblich durch die dahinter liegende Datenstruktur bestimmt. L.R. Ford Jr. und D.R. Fulkerson stellten 1962 den Residualgraphen vor \cite{Ford.1962}, in dem für jede Kante Kapazität und existierender Fluss zu einer Residualkapazität zusammengefasst werden. Darin wird für jede Kante festgehalten, wie viele Einheiten in eine bestimmte Richtung zusätzlich zum bestehenden Fluss geschickt werden können.
 
 \begin{definition}
 	\label{def:Residualgraph}
 	Für ein Flussnetzwerk $(G,c,s,t,f)$ ist der Residualgraph $G_f = (V, E_f)$ mit Residualkapazitäten $c_f : V \times V \mapsto \R_0^+$ folgendermaßen definiert:
 	\begin{itemize}
-		\item $\forall \ u,v \in V : c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$
+		\item $\forall \ u,v \in V : c_f(u,v) := c(u,v) - f(u,v) + f(v,u)$
 		\item $E_f = \left\{(u,v) \in V \times V | c_f(u,v) > 0  \right\}$
 	\end{itemize}
 \end{definition}
 
-Die Residualkapazität ist als Funktion für zulässige Flüsse $f$ wohldefiniert, da $c(e) = f(e) = 0$ automatisch gilt für Kanten $e \not \in E$ und in jedem zulässigen Fluss $f(e)$ von oben durch $c(e)$, wodurch auch ein Wert im $\R_0^+$ garantiert ist.
-
+Die Residualkapazität ist als Funktion für zulässige Flüsse $f$ wohldefiniert, da $c(e) = f(e) = 0$ automatisch gilt für Kanten $e \not \in E$ und in jedem zulässigen Fluss $f(e)$ von oben durch $c(e)$, wodurch auch ein Wert im $\R_0^+$ garantiert ist. Der Einfachheit halber wird hier - ebenso wie bei Fluss $f$ und Kapazität $c$ - falls nicht anderweitig festgelegt, dass $c_f(e) = 0$.
 
 \begin{figure}[h]
 	\centering
 	\input{../figs/2_1_3_resid_Graph_example}
-	\label{fig:Beispiel_Residualgraph}
 	\caption{Flussnetzwerk mit dem dazugehörigen Residualgraphen}
+	\label{fig:Beispiel_Residualgraph}
 \end{figure}
 
-Für ein Netzwerk mit gegebenen Kantenkapazitäten kann man auch eindeutig, sofern existent, aus dem Residualnetzwerk einen zugehörigen, zulässigen Fluss berechnen mit $f(u,v) = \max(0, c(u,v) - c_f(u,v))$. Dadurch kann auch alleine im Residualnetzwerk abgelesen werden, ob ein Fluss zulässig ist. 
+Für ein Netzwerk mit gegebenen Kantenkapazitäten kann auch eindeutig, sofern existent, aus dem Residualnetzwerk einen zugehörigen, ein zulässiger Fluss mit $f(u,v) := \max(0, c(u,v) - c_f(u,v))$ berechnet werden. Dadurch kann auch alleine im Residualnetzwerk abgelesen werden, ob ein Fluss zulässig ist. 
 
-\paragraph*{Behauptung}Wenn zu einem Netzwerk $(G,c,s,t)$ nichtnegative Werte $c_f(e)$ gegeben sind, sodass
+\begin{satz}
+Wenn zu einem Netzwerk $(G,c,s,t)$ nichtnegative Werte $c_f(e)$ gegeben sind, sodass
 \begin{enumerate}
 	\item[(1)] Auf jeder Doppelkante $(u,v), (v,u)$ gilt $$c(u,v) -c_f(u,v) = -(c(v,u) - c_f(v,u))$$
 	\item[(2)] An jedem Knoten $v \in V \setminus \{ s,t \}$ gilt
 	$$\sum_{u \in V} c(u,v) = \sum_{u \in V} c_f(u,v)$$
 \end{enumerate}
 dann ist durch $f(e) = \max(0, c(e) - c_f(e)) \, \forall e \in E$ ein zulässiger Fluss $f$ gegeben, der als Residualkapazitäten $c_f$ besitzt.
+\end{satz}
 
+\begin{proof}
+Weise die drei Eigenschaften eines zulässigen Flusses nach:
 \begin{itemize}
 	\item[]\textbf{Kapazitätsbeschränkung}: Sei $e \in E$ beliebig:\\
 	$f(e) = \max(0, c(e) - c_f(e)) \leq c(e) \quad$, da $c(e) \geq 0$ und $c_f(e) \geq 0$.
@@ -110,6 +114,9 @@ dann ist durch $f(e) = \max(0, c(e) - c_f(e)) \, \forall e \in E$ ein zulässige
 		=&\sum_{u \in V} c(u,v) - \sum_{u \in V} c_f(u,v) = 0 \quad \text{, wg. (2)}
 	\end{align*}
 \end{itemize}
+\end{proof}
+
+\subsection{Augmentierende Pfade und die Ford-Fulkerson-Methode}
 
 Augmentierende Pfade sind in der Ford-Fulkerson-Methode das Mittel, welches den Fluss iterativ verbessert und idealerweise zu einem Maximum führt. Das Ziel ist es entlang eines $s$-$t$-Pfad den aktuellen zulässigen, aber noch nicht maximalen Fluss $f$ um einen bestimmtern Wert $\gamma$ zu verbessern.
 
@@ -119,31 +126,48 @@ Augmentierende Pfade sind in der Ford-Fulkerson-Methode das Mittel, welches den 
 \end{definition} 
 
 Sei $f$ ein zulässiger Fluss, mit einem augmentierenden Pfad $P = (e_1, e_2, ..., e_{\ell})$ und einem Wert $\gamma > 0$. $f$ wird nun entlang von $P$ um $\gamma$ augmentiert, sprich es wird $f'$ wie folgt definiert:
-$$f'(u,v) = \left\{ \begin{matrix}
+$$f'(u,v) := \left\{ \begin{matrix}
 f(u,v) + \gamma & \text{falls } f(u,v) \geq 0 \land (u,v) \in P\\
-\max\{0, f(u,v) - \gamma\} & \text{falls } f(u,v) > 0 \land (v,u) \in P\\
+\max\{0, f(u,v) - \gamma\} & \text{falls } f(u,v) \geq 0 \land (v,u) \in P\\
 \max\{0, \gamma - f(v,u)\}  & \text{falls } f(v,u) > 0 \land (u,v) \in P\\
 0  & \text{falls } f(v,u) > 0 \land (v,u) \in P\\
 f(u,v) & \text{sonst}
 \end{matrix}\right.$$
 
-Entsprechung im Residualgraphen!
-
-\begin{figure}[h]
-	\centering
-	\input{../figs/2_1_4_augment_path_example}
-	\label{fig:Beispiel_Augment_path}
-	\caption{Augmentierung im Flussnetzwerk und zugehörigen Residualgraphen}
-\end{figure}
-
-\paragraph*{Behauptung} Durch Augmentieren eines zulässigen Flusses $f$ mit $P$ und $\gamma$ wie oben definiert entsteht ein ebenfalls zulässiger Fluss $f'$.
-
-Zeige, dass durch Augmentieren die Anforderungen an den Residualgraphen erhalten bleiben.
+Für eine Kante $(u,v)\in P$, bedeutet das, dass sich die Differenz $f'(u,v) - f'(v,u)$ genau um $\gamma$ gegenüber $f'(u,v) - f'(v,u)$ erhöht, siehe dazu die zwei Fälle:
 \begin{itemize}
-	\item[(1)]Sei $(u,v), (v,u)$ eine Doppekante, sodass $(u,v) \in P$. Dann gilt $c_{f'}(u,v) = c_{f}(u,v) - \gamma$ und  $c_{f'}(v, u) = c_{f}(v, u) + \gamma$.
+	\item[]\textbf{Fall 1:} $f(u,v) \geq 0 \quad (\impl f(v,u) = 0)$
+		$$f'(u,v) - f'(v,u) = f(u,v) + \gamma - 0 = f(u,v) - f(v,u) + \gamma$$
+	\item[]\textbf{Fall 2:} $f(v,u) \geq 0 \quad (\impl f(u,v) = 0)$
 		\begin{align*}
-			&c_{f'}(u,v) + c_{f'}(v,u) = c_{f}(u,v) - \gamma + c_{f}(v, u) + \gamma = c_f(u,v) + c_f(v, u) \\
-			\impl & c(u,v) - c_{f'}(u,v) = -(c(v,u) - c_{f'}(v,u))
+			f'(u,v) - f'(v,u) &= \max\{0, \gamma - f(v,u)\} - \max\{0, f(v,u) - \gamma\} \\
+			&= \max\{0, \gamma - f(v,u)\} + \min\{0, -(f(v,u) - \gamma)\} \\
+			&= - f(v,u) + \gamma = f(u,v) - f(v,u) + \gamma
+		\end{align*}
+\end{itemize}
+
+Das hat zur Folge, dass sich entsprechend auch die Residualkapazitäten ändern:
+\begin{align*}
+	c_{f'}(u,v) &= c(u,v) - f'(u,v) + f'(v,u) \\
+	&= c(u,v) - f(u,v) + f(v,u) - \gamma \\
+	&= c_{f}(u,v) - \gamma \\
+	c_{f'}(v, u) &= c(v, u) - f'(v, u) + f'(u, v) \\
+	&= c(u,v) - f(v,u) + f(u,v) + \gamma \\
+	&= c_{f}(v, u) + \gamma
+\end{align*}
+
+
+\begin{satz} Durch Augmentieren eines zulässigen Flusses $f$ mit $P$ und $\gamma$ wie oben definiert entsteht ein ebenfalls zulässiger Fluss $f'$.
+\end{satz}
+
+\begin{proof}
+Zeige, dass nach dem Augmentieren die Anforderungen an die Residualkapazitäten weiterhin erfüllt werden.
+\begin{itemize}
+	\item[(1)]Sei $(u,v), (v,u)$ eine Doppelkante, sodass $(u,v) \in P$.
+		\begin{align*}
+			&c_{f'}(u,v) + c_{f'}(v,u) &&= c_{f}(u,v) - \gamma + c_{f}(v, u) + \gamma \\
+			&&&= c_f(u,v) + c_f(v, u) \\
+			\impl & c(u,v) - c_{f'}(u,v) &&= -(c(v,u) - c_{f'}(v,u))
 		\end{align*}
 	\item[(2)]Sei $v \in V \setminus \{ s,t \}$, ein Knoten in $P$. Dann gibt es $u, w \in V$, sodass $(u,v), (v,w) \in P$. Da $P$ ein einfacher Pfad ist, gilt für alle anderen $y \in V$: $c_{f'}(y,v) = c_f(y,v)$
 		\begin{align*}
@@ -153,23 +177,81 @@ Zeige, dass durch Augmentieren die Anforderungen an den Residualgraphen erhalten
 			 = &\sum_{u \in V} c_f(u,v) = \sum_{u \in V} c(u,v) \quad \text{da $f$ bereits zulässig}
 		\end{align*}		 
 \end{itemize}
+Da $c_{f'}$ die in der vorigen Behauptung genannten Punkte erfüllt, handelt es sich bei $f'$ um einen zulässigen Fluss.
+\end{proof}
 
-In AbbildungXXX ist ein solcher augmentierender Pfad im Residualgraphen eingezeichnet, sowie der resultierende Fluss $f'$.
+\begin{figure}[h]
+	\centering
+	\input{../figs/2_1_4_augment_path_example}
+	\caption{Augmentierung im Flussnetzwerk und zugehörigen Residualgraphen}
+	\label{fig:Beispiel_Augment_path}
+\end{figure}
 
-Die Ford-Fulkerson-Methode besteht darin, dass nacheinander immer weiter augmentierende Pfade gefunden werden. Eine zentrale Aussage ist hierbei, dass ein Fluss genau dann maximal ist, wenn es keinen augmentierenden Pfad gibt. Dadurch ergibt sich eine ziemlich simple Methode, bei der einfache $s$-$t$-Pfade im Residualgraphen gesucht werden. Da im Residualgraphen nur Kanten mit positiver Residualkapazität enthalten erhält man auf diese Art unweigerlich einen augmentierenden Pfad. Es stellt sich jedoch die Frage, wie viele Iterationen zu einem Ende führen oder ob es Fälle gibt, in denen trotz unendlich vieler Iterationen noch keine optimale Lösung gefunden wird.
+In Abbildung~\ref{fig:Beispiel_Augment_path} ist ein solcher augmentierender Pfad im Residualgraphen eingezeichnet, sowie der resultierende Fluss $f'$. Bei einer Augmentierung eines Flusses $f$ um den Wert $\gamma$ entlang von $P$ gilt: 
+\begin{align*}
+	\text{val}(f') =& \sum_{e\in \delta^-(s)}f'(e)\\
+	=& \sum_{v \in V}f'(s,v) \qquad \text{es gibt genau ein } v^* \text{, sodass } (s,v^*) \in P\\
+	=& \sum_{v \in V \setminus \{v^*\}}f'(s,v) + f'(s,v^*)\\
+	=& \sum_{v \in V \setminus \{v^*\}}f(s,v) + f(s,v^*) + \gamma\\
+	=& \sum_{v \in V}f(s,v) + \gamma = \text{val}(f) + \gamma
+\end{align*}
+
+Die Ford-Fulkerson-Methode besteht darin, dass ein gegebener Fluss nacheinander entlang augmentierender Pfade verbessert wird. Es bleibt jedoch zu zeigen, ob durch beliebiges Augmentierung immer ein maximal möglicher Fluss erreicht wird, oder ob es passieren kann, dass ein Fluss herauskommt, der nicht mehr verbessert werden kann, aber trotzdem nicht maximal ist. Die Argumentation basiert auf dem fundamentalen \emph{Max-Flow-Min-Cut}-Theorem, welches Flüsse mit Schnitten im Netzwerk in Zusammenhang bringt, hier die Definition:
+\begin{definition}
+	\label{def:Schnitt}
+	In einem Netzwerk $(G,c,s,t)$ ist ein Schnitt definiert durch eine Menge $S \subset V$, wobei $s \in S$ und $t \not \in S$. Je nach Kontext bezeichnet wird mit dem Begriff Schnitt die Menge $S$ selbst oder die Menge der ausgehenden Kanten $E_S := \{(u,v) | u \in S, v \not \in S\}$
+	\begin{itemize}
+		\item Die Kapazität eines Schnittes ist definiert als $c(S) := \sum_{e \in E_S} c(e)$
+		\item Ein minimaler Schnitt ist daher ein Schnitt $S_{\min}$, sodass es keinen anderen Schnitt $\overline{S}$ gibt mit $c(S) > c(\overline{S})$
+	\end{itemize}
+\end{definition}
+Das \emph{Max-Flow-Min-Cut}-Theorem besagt, dass der Wert eines maximalen Flusses in einem Netzwerk genau dem Wert des minimalen Schnitts entspricht. Dieser Umstand wird nun auch beim nächsten Beweis genutzt:
+
+\begin{satz} Ein Fluss $f$ im Netzwerk $(G,c,s,t)$  ist genau dann maximal, wenn es keinen augmentierenden Pfad gibt.
+\end{satz}
+
+\begin{proof}
+Die eine Richtung ist trivial, denn falls es für den Fluss $f$ einen augmentierenden Pfad $P$ gibt, ist der entlang $P$ augmentierte Fluss $f'$ ebenfalls ein zulässiger Fluss mit $\text{val}(f') > \text{val}(f)$.
+Für die andere Richtung betrachte ein Flussnetzwerk $(G,c,s,t,f)$, in dem es keinen augmentierenden Pfad $P$. Anders formuliert bedeutet es, dass im Residualgraph $G_f$ kein $s$-$t$-Pfad existiert. Nun gilt in jedem Schnitt $S \subset V$, dass 
+\begin{align*}
+	\sum_{(u,v) \in E_S} f(u,v) - f(v,u) =& \sum_{\substack{u \in S\\ v \not \in S}} f(u,v) - \sum_{\substack{u \in S\\ v \not \in S}} f(v,u) \\
+	=& \sum_{\substack{u \in S\\ v \not \in S}} f(u,v) - \sum_{\substack{u \in S\\ v \not \in S}} f(v,u) + \sum_{u,v \in S} f(u,v) - \sum_{v,u \in S} f(v,u)\\
+	=& \sum_{\substack{u \in S\\ v \in V}} f(u,v) - \sum_{\substack{u \in S\\ v \in V}} f(v,u)\\
+	=& \sum_{\substack{u \in S \setminus\{s\}\\ v \in V}} f(u,v) - \sum_{\substack{u \in S \setminus\{s\} \\ v \in V}} f(v,u) + \sum_{v \in V} f(s,v) - \sum_{v \in V} f(v,s)\\
+	=& \sum_{u \in S \setminus\{s\}} \left( \sum{v \in V} f(u,v) - \sum_{v \in V} f(v,u)\right) + \sum_{v \in V} f(s,v) - \sum_{v \in V} f(v,s) \\
+	=& \sum_{u \in S \setminus\{s\}}\left( 0 \right) + \sum_{v \in V} f(s,v) - \sum_{v \in V} f(v,s) = \text{val}(f)
+\end{align*}
+Setze $S = \{v \in V| \exists s\text{-}v\text{-Pfad in } G_f\}$ als den Schnitt, der alle in $G_f$ von $s$ erreichbaren Knoten umfasst. 
+Dies ist ein zulässiger Schnitt, da $t$ nach der Voraussetzung enthalten nicht ist. 
+Da $e \in G_f$ gdw. $c_f(e) > 0$, folgt $c_f(e) = 0$ für alle $e \in E_S$. Daher gilt:
+$$0 = \sum_{(u,v) \in E_{S}} c_f(u,v) = \sum_{(u,v) \in E_{S}} c(u,v) - f(u,v) + f(v,u) \geq c(S) - \text{val}(f)$$
+Da laut dem \emph{Max-Flow-Min-Cut}-Theorem $\text{val}(f) \leq c(S)$ gilt, folgt, dass $f$ maximal ist.
+\end{proof}
+
+Für die Bestimmung von maximalen Flüssen ergibt sich also durch iteratives Augmentieren eine ziemlich simple Methode, bei der einfache $s$-$t$-Pfade im Residualgraphen gesucht werden. Da im Residualgraphen nur Kanten mit positiver Residualkapazität enthalten sind, entspricht dieser unweigerlich einem augmentierenden Pfad. Sobald es keinen solchen Pfad mehr gibt, ist der erhaltende Fluss maximal. Es stellt sich jedoch die Frage, wie viele Iterationen zu einem Ende führen und ob es Fälle gibt, in denen trotz unendlich vieler Iterationen noch keine optimale Lösung gefunden wird.
 
 Leider gibt es für die allgemeine Formulierung zwei Beispiele, die ausnutzen, wie unkonkret die Ford-Fulkerson-Methode ist.
+\begin{enumerate}
+	\item In Anhang XXX ist ein Beispiel von einem reellwertigen Netzwerk gezeigt, in dem unendlich viele Augmentierungen durchgeführt werden können, ohne dass das Maximum erreicht wird (es ist z.B. nicht sinnvoll um einen Wert $\gamma$ zu augmentieren, der nicht möglichst hoch ist). Immerhin gilt für die Methode von Ford und Fulkerson, dass bei ganzzahligen Kapazitätswerten alle sinnvollen augmentierenden Pfade auch ganzzahlig sind. Dadurch, dass alle augmentierenden Pfade ganzzahlig sind und mit jeder Augmentierung der Wert des Flusses daher um einen ganzzahligen Wert steigt, ist in diesem Fall die Anzahl der Augmentierungen durch den Wert des maximalen Fluss beschränkt.
+	\item In Abbildung~\ref{fig:Beispiel_schlechte_laufzeit} müssen im schlimmsten Fall die beiden gezeigten Augmentierungen insgesamt $2N$-mal durchgeführt werden, um den Netzwerkfluss von $0$ zu Maximum von $2N$ zu führen.
+\end{enumerate}
 
-In Anhang XXX ist ein Beispiel von einem reellwertigen Netzwerk gezeigt, in dem unendlich viele Augmentierungen durchgeführt werden können, ohne dass das Maximum erreicht wird (es ist z.B. nicht sinnvoll um einen Wert $\gamma$ zu augmentieren, der nicht möglichst hoch ist). Immerhin gilt für die Methode von Ford und Fulkerson, dass bei ganzzahligen Kapazitätswerten alle sinnvollen augmentierenden Pfade auch ganzzahlig sind. Dadurch, dass alle augmentierenden Pfade ganzzahlig sind und mit jeder Augmentierung der Wert des Flusses daher um einen ganzzahligen Wert steigt, ist in diesem Fall die Anzahl der Augmentierungen durch den Wert des maximalen Fluss beschränkt. In Abbildung XXX werden z.B. bis zu $2N$ Schritte benötigt um den Netzwerkfluss von $0$ 0 zu einem Maximum zu führen. 
+\begin{figure}[h]
+	\centering
+	\input{../figs/2_1_5_bad_runtime_example}
+	\caption{Beispiel einer sehr ineffizienten Augmentierung}
+	\label{fig:Beispiel_schlechte_laufzeit}
+\end{figure}
 
-Der erste Algorithmus, der im Westen bekannt wurde mit eine stark polynomiellen Laufzeit\footnote{d.h. dessen Laufzeit unabhängig von den Kantenkapazitäten ist und nur noch durch die Anzahl an Knoten und Kanten bedingt ist}, war die Variante, wie sie von Edmonds und Karp vorgeschlagen wurde. Die Änderung war denkbar simpel, bei der Auswahl des augmentierenden Pfad wird zusätzlich konkretisiert, dass es sich um einen \emph{kürzesten} Pfad von $s$ nach $t$ in $G_f$ handeln soll.
+\subsection{Der Edmonds-Karp-Algorithmus}
+
+Der erste Algorithmus, der im Westen bekannt wurde mit eine stark polynomiellen Laufzeit\footnote{d.h. dessen Laufzeit unabhängig von den Kantenkapazitäten ist und nur noch durch die Anzahl an Knoten und Kanten bedingt ist}, war die Variante, wie sie von Edmonds und Karp vorgeschlagen wurde. Die Änderung war denkbar simpel, bei der Auswahl des augmentierenden Pfad wird lediglich zusätzlich konkretisiert, dass es sich um einen \emph{kürzesten} Pfad von $s$ nach $t$ in $G_f$ handeln soll.
 
 \begin{algorithm}
-\caption{Edmonds-Karp-Algorithmus}\label{alg:edmonds-karp}
-\KwData{$G = (V, E)$ mit Kantenkapazitäten $c: E \to \R^+_0$}
+\caption{Edmonds-Karp-Algorithmus}
+\label{alg:edmonds-karp}
+\KwData{$G = (V, E)$ mit Kantenkapazitäten $c: E \to \R^+_0$, Initialfluss $f: E \to \R_0^+$}
 \KwResult{$f: E \to \R^+_0$}
- \Comment*[r]{Falls nicht bereits ein zulässiger Fluss gegeben ist}
-$\forall\, e \in E: f(e) = 0$\;
 $\forall\, (u,v) \in E: c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$\;
 \While{$\exists$ augmentierender Pfad}{
 	$P \gets $ ein kürzester augmentierender Pfad \;
@@ -178,150 +260,507 @@ $\forall\, (u,v) \in E: c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$\;
 }
 \end{algorithm}
 
+In ihrer Arbeit von 1970 wird bewiesen, dass die Terminierung garantiert werden kann, wenn immer entlang eines (bezüglich Kantenzahl) kürzesten Pfad augmentiert wird. Diese lassen sich mithilfe einer einfachen Breitensuche auch schnell finden.
 
+\TODO{} Breitensuche bei Edmonds-Karp genauer im Algorithmus beschreiben?
 
-\begin{itemize}
-	\item Edmonds und Karp haben herausgefunden, dass man Terminierung garantieren kann, wenn man immer auf dem (bezüglich Kantenzahl) kürzesten Pfad augmentiert.
-	\item deren Arbeit wurde 1970 veröffentlicht und hatte auf die Originalform des DA keinen Einfluss, interessanterweise aber ist die Grundidee dem DA nicht unähnlich, sich die augmentierenden Pfade der Länge nach sortiert anzuschauen
-	\item PSEUDO-CODE: Edmonds-Karp-Algorithmus
-	\item das Finden der kürzesten Pfade lässt sich schnell per Breitensuche umsetzen, ist also auch effektiv umsetzbar
-	\item Skizzierung des Beweises, dass die Länge der gefundenen Pfade schwach monoton steigt und wegen Bottleneck-Kanten-argument, nach maximal $\frac{mn}{2}$ Schritten beendet wird, wobei jeder Schritt $O(m +n)$ ist, da Breitensuche
-\end{itemize}
+\begin{satz} Wenn ein Fluss $f$ entlang eines kürzesten augmentierenden Pfad $P$ der Länge $\l$ um $\gamma = \min(c_f(e) | e \in P)$ erhöht wird, entsteht im Residualgraph $G_f$ kein neuer augmentierender Pfad der nicht mindestens Länge $\l + 2$ besitzt.
+\label{th:augment_makes_longer_path}
+\end{satz}
 
-Arbeit von Edmonds und Karp erklären, die jedoch den originalen Algorithmus nur im Nachhinein geprägt hat.\cite{Korte.2018}
+\begin{proof}
+Die Aussage wird in einem anschaulichen Beweis gezeigt. Die Knoten des Graphen $G_\old{f}$ werden in verschiedene Mengen eingeteilt, wobei in Gruppe $V_i$ genau die Knoten $v$ enthalten sind, sodass der kürzeste $s$-$v$-Pfad die Länge $i$ besitzt. Diese Art von Graph wird in ähnlicher Form auch später eine wichtige Rolle als Levelgraph spielen. Diese Einteilung ist in Abbildung~\ref{fig:Beweis_monotonie_augment_pfad} visualisiert.
+Kanten $(u,v)$ in $G_\old{f}$ können in dieser Einteilung von $u \in V_i$ zu $v \in V_j$ führen, wenn $i + 1 \leq j$, da die Kante sonst einen kürzeren Pfad zu $v$ ermöglichen würde. Da $P$ ein kürzester Pfad zu $t$ ist, liegt $t$ in $V_{\l}$. Außerdem müssen alle Kanten in $P$ von einer Menge in die nächsthöhere führen, es gilt also für alle $(u,v) \in P: \exists i: u \in V_i \land v \in V_{i+1}$.
 
-%% This declares a command \Comment
-%% The argument will be surrounded by /* ... */
+Wenn der Fluss $\old{f}$ entlang von $P$ um $\gamma$ augmentiert wird, können zwei verschiedene Effekte auftreten. Wenn $\gamma = c_\old{f}(u,v)$, dann gilt $c_\new{f}(u,v) = 0$ und die Kante $(u,v)$ verschwindet aus dem Residualgraphen (saturierte Kante). Falls $c_\old{f}(v,u) = 0$, existiert wegen $c_\new{f}(v,u) = \gamma$ eine "'neue"' Kante $(v,u)$ nur im neuen Residualgraphen $G_\new{f}$.
 
-\begin{algorithm}
-\caption{An algorithm with caption}\label{alg:two}
-\KwData{$n \geq 0$}
-\KwResult{$y = x^n$}
-$y \gets 1$\;
-$X \gets x$\;
-$N \gets n$\;
-\While{$N \neq 0$}{
-  \eIf{$N$ is even}{
-    $X \gets X \times X$\;
-    $N \gets \frac{N}{2}$ \Comment*[r]{This is a comment}
-  }{\If{$N$ is odd}{
-      $y \gets y \times X$\;
-      $N \gets N - 1$\;
-    }
-  }
-}
-\end{algorithm}
+Jeder $s$-$t$-Pfad $P'$ in $G_\new{f}$, der keine neue Kante $(v,u)$ mit $c_\old{f}(v,u) = 0$ umfasst, liegt komplett in $G_\old{f}$, existierte damit schon vor der Augmentierung und kann damit per Definition nicht kürzer sein als $P$. Ein Pfad $P'$ mit einer solchen Kante $(v,u)$ ist durch die Augmentierung neu entstanden. Da $(v,u)$ jedoch eine Rückwärtskante einer Kante in $P$ ist, gibt es ein $i$, sodass $u \in V_i$ und $v \in V_{i+1}$. Daraus folgt, dass $P'$ mindestens $\l + 2$ Kanten umfassen muss, da nur Kanten aus $G_\old{f}$ zwischen $V_k$ in aufsteigender Folge führen und $P'$ einen Pfad von $s \in V_0$ nach $v \in V_{i+1}$, die Kante $(v,u)$ und einen Pfad von $u \in V_i$ nach $t \in V_\l$ umfassen muss.
+\end{proof}
+
+\begin{figure}[h]
+	\centering
+	%\input{../figs/2_1_6_proof_monotony_augment_path}
+	\includegraphics[width=0.8\textwidth]{../figs/2_1_6_proof_monotony_augment_path}
+	\caption{Veranschaulichung der Unterteilung eines Residualgraphens in $V_i$}
+	\label{fig:Beweis_monotonie_augment_pfad}
+\end{figure}
+
+\begin{korollar}Die Laufzeit des Edmonds-Karp-Algorithmus liegt in $O(|V|\cdot |E|^2)$ 
+\end{korollar}
+
+\begin{proof}
+Wie zuvor gezeigt, ist die Länge der kürzesten Pfade im Residualgraphen bei den beschriebenen Augmentierungen schwach monoton steigend. Noch genauer, kann keine neuentstehende Kante zum Augmentieren entlang eines Pfades derselben Länge genutzt werden. Da bei jeder Augmentierung immer mindestens eine Kante saturiert wird und damit im Residualgraphen verschwindet, können maximal $|E|$ Augmentierungen durchgeführt werden, bis es keinen kürzesten augmentierenden Pfad mehr der gleichen Länge geben kann.
+Da diese Pfade einfache Pfade sind, kann der längste Pfad maximal alle $|V|$ Knoten umfassen. Es finden also insgesamt $O(|V|\cdot |E|)$ Augmentierungen statt.
+Da jede Augmentierung aus einer Breitensuche besteht, wird diese in $O(|V|+|E|)$ durchgeführt, welches wir als $O(|E|)$ gelten lassen, da wir davon ausgehen, dass der Graph zusammenhängend ist. Insgesamt ergibt sich damit die Gesamtlaufzeit des Edmonds-Karp-Algorithmus von $O(|V|\cdot |E|^2)$ 
+\end{proof}
+
+Interessanterweise strebten Edmonds und Karp mit der Fokussierung auf \emph{kürzeste} augmentierende Pfade in die gleiche Richtung wie Yefim Dinitz um die Ford-Fulkerson-Methode auszuarbeiten, obwohl sie vollkommen unabhängig voneinander arbeiteten.\cite{Korte.2018}
+
 
 
 \section{Originalfassung von Yefim Dinitz}
+\label{sec:ablauf_ursprunglich_DA}
 
-\subsection*{Konzept und Ablauf}
-\label{sec:konzept_ursprunglich_DA}
+\subsection{Konzept: Der reduzierte Levelgraph}
+\label{subsec:konzept_ursprunglich_DA}
 
-\begin{itemize}
-	\item Idee von Dinitz: Zusätzlich zum Residualgraphen eine weitere Reduktion durchführen, die Beschränkung auf den Levelgraphen
-	\item DEFINITION, Levelgraph $G_f^{\l}$, reduzierter Levelgraph $\overset{\circ}{G_f^{\l}}$,$G_f^{\l \, \text{(red)}}$,
-	\item Wenn \l{} die kürzeste Pfadlänge im Residualgraphen ist, sind im Levelgraphen genau alle Pfade der Länge \l{} enthalten im Residualgraphen enthalten, dadurch wird das Finden von augmentierenden Pfaden zum Auswählen eines beliebigen Nachfolgers im Levelgraphen reduziert und man erhält garantiert nach \l{} Schritten einen augmentierenden Pfad, da es keine Sackgassen gibt und jeder Pfad zu $t$ führt.
-	\item reduzierte Levelgrapherstellung wird durch doppelte BFS erreicht
-	\item Nach dem Augmentieren, wird der Levelgraph mithilfe von rekursiven Aufrufen so getrimmt, dass alle Pfade, die eine nun saturierte Kante umfassen, nicht mehr vorkommen
-	\item Zunächst jede saturierte (u,v) nehmen und auf die entsprechende Queue setzen, dann rekursiven Aufruf starten, je nach dem ob eingehende/ausgehende Kanten existieren.
-	\item Sobald der Levelgraph leer ist, gibt es keinen augmentierende Pfade der Länge \l{} mehr und die Phase wird beendet
-	\item PSEUDO-CODE: Levelgraph-Trimmen
-	\item statt jedes mal im Residualgraphen jede Augmentierung einzutragen, wird auf dem Levelgraphen ein temporärer Fluss erstellt, der am Ende der Phase, gesammelt in den Residualgraphen hinzugefügt wird.
-	\item der temporäre Fluss bildet im Levelgraphen einen blockierenden Fluss
-	\item DEFINITION, blockierender Fluss
-	\item ABBILDUNG, ResidGraph, Levelgraph, ein Schritt in Algorithmus, blockierender Fluss, ende der Phase, addieren
-	\item PSEUDO-CODE: Dinits-original-algo, Levelgrapherstellung per doppel-BFS
-\end{itemize}
+Das Konzept des originalen Algorithmus von Yefim Dinitz zum Finden von maximalen Flüssen basiert neben dem von Ford und Fulkerson eingeführten Residualgraphen auf einer weiteren Abstraktionsstufe: Der reduzierte Levelgraph soll das Finden von augmentierenden Pfaden beschleunigen, indem irrelevante Kanten im Residualgraphen möglichst übersprungen werden. Bei der Pfadsuche handelt es sich nämlich um den Leistungsengpass in der Ford-Fulkerson-Methode\footnote{Zitat aus Dinitz' S. 222}.
 
-
-
-Gedankengang:
-\begin{itemize}
-	\item den reduzierten Levelgraphen aus dem Residualgraphen mit zwei gegenläufigen BFSen erstellen
-	\item Finden von augmentierenden Pfaden
-	\item Bereinigung des Levelgraphens (durch rekursives Links-/Rechtslöschen)
-	\item Wieso ist die Bereinigung ideal? (Hinweis: ideal = Nach jeder Iteration ist die Datenstruktur genau so, als wäre sie im letzten Schritt neu erstellt worden)
-\end{itemize}
-
-\paragraph*{PSEUDO-Code}
-bestehend aus Pfad-Finden-Und-Augmentieren, Linkslöschen, Rechtslöschen und der Hauptschleife.
-
-Achtung: Im folgenden wird mit "`Phase"' die äußere Schleife bezeichnet, in der in mehreren "`Iterationen"' augmentierende Pfade einer bestimmten Länge ermittelt werden. 
-
-\subsection*{Korrektheit und Laufzeit}
-\label{sec:korrektheit_ursprunglich_DA}
-
-\paragraph*{Satz} Die Bereinigung ist ideal, genauer gesagt: Besteht der Levelgraph nach jeder Iteration genau aus der Vereinigung aller kürzesten Pfade im Residualgraphen (bzgl. des augmentierten Flusses).
-
-Der "`frisch"' erstellte Levelgraph ist nach Konstruktion die Vereinigung aller kürzesten Pfade im Residualgraphen. Den Rest zeigt man mit Argumentierung über den Bereinigungsvorgang und die Veränderungen im Residualgraphen auf "`Vor-"' und "`Rückwärtskanten"' bezüglich des Levelgraphen.
-
-\paragraph*{Folgerung} Wenn im Levelgraphen für Länge $\ell$ kein augmentierender Pfad mehr existiert, gibt es im Residualgraphen auch keinen augmentierenden Pfad mit Länge $\ell$ oder weniger mehr.
-
-simple Schlussfolgerung aus vorherigen Satz. Im nächsten Schritt folgt daraus auch, dass der DA wie oben beschrieben terminiert und daher korrekt ist. (Die wichtigen Aussagen über den Zusammenhang von augmentierenden Pfaden und Maximalität von Flüssen werden im Teil~\ref{sec:fruheransatze} bei der Diskussion über die Ford-Fulkerson-Methode behandelt)
-
-\subsubsection*{Laufzeit}
-Im Algorithmus wird in der Phase mit dem Levelgraphen der Länge $\ell$ in jeder Iteration ein Pfad in $O(\ell)$ gefunden und augmentiert und in $O(|V|)$ wird der Graph bereinigt.
-
-Da in jeder Iteration mindestens eine Kante voll ausgeschöpft und damit aus dem Graphen entnommen wird, kann es in einer Phase maximal $O(|E|)$ Iterationen geben.
-
-Die Erstellung des Levelgraphen ist dabei mit einer Laufzeit von $O(|V| + |E|)$ neben den $O(|V|\cdot|E|$ anderen Operationen pro Phase vernachlässigbar.
-
-Weil es keinen augmentierenden Pfad geben kann, der länger ist als $|V|$, kann es maximal $O(|V|)$ Phasen geben. 
-
-Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $O(|V|^2\cdot |E|)$. 
-
-In Abschnitt~\ref{sec:schwachstellen} befindet sich dann ein Beispiel, bei der Laufzeit tatsächlich $O(|V|^2\cdot |E|)$ beträgt, da es sich um eine harte Grenze handelt.
-
-
-
-\section{Anpassungen des DA durch Even und Itai}
-\label{sec:anpassungen_DA_Even_Itai}
-
-\subsection*{Konzept und Ablauf}
-
-Gedankengang:
-\begin{itemize}
-	\item Ziel ist es nicht mehr eine ideale Datenstruktur zu haben und zu Erstellen, sondern den Kernnutzen von Levelgraphens zu nutzen: Blockierende Flüsse
-	\item Anforderungen an den Levelgraph: muss nur noch alle kürzesten Pfade \textit{enthalten}
-	\item Bei der Erstellung spart man sich somit die "`Rückwärts-BFS"', um den Graph zu reduzieren
-	\item Statt den Levelgraph aufwändig zu bereinigen, werden neue augmentierende Pfade per Tiefensuche gefunden, wobei "`Sackgassen"' beim Durchlaufen entfernt werden
-	\item weitere Tricks, die wahrscheinlich von der Arbeitsweise moderner Programmiersprachen beeinflusst sind [!!Prüfen!!]:
+\begin{definition}
+	\label{def:reduzLevelGraph}
+	Zu einem Residualgraphen\footnote{Im Residualgraphen sind nur Kanten mit positiver Residualkapazität enthalten} $G_f = (V, E_f)$ ist der reduzierte Levelgraph $\reduct{G} = (\reduct{V}, \reduct{E})$ definiert als:
 	\begin{itemize}
-		\item Statt jedes mal den Residualfluss neu zu berechnen, akkumuliert man die blockierenden Flüsse und addiert alles am Ende der Phase
-		\item Statt Kanten zu entfernen, werden sie lediglich "`markiert"'
-		\item Der Levelgraph wird nicht tatsächlich erstellt, sondern durch "`Level-Markierungen"' simuliert
-	\end{itemize}	 
+		\item $\reduct{V} := \left\{v \in V | \text{dist}(s,v) + \text{dist}(v,t) = \text{dist}(s,t\}\right\}$
+		\item $\reduct{E} := \left\{(u,v) \in E_f | \text{dist}(s,u) + 1 = \text{dist}(s,v) \land u,v \in \reduct{V}\right\}$
+	\end{itemize}
+	dabei bezeichnet $\text{dist}(u,v) \in \N_0 \cup \{\infty\}$ die Länge des kürzesten Pfades von $u$ nach $v$ in $G_f$, wobei $\text{dist}(u,u) = 0$ und $\text{dist}(u,v) = \infty$, wenn es keinen Pfad von $u$ nach $v$ gibt.
+	
+	Darüberhinaus wird $\reduct{G}(\l)$ als reduzierter Levelgraph der Länge $\l$ bezeichnet, wenn gilt:
+	\begin{itemize}
+		\item $\reduct{V}(\l) := \{v \in V | \text{dist}(s,v) + \text{dist}(v,t) \leq \l\}$
+		\item $\reduct{E}(\l) := \left\{(u,v) \in E_f | \text{dist}(s,u) + 1 = \text{dist}(s,v) \land u,v \in \reduct{V}(\l)\right\}$
+	\end{itemize}
+\end{definition} 
+
+Für den Levelgraphen $\reduct{G}$ werden die Knoten im Residualgraphen $G_f$ indirekt in verschiedene Level aufgeteilt, wobei die Knoten einer Ebene den gleichen kürzesten Abstand von $s$ aus besitzen. Kanten in $\reduct{G}$ sind all jene Kanten in $G_f$, die von einem Knoten eines Levels zu einem Knoten des nachfolgenden Levels führen. Dadurch wird der Graph auf die Knoten beschränkt, die für das Finden augmentierender Pfade relevant sind, wie in Abbildung~\ref{fig:Beispiel_reduz_levGraph}\footnote{Der Übersichtlichkiet halber wurden hier die Residualkapazitäten weggelassen} zu sehen.
+
+\begin{figure}[h]
+	\centering
+	\input{../figs/2_2_1_red_levGraph_example}
+	%\includegraphics[width=0.8\textwidth]{../figs/2_2_1_red_levGraph_example}
+	\caption{Beispiel eines reduzierten Levelgraphen zu einem Residualnetzwerk}
+	\label{fig:Beispiel_reduz_levGraph}
+\end{figure}
+
+\begin{satz} Der reduzierte Levelgraph $\reduct{G}$, wie in Definition~\ref{def:reduzLevelGraph} vorgegeben, besteht genau aus allen kürzesten $s$-$t$-Pfaden.
+\label{th:redLevelGraph_union}
+\end{satz}
+
+\begin{proof}
+Es sei $\l$ die Länge des kürzesten Pfades in $G_f$. Für alle Knoten $s$, die auf einem kürzesten $s$-$t$-Pfad liegen, gilt $\text{dist}(s,v) + \text{dist}(v,t) = \text{dist}(s,t\}$. Die Abstände sind in dem Pfad erfüllt und $v$ kann nicht "'näher"' an $s$ oder $t$ liegen, da sonst daraus ein Pfad resultieren würden, der kürzer als $\l$ ist, im Widerspruch zur Annahme. Umgekehrt sind auch nur genau die Knoten in $\reduct{V}$, die aus dem gleichen Grund auf einem kürzesten Pfad liegen.
+Eine Kante $(u,v)$ liegt wiederum auf einem kürzesten  $s$-$t$-Pfad gdw. $\text{dist}(s,u) + 1 = \text{dist}(s,v) \land u,v \in \reduct{V}$. 
+\TODO{} prüfe, ob Argument stichfest ist?
+\end{proof}
+
+\begin{korollar} Wenn $\l = \text{dist}(s,t)$, dann stimmen $\reduct{G}$ und $\reduct{G}(\l)$ überein. Für $\l \in \N$ gilt $\reduct{G}(\l') = (\emptyset, \emptyset)$ genau dann, wenn $\l < \text{dist}(s,t)$.
+\label{th:empty_levelG}
+\end{korollar}
+
+\begin{proof}
+Wenn $\l = \text{dist}(s,t)$, gibt es insbesondere kein $v \in V$, sodass $\text{dist}(s,v) + \text{dist}(v,t) < \l$, daher stimmen $\reduct{V}$ und $\reduct{V}(\l)$ überein, weshalb auch $\reduct{E}$ und $\reduct{E}(\l)$ gleich sein müssen.
+
+Aus dem gleichen Grund gilt für $\l < \text{dist}(s,t)$, dass $\reduct{V}(\l) = \emptyset$. Daraus folgt direkt $\reduct{G}(\l) = (\emptyset, \emptyset)$.
+Andererseits gilt für $\l' \geq \text{dist}(s,t)$, dass es mindestens einen $s$-$t$-Pfad gibt, auf dem alle Knoten $v$ erfüllen, dass $\text{dist}(s,v) + \text{dist}(v,t) \leq \l$. Damit ist $\reduct{V}(\l) \not = \emptyset$
+\end{proof}
+
+Der reduzierte Levelgraph wird durch eine gewöhnliche Breitensuche von $s$ aus und eine inverse Breitensuche von $t$ aus aufgebaut. Die erste Breitensuche dient zur Bestimmung der Werte $\text{dist}(s,v)$. Bei der inversen Breitensuche werden statt der ausgehenden nur die jeweils in einen Knoten eingehenden Kanten untersucht. Dabei werden die Knoten und Kanten in $\reduct{G}$ aufgenommen, die die Anforderungen erfüllen, also von einem Level zum nächsten führen.
+
+\begin{algorithm}
+\caption{Reduzierten Levelgraph erstellen (CREATE\textunderscore{}LEVELGRAPH)}
+\label{alg:redLevelG}
+\KwData{Residualgraph $G_f = (V, E_f)$, Knoten $s,t$}
+\KwResult{$\reduct{G} = (\reduct{V}, \reduct{E})$}
+$\reduct{V} \gets \{s,t\}$\;
+$\reduct{E} \gets \emptyset$\;
+\For{$v \in V$}{
+	dist$(s,v) \gets \infty$\;
+}
+dist$(s,s) \gets 0$\;
+\For{$(u,v)$ in BFS on $E_f$ from $s$}{
+	\If{dist$(s,v) =  \infty$}{
+		dist$(s,v) = \text{dist}(s,u) + 1$\;
+	}
+}
+\If{dist$(t) \not = \infty$}{
+	\For{$(u,v)$ in reversed-BFS on $E_f$ from $t$}{
+		\If{$\text{dist}(s,u) + 1 = \text{dist}(s,v)$}{
+			$\reduct{V} \gets \reduct{V} \cup \{(u)\}$\;
+			$\reduct{E} \gets \reduct{E} \cup \{(u,v)\}$\;
+		}
+	}
+}
+\end{algorithm}
+
+\begin{figure}[h]
+	\centering
+	%\input{../figs/2_2_2_red_levGraph_creation}
+	\includegraphics[width=0.8\textwidth]{../figs/2_2_2_red_levGraph_creation}
+	\caption{Erstellung eines reduzierten Levelgraphen}
+	\label{fig:creation_reduz_levGraph}
+\end{figure}
+
+\begin{lemma} Mit der Funktion CREATE\textunderscore{}LEVELGRAPH wird ein Graph erstellt, der dem in Definition~\ref{def:reduzLevelGraph} definierten reduzierten Levelgraph entspricht.
+\end{lemma}
+
+\begin{proof}
+Zunächst einmal besteht im Fall, dass $s$ und $t$ in $G_f$ nicht verbunden sind, der reduzierte Levelgraph genau aus den Knoten $s$ und $t$, verfügt jedoch über keine Kanten. Der erstellte Graph $\reduct{G}$ besitzt in diesem Fall aufgrund der Bedingungsklausel in Zeile 12 ebendiese Eigenschaften.
+Falls es einen Pfad von $s$ nach $t$ gibt, sind auch alle Knoten und Kanten, die auf einem kürzesten $s$-$t$-Pfad liegen im erstellten Graphen. Die Aussage folgt per Induktion über den Abstand $\text{dist}(v,t)$. Der einzige Knoten mit $\text{dist}(v,t) = 0$ ist $t$, welcher durch die Initialisierung bereits in $\reduct{G}$ aufgenommen wird. Angenommen es sind bereits alle Knoten $v$ mit $\text{dist}(v,t) = n$ in $\reduct{G}$ enthalten, sowie alle ausgehenden Kanten von $v$, die Teil eines kürzesten Pfades sind. Für alle Knoten $u$ mit $\text{dist}(u,t) = n + 1$ gilt, dass es ein Knoten $v$ und eine Kante $(u,v)$ gibt, sodass der Pfad von $u$ über $v$ nach $t$ Teil eines kürzesten Pfades ist und somit insbesondere $\text{dist}(v,t) = n$. Damit erfüllen $u$ und alle Kanten, die von $u$ ausgehen und Teil eines kürzesten Pfades sind, die Bedingungsklausel in Zeile 14 und werden in $\reduct{G}$ aufgenommen.
+Falls ein Knoten $u$ jedoch nicht im reduzierten Levelgraphen liegt, wird er entweder von einer der beiden Breitensuchen nicht erfasst, oder falls doch kann an keiner ausgehenden Kante $(u,v)$ die Bedingung $\text{dist}(u) + 1 = \text{dist}(v)$ erfüllt sein, da in der zweiten Breitensuche nur $v$ aufgenommen werden, die $\text{dist}(s,v) + \text{dist}(v,t) = \text{dist}(s,t\}$ erfüllen.
+\end{proof} 
+
+\subsection{Augmentieren und Aufräumen}
+\label{subsec:augment_trimm_ursprunglich_DA}
+
+Da im Levelgraphen genau alle kürzesten Pfade der Länge $\l$ im Residualgraphen enthalten sind, kann das Finden von augmentierenden Pfaden im $G_f$ zum Auswählen eines beliebigen Nachfolgers $\reduct{G}$ heruntergebrochen werden. Nach $\l$ Schritten ist damit ein augmentierenden Pfad gegeben, da es keine Sackgassen gibt und jeder Pfad zu $t$ führt, siehe Algorithmus~\ref{alg:augmentLevelG}. Beim Augmentieren wird jedoch mindestens eine Kante saturiert, d.h. es wird die Residualkapazität voll ausgeschöpft, weshalb die Kante aus dem Residualgraphen entfällt, siehe Abbildung~\ref{fig:reduz_levGraph_trimming}.
+
+\begin{algorithm}
+\caption{Augmentieren im reduzierten Levelgraph (AUGMENT)}
+\label{alg:augmentLevelG}
+\KwData{Levelgraph $\reduct{G}$}
+\KwResult{saturierte Kanten $Sat$}
+$Sat \gets \emptyset$\;
+$\gamma \gets \infty$\;
+$u \gets s$\;
+$P \gets \emptyset$\;
+\While{$u \not = t$}{
+	$v \gets$ beliebiger Nachfolger von $u$ in $\reduct{G}$\;
+	$P \gets P \cup \{(u,v)\}$\;
+	\uIf{$c_f(u,v) < \gamma$}{
+		$\gamma \gets c_f(u,v)$\;
+		$Sat \gets \{(u,v)\}$\;
+	}
+	\ElseIf{$c_f(u,v) = \gamma$}{
+		$Sat \gets Sat \cup \{(u,v)\}$\;
+	}
+	$u \gets v$\;
+}
+\For{$(u,v) \in P$}{
+	$c_f(u,v) \gets c_f(u,v) - \gamma$\;
+	$c_f(v,u) \gets c_f(v,u) + \gamma$\;
+}
+\tcc*[r]{Der Fluss wird am Ende aus $c_f$ berechnet}
+\end{algorithm}
+
+Wenn lediglich die saturierten Kanten aus dem gespeicherten Graphen entnommen würden, würden einige Sackgassen entstehen und vor der Augmentierung müsste die Pfadsuche wieder aufwändiger gestaltet werden oder der Levelgraph müsste neu erstellt werden. Um das zu verhindern, wird nach dem Augmentieren aufgeräumt, sodass der gespeicherte Graph auch unter dem augmentierten Fluss dem reduzierten Levelgraphen entspricht. Dabei werden alle losen Enden entfernt, die durch das Entfernen der saturierten Kanten entstehen. Sollten dabei alle Kanten des gespeicherten Graphen verschwinden, bedeutet es, dass kein kürzester Pfad der vorherigen Länge in $G_f$ existiert und der Levelgraph neu aufgestellt werden muss. Insgesamt kann das Aufräumen mit zwei "'abzuarbeitenden"' Warteschlangen folgendermaßen ablaufen:
+
+Alle Kanten, die in die Warteschlangen $Q^r$ und $Q^l$ aufgenommen werden, werden im Levelgraph $\reduct{G}$ entfernt. Sobald eine Kante $(u,v)$ aus $Q^r$ entfernt, so wird der Endknoten $v$ untersucht (quasi der "'rechte"' Knoten). Falls $v$ keine eingehenden Kanten mehr besitzt, handelt es sich um ein loses Ende und alle ausgehenden Kanten $(v,w)$ werden in die Warteschlange eingefügt. Analog wird in $Q^l$ verfahren, wobei jedoch für Kanten $(u,v)$ geprüft wird, ob der Startknoten $u$ noch \emph{ausgehende} Kanten besitzt und falls nicht, werden alle eingehenden Kanten von $u$ in die Warteschlange aufgenommen. 
+
+\begin{algorithm}
+\caption{Levelgraph aufräumen nach Augmentierung (TRIMM)}
+\label{alg:trimLevelG}
+\KwData{Levelgraph $\reduct{G}$, saturierte Kanten $Sat$}
+$V_{\text{obsolet}} \gets \emptyset$\;
+$Q^r \gets Sat$\;
+\While{$Q^r \not = \emptyset$}{
+	$(u,v) \in Q^r$\;
+	$Q^r \gets Q^r \setminus \{(u,v)\}$\;
+	$\reduct{E} \gets \reduct{E} \setminus \{(u,v)\}$\;
+	\If{$\nexists u' \in \reduct{V} : (u',v) \in \reduct{E}$}{
+		$V_{\text{obsolet}} \gets V_{\text{obsolete}} \cup \{v\}$\;
+		$Q^r \gets Q^r \cup \left\{(v,w) | (v,w) \in \reduct{E}\right\}$\;
+	}
+}
+$Q^l \gets Sat$\;
+\While{$Q^l \not = \emptyset$}{
+	$(u,v) \in Q^l$\;
+	$Q^l \gets Q^l \setminus \{(u,v)\}$\;
+	$\reduct{E} \gets \reduct{E} \setminus \{(u,v)\}$\;
+	\If{$\nexists v' \in \reduct{V} : (u,v') \in \reduct{E}$}{
+		$V_{\text{obsolet}} \gets V_{\text{obsolet}} \cup \{u\}$\;
+		$Q^l \gets Q^l \cup \left\{(r,u)| (r,u) \in \reduct{E}\right\}$\;
+	}
+}
+$\reduct{V} \gets \reduct{V} \setminus V_{\text{obsolet}}$\;
+\end{algorithm}
+
+\begin{lemma} Wenn ein Fluss $f$ mit der Funktion AUGMENT augmentiert wird und dann mit den resultierenden saturierten Kanten die Funktion TRIMM aufgerufen wird, entspricht der gespeicherte Graph genau $\reduct{G}(\l)$, wobei $\l = \text{dist}(s,t)$ vor der Augmentierung.
+\label{th:augment_levelG_correct}
+\end{lemma}
+
+\begin{proof} Wie in Satz~\ref{th:redLevelGraph_union} bewiesen, besteht der reduzierte Levelgraph nach Konstruktion aus der Vereinigung aller kürzesten Pfade im Residualgraphen. Bereits in Satz~\ref{th:augment_makes_longer_path} wurde bewiesen, dass beim Augmentieren entlang eines kürzesten Pfades der Länge $\l$ kein neuer augmentierender Pfad mit Länge kleiner oder gleich $\l$ entstehen kann.
+
+Im Residualgraphen verschwinden durch das Augmentieren alle saturierten Kanten, weshalb für den reduzierten Levelgraphen alle $s$-$t$-Pfade, die diese Kanten enthalten, keine mehr eine Rolle spielen. Anders herum bedeutet es, dass in $\reduct{G}$ genau die Kanten bleiben, die auf einem $s$-$t$-Pfad liegen, in dem keine saturierte Kante ist.
+Beide Wartschlangen werden mit $Sat$ initiiert. Anschließend werden nur Kanten hinzugefügt, die von einem Endpunkt einer entfernten Kante ausgehen, oder zu einem Startpunkt einer entfernten Kante hinführen.
+Es können also nur Kanten entfernt werden, von denen es einen Pfad im veralteten Levelgraphen zu einer saturierte Kante gibt, oder umgekehrt zu denen es einen Pfad von einer solchen gibt.
+Eine Kante $(u,v)$, die auf einem $s$-$t$-Pfad liegt, in dem keine saturierte Kante ist, wird nicht entfernt, da es zu jedem Zeitpunkt der Schleife an beiden Endpunkten noch die ein-/ausgehenden Kanten des Pfades liegen. Dadurch werden von $u$ und $v$ die Bedingungen in Zeilen 7 und 17 nie erfüllt und die Kante kann nicht entfernt werden.
+\TODO{} Nicht glücklich mit der Formulierung, vllt was zu s und t sagen?
+\end{proof}
+
+
+\begin{figure}[h]
+	\centering
+	%\input{../figs/2_2_3_red_levGraph_trimming}
+	\includegraphics[width=0.8\textwidth]{../figs/2_2_3_red_levGraph_trimming}
+	\caption{Aufräumen des reduzierten Levelgraphen nach einer Augmentierung}
+	\label{fig:reduz_levGraph_trimming}
+\end{figure}
+
+\begin{korollar} Wenn $\l = \text{dist}(s,t)$ und der der gespeicherte Graph nach Augmentieren und Aufräumen leer ist, gibt es im Residualgraphen keinen augmentierenden Pfad mehr mit Länge $\l$ oder weniger.
+\end{korollar}
+
+\begin{proof}
+Dies ist einfach die Schlussfolgerung aus Lemma~\ref{th:augment_levelG_correct} und Korollar~\ref{th:empty_levelG}. 
+Da der gespeicherte Graph nach dem Aufräumen $\reduct{G}(\l)$ entspricht, folgt, wenn dieser Graph leer ist, dass $G_f$ auch kein augmentierenden Pfad mehr mit Länge $\l$ oder weniger enthält.
+\end{proof}
+
+Hieraus folgt auch direkt, dass der Algorithmus von Dinits ebenso wie der Algorithmus von Edmonds-Karp in Abschnitt~\ref{sec:fruheransatze} terminiert und daher korrekt ist.
+
+Insgesamt besteht der Dinic-Algorithmus in der Originalfassung aus zwei Schleifenebenen. In jeder Phase (äußere Schleife), wird zunächst der reduzierte Levelgraph von neuem aufgestellt und dann wird in mehreren Iterationen (innere Schleife) in diesem Levelgraphen so lange augmentiert, bis dieser verschwindet. Zuletzt wird aus den Residualkapazitäten der Fluss zurückgerechnet.
+
+\begin{algorithm}
+\caption{Dinic-Algorithmus (originale Version)}
+\label{alg:dinic_orig}
+\KwData{$G = (V, E)$ mit Kantenkapazitäten $c: E \to \R^+_0$ und Initialfluss $f: E \to \R^+_0$}
+\KwResult{maximaler Fluss $f: E \to \R^+_0$}
+$\forall\, (u,v) \in E: c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$\;
+$\reduct{G} \gets \text{CREATE\textunderscore{}LEVELGRAPH}(G, s, t, c_f)$\;
+\While{$\reduct{G} \not = (\{s,t\}, \emptyset)$}{
+  	\While{$\reduct{G} \not = (\emptyset, \emptyset)$}{
+  	$Sat \gets \text{AUGMENT}(\reduct{G})$ \;
+  	$\text{TRIMM}(\reduct{G}, Sat)$\;
+  	}
+	$\reduct{G} \gets \text{CREATE\textunderscore{}LEVELGRAPH}(G, s, t, c_f)$\;
+}
+$\forall\, e \in E: f(e) = \max(0, c(e) - c_f(e))$\;
+\end{algorithm}
+ 
+
+\subsection{Laufzeit}
+\label{subsec:Laufzeit_ursprunglich_DA}
+
+\TODO{} Bemerkung zur Laufzeit: Annahme, dass das die elementaren Graph-Operationen in konstanter Zeit möglich sind, wie z.B. das Finden von ausgehenden Kanten eines Knotens oder das Hinzufügen/Entfernen von Knoten und Kanten, mehr dazu im Abschnitt~\ref{sec:Implementierung_DA}. Weiter wird davon ausgegangen, dass die Funktionswerte von $f$, $c_f$, etc... per wahlfreien Zugriff abgerufen werden können, also ebenso wie die elementaren arithmetischen Operationen auch in konstanter Zeit ablaufen.
+
+\begin{satz}
+Die Laufzeit des Dinic-Algorithmus in der Originalversion liegt in $O(|V|^2\cdot |E|)$.
+\label{th:laufzeit_DA_original}
+\end{satz}
+
+\begin{proof}
+Als erstes wird festgestellt, dass die Anzahl der Kanten im Residualgraphen $E_f$ zu jedem Zeitpunkt in der Ordnung der Kanten des ursprünglichen Graphen liegen. Kanten in $E_f$ sind Kanten, die einen positiven Wert $c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$ besitzen. Da $c$ und $f$ nur auf $E$ definiert sind und nichtnegative Werte annehmen, folgt daraus, dass $|E_f| \leq 2|E|$. Breitensuchen im Residualgraphen werden daher, genauso wie Breitensuchen im Originalgraphen in $O(|V| + |E|)$ durchgeführt.
+
+In einer Phase werden folgende Schritte ausgeführt: Zuächst wird der Levelgraph erstellt und dann wird so lange augmentiert und aufgeräumt, bis der Levelgraph leer ist.
+
+Die Erstellung des Levelgraphens besteht aus zwei Breitensuchen auf dem Residualgraphen, ist also in $O(|V| + |E|)$ Operationen möglich. Wenn der Levelgraphen die Länge $\l$ besitzt, wird in $O(\l) = O(V)$ ein Pfad im Levelgraphen gefunden und augmentiert. Ebenso wird auch das Aufräumen in $O(|V|)$ erledigt, weil jeder Knoten höchstens einmal aus dem Levelgraphen entnommen werden kann. Damit liegt der Aufwand pro Iteration in $O(|V|)$. 
+
+Da weiterhin in jeder Iteration mindestens eine Kante voll ausgeschöpft und damit aus dem Levelgraphen entnommen wird, kann es in einer Phase maximal $O(|E|)$ Iterationen geben. Somit ist die Erstellung des Levelgraphen mit einer Laufzeit von $O(|V| + |E|)$ neben den $O(|V|\cdot|E|)$ anderen Operationen pro Phase vernachlässigbar.
+
+Es kann keinen augmentierenden Pfad geben, der länger ist als $|V|$, da es sich um einfache Pfade handelt und deshalb kann es bei der Durchführung maximal $|V|$ Phasen geben.
+
+Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $O(|V|^2\cdot |E|)$. In Abschnitt~\ref{sec:schwachstellen} befindet sich auch ein Beispiel, bei der die Laufzeit tatsächlich $O(|V|^2\cdot |E|)$ beträgt, da es sich um eine harte Grenze handelt.
+\end{proof}
+
+
+\section{Anpassung des DA durch Even und Itai}
+\label{sec:anpassung_DA_Even_Itai}
+
+\subsection{Konzept und Ablauf}
+
+Während Yefim Dinitz mit dem reduzierten Levelgraphen eine möglichst reine Datenstruktur anstrebte\footnote{\cite{Dinitz.2006}}, wurden von Even und Itai die Anforderungen gelockert und stattdessen die Augmentierungen verfeinert. Im Algorithmus wird neben dem obligatorischen Residualgraphen $G_f$ also nicht mehr auf dem reduzierten Levelgraphen gearbeitet, sondern stattdessen wird mit einem "'einfachen"' Levelgraphen $\level{G}$. Der Hauptunterschied besteht darin, dass $\level{G}$ alle kürzesten Pfade von $s$ nach $t$ enthalten muss und nicht mehr ausschließlich aus denen besteht.
+
+\begin{definition}
+	\label{def:einfachLevelGraph}
+	Für ein Residualgraphen $G_f$ und $\l \in \N$ erfüllt ein einfacher Levelgraph der Länge $\l$ $\level{G}(\l) = (\level{V}(\l), \level{E}(\l))$ folgende Eigenschaften:
+	\begin{itemize}
+		\item $\reduct{G}(\l) \subset \level{G}(\l) \subset G_f$
+		\item $\forall (u,v)$ von $s$ in $\level{G}(\l)$ erreichbar$: \text{dist}(s,u) + 1 = \text{dist}(s,v)$ (Abstandsbedingung)
+		\item $\forall P$ als $s$-$v$-Pfad in $\level{G}(\l): |P| \leq \l$
+	\end{itemize}
+	Der Einfachheit halber ist $\level{G} = \level{G}(\l)$ für $\l = \text{dist}(s,t)$
+\end{definition}
+
+\begin{figure}[h]
+	\centering
+	%\input{../figs/2_3_1_einfach_levGraph_example}
+	\includegraphics[width=0.8\textwidth]{../figs/2_3_1_einfach_levGraph_example}
+	\caption{Beispiel eines einfachen Levelgraphen zu einem Residualnetzwerk}
+	\label{fig:Beispiel_einfach_levGraph}
+\end{figure}
+
+Wie in Abbildung~\ref{fig:Beispiel_einfach_levGraph} zu sehen ist, sind die Anforderungen an den einfachen Levelgraphen nicht besonders hoch. Relevant ist eigentlich nur der von $s$ erreichbare Teil, weshalb zum Beispiel die von Knoten $3$ ausgehenden Kanten die Abstandsbedingung verletzen können.
+
+\begin{lemma}Wenn in einem einfachen Levelgraphen $\level{G}(\l)$, $s$ keine ausgehenden Kanten besitzt, so gibt es im dahinteriegendem Residualgraphen $G_f$ keinen augmentierenden Pfad mit einer Länge von $\l$ oder weniger.
+\end{lemma}
+
+\begin{proof}
+Da $\reduct{G}(\l) \subset \level{G}(\l)$ folgt daraus, dass $s$ keine ausgehenden Kanten in $\reduct{G}(\l)$ besitzt. Daraus folgt notwendigerweise, dass es keinen $s$-$t$-Pfad mit einer Länge von $\l$ oder weniger in $G_f$ geben kann, da dieser sonst inklusive der von $s$ ausgehenden Kante in $\reduct{G}(\l)$ enthalten wäre.
+\end{proof}
+
+Der einfache Levelgraph kann durch eine Breitensuche von $s$ aus aufgebaut werden. Es werden alle neuentdeckten Knoten mit dem Abstand zu $s$ versehen und, falls der Knoten bereits bekannt ist, wird die Kante hinzugefügt, wenn sie wie im Levelgraph zu erwarten von einem Level zum nächsten führt. Die Breitensuche wird abgebrochen, sobald keine relevanten Kanten mehr gefunden werden können. Das ist der Fall, wenn der aktuelle Knoten auf einer Höhe mit $t$ liegt. Das Vorgehen wird in Algorithmus~\ref{alg:einfachLevelG} beschrieben. Es wird hier also die inverse Breitensuche gespart, die in der Originalversion den Levelgraphen reduzierte.
+
+\begin{algorithm}
+\caption{Einfachen Levelgraph erstellen (CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2)}
+\label{alg:einfachLevelG}
+\KwData{Residualgraph $G_f = (V, E_f)$, Knoten $s,t$}
+\KwResult{$\level{G} = (\level{V}, \level{E})$, Distanzfunktion $\text{dist}$}
+$\level{V} \gets \{s,t\}$\;
+$\level{E} \gets \emptyset$\;
+\For{$v \in V$}{
+	dist$(s,v) \gets \infty$\;
+}
+dist$(s,s) \gets 0$\;
+\For{$(u,v)$ in BFS on $E_f$ from $s$}{
+	\If{dist$(s,u) =  $dist$(s,t)$}{
+		stop\;
+	}
+	\uIf{dist$(s,v) =  \infty$}{
+		dist$(s,v) = \text{dist}(s,u) + 1$\;
+		$\level{V} \gets \level{V} \cup \{(v)\}$\;
+		$\level{E} \gets \level{E} \cup \{(u,v)\}$\;
+	}\ElseIf{dist$(s,u) + 1 =  $dist$(s,v)$}{
+		$\level{E} \gets \level{E} \cup \{(u,v)\}$\;
+	}
+}
+\end{algorithm}
+
+\begin{lemma} Mit CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2 wird ein einfacher Levelgraph der Länge $\text{dist}(s,t)$ entsprechend der Definition~\ref{def:einfachLevelGraph} erstellt.
+\end{lemma}
+
+\begin{proof}
+Da $\level{G}$ von $s$ aus per Breitensuche erstellt wird, sind alle Kanten in $\level{E}$ von $s$ aus erreichbar.
+Durch die Klauseln in Zeile 11 und 14 wird jedoch sichergestellt, dass nur Kanten $(u,v)$ aufgenommen werden, die $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ erfüllen.
+Da obendrauf die Breitensuche durch die Bedingungsklausel in Zeile 8 gestoppt wird, sobald ein Kante gefunden wird, die von einem Knoten ausgeht, der genauso weit von $s$ ist wie $t$, ist es unmöglich, dass ein Pfad $P$ aufgenommen wird mit $|P| > \text{dist}(s,t)$. 
+
+Während $\level{G} \subset G_f$ klar ist, so ergibt sich $\reduct{G} \subset \level{G}$ im Vergleich mit Algorithmus~\ref{alg:redLevelG}. Dort werden von den in der ersten Breitensuche erreichbaren Kanten $(u,v)$ nur jene in $\reduct{G}$ aufgenommen, die in der inversen Breitensuche gefunden werden und $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ erfüllen.
+In $\level{E}$ hingegen werden alle Kanten aufgenommen, die in der ersten Breitensuche erreichbar sind und die Abstandsbedingung erfüllen. Das bedeutet, dass jede Kante, die in $\reduct{G}$ aufgenommen wird, auch in $\level{G}$ aufgenommen wird.
+\end{proof}
+
+Der Hauptnutzen des Aufräumen in der Originalversion des Dinic Algorithmus war, dass das Augmentieren besonders simpel gestaltet werden konnte und immer nach $\l$ zu einem augmentierenden Pfad geführt hat.
+Beim Augmentieren im einfachen Levelgraphen muss hingegen mit Sackgassen gerechnet werden, die aber einfach entfernt werden können und daher nur maximal einmal im Levelgraphen aufgerufen werden. Wenn dagegen am Ende der Pfadsuche $t$ gefunden wird, wird entlang des Pfades augmentiert und es werden alle saturierten Kanten aus dem Levelgraphen entfernt. Der ganze Prozess ist in Algorithmus~\ref{alg:augmenteinfachLevelG} zusammengetragen.
+
+\begin{algorithm}
+\caption{Augmentieren im einfachen Levelgraph (AUGMENT\textunderscore{}2)}
+\label{alg:augmenteinfachLevelG}
+\KwData{einfacher Levelgraph $\level{G}$}
+$Sat \gets \emptyset$\;
+$\gamma \gets \infty$\;
+$u \gets s$\;
+$P \gets \emptyset$\;
+\While{$\exists v \in \level{G} : (u,v) \in \level{G}$}{
+	$v \gets$ beliebiger Nachfolger von $u$ in $\level{G}$\;
+	$e \gets (u,v)$\;
+	$P \gets P \cup \{(u,v)\}$\;
+	\uIf{$c_f(u,v) < \gamma$}{
+		$\gamma \gets c_f(u,v)$\;
+		$Sat \gets \{(u,v)\}$\;
+	}
+	\ElseIf{$c_f(u,v) = \gamma$}{
+		$Sat \gets Sat \cup \{(u,v)\}$\;
+	}
+	$u \gets v$\;
+}
+\uIf{$v = t$}{
+	\For{$(u,v) \in P$}{
+		$c_f(u,v) \gets c_f(u,v) - \gamma$\;
+		$c_f(v,u) \gets c_f(v,u) + \gamma$\;
+	}
+	$\level{E} \gets \level{E} \setminus Sat$
+}\Else{
+	$\level{E} \gets \level{E} \setminus \{e\}$
+}
+\end{algorithm}
+
+\begin{lemma} Nach Anwenden von AUGMENT\textunderscore{}2 auf $\level{G}(\l)$ ist der erhaltene Graph wieder ein einfacher Levelgraphen der Länge $\l$.
+\end{lemma}
+
+\begin{proof}
+Wenn am Ende der Pfadsuche der gefundene Pfad nicht in $t$ endet und die letzte Kante $e$ entfernt wird, kann es sich bei $e$ nur um eine Sackgasse handeln. Dabei wird $\reduct{G}(\l) \subset \level{G}(\l)$ auch erhalten, da alle Kanten in $\reduct{G}(\l)$ Teil eines $s$-$t$-Pfades sind. Das Entfernen dieser Kante verletzt damit keine der drei Eigenschaft, die den einfachen Graphen definieren.
+
+Wenn stattdessen durch die Pfadsuche ein augmentierender Pfad gefunden wird, verschwinden durch die Augmentierung alle saturierte Kanten in $G_f$. Diese werden dann auch in Zeile Zeile 22 entfernt, weshalb weiterhin $\level{G}(\l) \subset G_f$. In der Funktion TRIMM für den reduzierten Levelgraphen werden nach der Augmentierung ggf. noch weitere Kanten entfernt, weshalb auch $\reduct{G}(\l) \subset \level{G}(\l)$ weiterhin erfüllt ist.
+Für einen Knoten $v$, dessen eingehende und nun saturierte Kante $(u,v)$ entfernt wurde, gibt es zwei Möglichkeiten. Falls $v$ von $s$ in $\level{G}(\l)$ nicht mehr erreichbar ist, ist $v$ für die Abstandsbedingung nicht mehr relevant. Falls $v$ weiter von $s$ in $\level{G}(\l)$ erreichbar ist, zum Beispiel über eine Kante $(u',v)$, dann ändert sich $\text{dist}(s,v)$ nicht und alle ausgehenden Kanten von $v$ erfüllen die Abstandsbedingung weiterhin.
+Durch Entfernen einer Kante kann kein Pfad mit größerer Länge entstehen, weshalb insgesamt in jedem Fall $\level{G}(\l)$ weiterhin ein einfachen Levelgraphen der Länge $\l$ ist.
+\end{proof}
+
+Die Augmentierung wird auf dem Levelgraphen so lange aufgerufen, bis es im Levelgraphen keine ausgehenden Kanten von $s$ gibt. Wie in Lemma~\ref{th:empty_einfach_levelG} bewiesen, bedeutet dies, dass kein augmentierender Pfad der Länge $\l$ mehr existiert.
+In dem Fall wird der Levelgraph neu erstellt, die kürzesten Pfade sind jedoch länger als in der Phase zuvor. 
+Sollte der einfache Levelgraph schon vor einer Augmentierung leer sein, so wäre auch der reduzierte Levelgraph als Teilgraph leer. Das bedeutet, dass der Fluss $f$ in diesem Fall bereits maximal ist, wie in Abschnitt~\ref{sec:ablauf_ursprunglich_DA} bewiesen.
+
+
+\begin{algorithm}
+\caption{Dinic-Algorithmus (Version von Even und Itai)}
+\label{alg:dinic_even}
+\KwData{$G = (V, E)$ mit Kantenkapazitäten $c: E \to \R^+_0$ und Initialfluss $f: E \to \R^+_0$}
+\KwResult{maximaler Fluss $f: E \to \R^+_0$}
+$\forall\, (u,v) \in E: c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$\;
+$\level{G},\text{ dist} \gets \text{CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2}(G, s, t, c_f)$\;
+\While{$\text{dist}(s,t) \not = \infty$}{
+  	\While{$\exists v \in \level{G} : (s,v) \in \level{G}$}{
+  		$\text{AUGMENT\textunderscore{}2}(\level{G})$ \;
+  	}
+	$\level{G},\text{ dist} \gets \text{CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2}(G, s, t, c_f)$\;
+}
+$\forall\, e \in E: f(e) = \max(0, c(e) - c_f(e))$\;
+\end{algorithm}
+
+Unsicherheiten
+\begin{itemize}
+	\item Erklärung lieber über blockierender Fluss
+	\item Umsetzen der AUGMENT-Fkt, als eine einzige DFS?
+	\item statt $\gamma$ über den Verlauf zu sammeln, lieber über einen simplen $\min$-Aufruf?
+	\item Im Beweis, dass Algorithmen das machen, was man verspricht, die Bezeichnung oder Worte benutzen oder "'der erstellte/bearbeitete Graph"'?
+	\item 
 \end{itemize}
 
-\paragraph*{PSEUDO-Code}
-bestehend aus BFS-für-Levelgraphen, DFS-zum-Augm-Pfad-Finden und der Hauptschleife.
 
-\textit{- Man sollte hierbei aufpassen, dass Interpretationen von einzelnen Elementen aus Abschnitt~\ref{sec:fruheransatze}, die von Even und Itai geändert wurden nicht zu Missverständnissen führen. Es wäre bestimmt auch möglich, die Struktur fürs bessere Verständnis an die Originalversion anzupassen und alle programmiertechnisch relevanten Teile in einen eigenen Abschnitt "`Implementation"'. Da könnte nämlich auch noch mehr darauf eingegangen werden, inwiefern man die komplexen Strukturen auf sinnvolle programmierbare Konstrukte reduziert.}
+\subsection{Laufzeit des DA nach Even und Itai}
+\label{sec:laufzeit_DA_Even_Itai}
 
+\begin{satz}
+Die Laufzeit des Dinic-Algorithmus nach Even und Itai liegt in $O(|V|^2\cdot |E|)$.
+\label{th:laufzeit_DA_Even_Itai}
+\end{satz}
 
+\begin{proof}
+In einer Phase werden wieder alle Augmentierungen zusammengefasst, die auf einem Levelgraphen einer bestimmten Länge ausgeführt werden.
 
-\subsection*{Korrektheit und Laufzeit des DA durch Even und Itai}
-\label{sec:korrektheit_DA_Even_Itai}
+Angenommen der Algorithmus befinde sich in einer Phase, in der $\text{dist}(s,t) = \l$. Bei jeder Augmentierung (Aufruf von AUGMENT\textunderscore{}2) werden auf dem Levelgraphen maximal $\l$ Schritte vorgenommen, bis entweder $t$ erreicht wird oder eine Sackgasse. In beiden Fällen wird mindestens eine Kante aus $\level{G}$ entfernt, weshalb hier der Aufwand pro Phase in $O(\ell \cdot |E|) = O(|V| \cdot |E|)$ liegt. Das Erstellen des Levelgraphens ist als Breitensuche in $O(|V| + |E|)$ und damit wieder vernachlässigbar.
 
-\paragraph*{Behauptung} Am Ende jeder Phase bildet die Summe der augmentierenden Flüsse einen blockierenden Fluss im Levelgraphen.
-
-Schlanker Beweis über das Vorkommen von nicht-markierten Kanten im Levelgraphen. 
-
-Folgerung: Da ein blockierender Fluss im Levelgraphen insbesondere bedeutet, dass kein Pfad von Quelle zur Senke existiert, folgt die Korrektheit des Algorithmus mit den gleichen Argumenten, wie in Abschnitt~\ref{sec:fruheransatze}.
-
-Es wäre auch ein anderer Beweis möglich, der von Even und Itai genannt wird: Dabei wird stattdessen direkt aus 
-
-
-\subsubsection*{Laufzeit}
-
-In jeder Iteration werden auf dem Levelgraphen maximal $\ell$ Schritte vorgenommen, bis entweder eine Sackgasse erreicht wird oder $t$. In beiden Fällen wird eine Kante entfernt, weshalb dabei pro Phase maximal $O(\ell \cdot |E|)=O(|V| \cdot |E|)$ benötigt werden.
-
-Die Erstellung des Levelgraphens ist wieder vernachlässigbar und so erhält man aus den exakt gleichen Gründen, wie in Abschnitt~\ref{sec:fruheransatze} eine Maximallaufzeit von $O(|V|^2\cdot |E|)$.
+Aus gleichen Gründen wie bei Satz~\ref{th:laufzeit_DA_original}, werden im Algorithmus maximal $|V|$ Phasen durchschritten, weshalb sich eine Maximallaufzeit von $O(|V|^2\cdot |E|)$ ergibt.
+\end{proof}
 
 \section{Implementierung des DA}
 \label{sec:Implementierung_DA}
 
+Bei der Implementierung des Algorithmus stellt sich zunächst einmal die Frage der Darstellung von Graphen im Computer. Allgemein gibt es drei verschiedene Möglichkeiten die Existenz von Kanten und Knoten darzustellen. 
+Die Inzidenzmatrix ist eine Matrix, die nur 0en und 1en umfasst. Jeder Knoten entspricht einer Spalte und jede Kante einer Zeile. In jeder Zeile sind nur genau die Einträge nicht 0, die Anfangs- und Endknoten der zugehörigen Kante markieren. Diese Darstellung ist nicht besonders effektiv, eine andere Darstellung, die häufiger für sehr dichte Matrizen genutzt wird, ist die Inzidenzmatrix. In dieser stellen sowohl die Zeilen als auch die Spalten verschiedene Knoten dar. Ein Nichtnull-Eintrag ist hierbei gleichbedeutend mit einer Kante zwischen den Knoten der jeweiligen Zeile und Spalte. 
+Die dritte Darstellungsart ist besonders effektiv in Matrizen, die weniger dicht sind. In Adjazenzlisten werden für jeden Knoten alle Nachfolger gespeichert. Während in der Inzidenzmatrix das Prüfen der Existenz einer Kante besonders schnell ist, ist in den Adjazenzlisten das Finden der Nachfolgern besonders effektiv. Letzteres ist die am meisten genutzte Operation in den oben beschriebenen Algorithmen.
+
+In modernen Programmiersprachen werden Adjazenzlisten oftmals als HashSets umgesetzt[\TODO: Zitat??], das bedeutet, dass Hinzufügen, Entfernen, Durchiterieren, Aufrufen (und damit auch Existenzprüfung) amortisiert in $O(1)$ möglich sind. Damit sind die Tiefen- und Breitensuche in $O(|E|)$ möglich und auch alle obigen Laufzeitabschätzungen basieren darauf, dass diese Operationen in konstanter Zeit durchführbar sind. Im nachfolgenden Abschnitt wurde mit der Programmiersprache Python gearbeitet und es wurde das Paket networkx[\TODO{} ordentliches Zitat] verwendet.
+
+Was die Umsetzung der Algorithmen im konkreten betrifft, so sollte zunächst einmal festgehalten werden, dass es nicht sinnvoll ist, über den ürsprünglichen hinaus weitere Graphen wie den Residualgraphen oder Levelgraphen zu erstellen. Es ist deutlich zielführender die Teilgraphen durch Markierungen oder durch andere Eigenschaften zu unterscheiden. So wird z.B. der ursprüngliche Graph um alle Rückwärtskanten ergänzt, auf allen wird Fluss und Residualfluss definiert und es werden nur die Kanten zum Residualgraphen gezählt, die über eine positive Residualkapazität verfügen. Der Levelgraph hingegen lässt sich durch die $\text{dist}$-Markierungen an den Knoten umsetzen. Es werden dann nur die Kanten betrachtet, die von einem Knoten zu einem anderen Knoten führen mit einem Wert, der exakt um eins größer ist. Das Entfernen einer Kante lässt sich auch als Markierung umsetzen, die nur in dem Fall auf "'wahr"' gesetzt wird.
+
+Gedankengang:
+\begin{itemize}
+	\item Sinnvoller den DA von Even und Itai als größere, kompliziertere Tiefensuche, durch "'backtracking"', macht nur Beweis und alles unschön, man spart sich also quasi den Teil, bei dem man zu $s$ zurückgeht, stattdessen geht man nur zum Startpunkt der Kante zurück, die als letztes entfernt wurde
+\end{itemize}
+
+Alternative Augmentierungsfunktion, die nur einmal pro Levelgraph aufgerufen werden muss: 
+
+
+\begin{algorithm}
+\caption{Augmentieren im einfachen Levelgraph (AUGMENT\textunderscore{}3)}
+\label{alg:augmenteinfachLevelG_other}
+\KwData{einfacher Levelgraph $\level{G}$}
+$P \gets ()$\;
+$u \gets s$\;
+\While{$\exists v \in \level{G} : (s,v) \in \level{G}$}{
+	\While{$\exists v \in \level{G} : (u,v) \in \level{G}$}{
+		$v \gets$ beliebiger Nachfolger von $u$ in $\level{G}$\;
+		$P \gets (P, (u,v))$\;
+		$\text{pred}(v) \gets u$\;
+		$u \gets v$\;
+	}
+	\uIf{$v = t$}{
+		$Sat \gets \emptyset$\;
+		$\gamma \gets \min(c_f(u',v')|(u',v') \in P)$\;
+		\For{$(u',v') \in P$}{
+			$c_f(u',v') \gets c_f(u',v') - \gamma$\;
+			$c_f(v',u') \gets c_f(v',u') + \gamma$\;
+			\If{$c_f(u',v') = 0$}{
+				$Sat \gets Sat \cup \{(u',v')\}$\;
+			}
+		}
+	}	
+	\Else{
+		$Sat \gets \{(\text{pred}(v),v)\}$\;
+	}
+	$\level{E} \gets \level{E} \setminus Sat$\;
+	\While{$Sat \not = \emptyset$}{
+		$(u',v') \gets P.pop()$\;
+		$Sat \gets Sat \setminus \{(u',v')\}$\;
+		$u,v \gets u'$\;
+	}
+}
+\end{algorithm}
 
 
 \section{Schwachstellen des DA}
@@ -341,7 +780,7 @@ Erwähnung, dass Laufzeit für Spezialfälle besonders niedrig gesetzt werden ka
 
 Erklärung des Preflow-Push-Ansatzes (bekannt durch Karzanov), ggf. mit einem groben Pseudo-Code, als Vertiefung des Ansatzes über blockierende Flüsse, wobei der Residualgraph verworfen wird.
 
-Der Schritt der darüberhinaus geht, ist dann der Push-Relabel-Ansatz, der Preflows und Push-Operationen ähnlich denen von Karzanov nutzt [=Zitat (noch nicht in TeX eingerichtet)]. Für diesen Ansatz wurde in einer optimierten Version letzten Endes (2012!) eine allgemeine maximale Laufzeit von $O(|V| \cdot |E|)$ nachgewiesen. Dabei sollte erwähnt werden, dass hinter den Laufzeitoptimierungen schwere Datenstrukturen hängen.
+Der Schritt der darüberhinaus geht, ist dann der Push-Relabel-Ansatz, der Preflows und Push-Operationen ähnlich denen von Karzanov nutzt [=Zitat (noch nicht in TeX eingerichtet)]. Für diesen Ansatz wurde in einer optimierten Version letzten Endes (2012!) eine allgemeine maximale Laufzeit von $O(|V| \cdot |E|)$ nachgewiesen. Dabei sollte erwähnt werden, dass hinter den Laufzeitoptimierungen schwere Datenstrukturen hängen. Verweis auf Vergleiche von Cherkassky Goldberg 1997
 
 
 

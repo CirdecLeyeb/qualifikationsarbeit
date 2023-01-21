@@ -10,9 +10,8 @@
 	%Links nicht einrahmen
 	hidelinks
 ]{hyperref}
-%Erweiterung bis auf Ebene 5 in Unterkapitel (falls mehr benötigt werden, Zahl erhöhen)
-\setcounter{secnumdepth}{5}
-\setcounter{tocdepth}{5}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
 
 % Layout
 \usepackage[left= 2.5cm,right = 2cm, bottom = 4 cm]{geometry}
@@ -43,15 +42,18 @@
 \usepackage{graphicx}
 \usepackage{pdfpages}
 \usepackage{blindtext}
+\numberwithin{figure}{section}
 
 % Algorithmen, Sätze, Definitionen
-\usepackage{algorithm2e}
+\usepackage[algosection, linesnumbered]{algorithm2e}
 \SetKwComment{Comment}{/* }{ */}
 \RestyleAlgo{ruled}
 \theoremstyle{plain}
-\newtheorem{satz}{Satz}[chapter]
+\newtheorem{satz}{Satz}[section]
+\newtheorem{lemma}[satz]{Lemma}
+\newtheorem{korollar}[satz]{Korollar}
 \theoremstyle{definition}
-\newtheorem{definition}{Definition}[chapter]
+\newtheorem{definition}{Definition}[section]
 
 % Abbildungen von Graphen
 \usepackage{tikz}
@@ -69,6 +71,11 @@
 \newcommand{\Q}{\ensuremath{\mathbb{Q}}}
 \newcommand{\impl}{\ensuremath{\Rightarrow}}
 \renewcommand{\l}{\ensuremath{\ell}}
+\newcommand{\reduct}[1]{{#1}_f^{\text{(red)}}}
+\newcommand{\level}[1]{{#1}_f^{\text{(lev)}}}
+\newcommand{\old}[1]{{{#1}_{\text{old}}}}
+\newcommand{\new}[1]{{{#1}_{\text{new}}}}
+
 
 %nicht einrücken nach Absatz
 \setlength{\parindent}{0pt}
@@ -100,6 +107,7 @@
 % =============== Package Einstellungen & Sonstiges =============== 
 %Besondere Trennungen, die LaTeX nicht erkennt, können hier eingestellt werden
 \hyphenation{De-zi-mal-tren-nung}
+\newcommand{\TODO}{{\bfseries\color{red}{TODO}}}
 
 
 \usepackage{subfiles}

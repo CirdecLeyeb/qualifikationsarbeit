@@ -11,11 +11,12 @@
 
 \begin{itemize}
 	\item Ziel ist es nun zu untersuchen, wie anfällig der Dinic-Algorithmus ist, in den worst-case-Fall zu fallen
-	\item Dazu der Vergleich mit verschiedenen Härtegraden, und die Frage, ob der Preflow-Push-Algorithmus, der meistens schon der Default-Algorithmus ist, besser perfomt oder ähnliche Schwachstellen aufweist.
-	\item Es wird mit networkx unter python gearbeitet...
+	\item Dazu der Vergleich mit dem Edmonds-Karp-Algorithmus, der deutlich einfacher umgesetzt werden kann, und dem Preflow-Push-Algorithmus, der meistens schon der Default-Algorithmus ist, besser perfomt oder ähnliche Schwachstellen aufweist.
+	\item Es wird mit networkx unter python gearbeitet
+	\item 
 \end{itemize}
 
-\subsection{Erklärung der Graphkategorien}
+\subsection*{Erklärung der Graphkategorien}
 \label{subsec:graph_kategorien}
 
 
@@ -26,7 +27,7 @@
 \end{itemize}
 
 
-\subsection{Laufzeit- und Operationsvergleich}
+\subsection*{Laufzeit- und Operationsvergleich}
 \label{subsec:laufzeitvergleich}
 
 \begin{itemize}
@@ -34,7 +35,7 @@
 	\item im Anhang beschreiben, dass es einmal die "normale", aber lesbare Implementierung gibt, und dann die hoffnungslos unlesbare Version, die nur zum auslesen der Operationen ist.
 \end{itemize}
 
-\subsection{Hypothese}
+\subsection*{Hypothese}
 \label{sec:hypothese}
 
 Ich gehe davon aus, dass dinic insbesondere beim Matching extrem viel Aufwand spart, aber beim GrabCut hoffnungslos hinter preflow-push bleibt. 
@@ -44,7 +45,7 @@ Ich gehe davon aus, dass dinic insbesondere beim Matching extrem viel Aufwand sp
 
 Mögichst schön darstellen, ein paar Graphen, wahrscheinlich Balken in drei Farben für die drei Algorithmen, nach Anzahl der Operationen für kleine $n$ und für sehr große $n$.
 
-\subsection{Evaluation der Hypothese}
+\subsection*{Evaluation der Hypothese}
 \label{sec:bewertung_hypothese}
 
 Ich hatte natürlich recht.

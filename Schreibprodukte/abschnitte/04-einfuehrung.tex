@@ -32,8 +32,6 @@ Daher muss zusätzlich zur theoretischen Analyse der allgemeinen Laufzeit auch v
 \subsubsection*{Historie des Max-Flow-Problems}
 \label{subsec:historie}
 
-Es war einmal vor langer Zeit ein Problem, das nicht leicht lösbar schien.
-
 Bereits im Jahr 1962 veröffentlichten Ford und Fulkerson den Ansatz mit augmentierenden Pfaden und lieferten insbesondere Beweise für dessen Korrektheit, mithilfe des Max-Flow-Min-Cut-Theorems\footnote{\cite{Ford.1962}}.
 
 1969 erfand Yefim Dinitz den ersten Algorithmus, der zum ersten mal eine stark polynomielle Lösung für das Max-Flow-Problem bot, sprich eine Laufzeit ermöglichte, die nur noch abhängig von der Größe des Netzwerks war und nicht mehr von den angegebenen Kantenkapazitäten. Wegen des eisernen Vorhangs blieb dieser Fund bei der Veröffentlichung 1970 jedoch im Westen lange unbekannt und so veröffentlichten 1972 Edmonds und Karp unabhängig von den Erkenntnissen von Dinitz einen eigenen Algorithmus, bei dem es sich eher um eine konkretere Umsetzung der Ford-Fulkerson-Methode handelt, die auch stark polynomiell ist.
@@ -59,20 +57,7 @@ Es folgt ein Beweis der Laufzeit, indem die zwei Schleifenebenen des Algorithmus
 Dann wird der Fokus auf die Implementierung und deren Auswirkungen auf Laufzeit gerichtet, insbesondere soll dabei klar werden, welche Teile des Algorithmus zwar für einen schönen theoretischen Beweis sorgen, aber in der Praxis nicht weggelassen werden können.
 Zuletzt kommen dann noch Überlegungen über die möglichen Schwachstellen des Algorithmus, die schließlich überleiten zur Rechenstudie, in welche die herausgearbeiteten Schwachstellen untersucht werden sollen.
 
-In der Rechenstudie wird also der Algorithmus von Dinitz mit anderen Algorithmen verglichen, mindestens mit einer selbstgeschriebenen Implementierung des Edmonds-Karp-Algorithmus, sowie einer möglichst simplen Umsetzung der Ford-Fulkerson-Methode. Um vollständig nachvollziehen zu können, wie, wann und warum ein Algorithmus schneller ist als ein anderer, wird die Rechenstudie jeweils an einer statistisch relevanten Anzahl an Graphen einer gewissen Kategorie durchgeführt. Dabei sind die verschiedenen Kategorien möglichst auf verschiedene Anwendungsfälle zugeschnitten werden (bipartites Matching, Chip-Design, besonders dünn-/vollbesetzte Matrizen, etc...), wobei dann auch auf einem Graphen aufgetragen werden soll, wie die Algorithmen bei steigender Graphgröße arbeiten. Mithilfe der großen Zahl an Durchführungen soll dann für die verschiedene Graph-Kategorien entschieden werden, wie groß der Nutzen ist und ob es sich in den Fällen lohnt.
-
-
-
-
-\begin{itemize}
-\item Denkbar sind auch vielleicht ganz andere Ansätze, aber da kann ich den ggf. notwendigen Aufwand und die Kandidaten noch gar nicht einschätzen.
-Mithilfe der großen Zahl an Durchführungen sollen dann Aussagen für die verschiedene Graph-Kategorien getroffen werden, in der Hoffnung, dass sich rausstellt, dass sich der Dinic-Algorithmus im Vergleich zu seinen Alternativen in bestimmten Fällen besonders lohnt oder eben nicht.
-Dies soll dann in einer Erklärung/Interpretation der Ergebnisse als Auswertung des Arbeit fungieren, mit einem Ausblick in welche Richtung die Welt der Max-Flow-Algorithmen noch entwickeln kann.
-Ich gedenke möglichst viel der Algorithmen selbst zu programmieren, werde aber für die Umsetzung der Graphfunktionen (Nachbarnfinden, Eigenschaften abrufen, etc.) eine Bibliothek nutzen.
-\end{itemize}
-
-\paragraph*{Übersicht} über gröbste Idee hinter dem Algorithmus: 
-Input: Netzwerk mit Kantenkapazitäten, Output: Funktion, die Kanten einen Fluss zuführt
+In der Rechenstudie wird also der Algorithmus von Dinitz mit anderen Algorithmen verglichen, mindestens mit einer selbstgeschriebenen Implementierung des Edmonds-Karp-Algorithmus, sowie einer möglichst simplen Umsetzung der Ford-Fulkerson-Methode. Um vollständig nachvollziehen zu können, wie, wann und warum ein Algorithmus schneller ist als ein anderer, wird die Rechenstudie jeweils an einer statistisch relevanten Anzahl an Graphen einer gewissen Kategorie durchgeführt. Dabei sind die verschiedenen Kategorien auf drei verschiedene Anwendungsfälle zugeschnitten: (quasi-)bipartites Matching, Bilderkennung und Chip-Design. Dabei soll die Performance insbesondere über bei steigender Graphgröße verglichen werden. Mithilfe der großen Zahl an Durchführungen soll dann für die verschiedene Graph-Kategorien entschieden werden, wie groß der Nutzen ist und ob es sich in den Fällen lohnt.
 
 
 \end{document}

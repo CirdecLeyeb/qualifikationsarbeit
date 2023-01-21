@@ -43,13 +43,15 @@
 \clearpage
 
 %Tabellenverzeichnis
-\addtocontents{lot}{\protect\thispagestyle{fancy}}
-\listoftables
-\addcontentsline{toc}{chapter}{\mdseries\textsc{\listtablename}}
+\renewcommand{\listalgorithmcfname}{Algorithmenverzeichnis}
+\addtocontents{loa}{\protect\thispagestyle{fancy}}
+\listofalgorithms
+\addcontentsline{toc}{chapter}{\mdseries\textsc{\listalgorithmcfname}}
 \clearpage
 
 %Abkürzungsverzeichnis
-\subfile{abschnitte/03-abkuerzungen}
+%\subfile{abschnitte/03-abkuerzungen}
+%\clearpage
 
 \pagenumbering{arabic}
 
@@ -60,6 +62,8 @@
 \subfile{abschnitte/05-hauptteil}
 
 \subfile{abschnitte/06-rechenstudie}
+
+\subfile{abschnitte/07-schluss}
 
 % =================== Anhang =========================
 
