@@ -376,5 +376,5 @@ def reset_Graph(G):
             G.remove_edge(u,v)    
     for n, data in G.nodes.items():
         for entry in [d for d in data]:
-            if entry != "subset":
+            if not entry in {"subset", "is_gate", "node_type"}:
                 del G.nodes[n][entry]
