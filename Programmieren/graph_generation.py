@@ -2,12 +2,12 @@ import networkx as nx
 import numpy as np
 import random as rd
 import csv
-import cv2
 import os
 import matplotlib
 import matplotlib.pyplot as pt
 from matplotlib.patches import Rectangle
-
+from collections import defaultdict
+import matplotlib.image as img
 
 def rand_weight_graph(n, p = 0.1, lowest_value = 0, highest_value = 5):
     rand_graph = nx.gnp_random_graph(n, p, directed=True)
@@ -243,7 +243,7 @@ def complicated_scheduling_network (n = None, num_module = 30, week_time_slots =
 ###############################################################################################################
 ################################################################################################################
 def get_all_images_size():
-    with open("C:\\Cedrics Dateien\\RWTH-Dateien\\22 SoSe\\Qualifikationsarbeit\\Programmieren\\data\\air_object_img\\size_overview.txt", "r") as file:
+    with open("data\\air_object_img\\size_overview.txt", "r") as file:
         return eval(file.read())
 
 def get_random_image(image_type = "", n = None, eps = 0.2):
@@ -311,9 +311,12 @@ def two_coords_to_rect(x1,y1,x2,y2):
         y2 = s
     return x1, y1, x2-x1, y2-y1
     
+def convert_BGR2RGB(image):
+    return image[:,:,[2, 1, 0]]
+    
 def get_coords_tuple_in_image(image):
     d = []
-    get_two_coords_in_image(cv2.cvtColor(image, cv2.COLOR_BGR2RGB), d)
+    get_two_coords_in_image(convert_BGR2RGB(image), d)
     while len(d) < 4:
         True
     return tuple(int(i) for i in d)
@@ -365,7 +368,7 @@ def pick_pixel_in_image_help(img, data):
     
 def pick_pixel_in_image(image):
     data = [set(), True]
-    pick_pixel_in_image_help(cv2.cvtColor(image, cv2.COLOR_BGR2RGB), data)
+    pick_pixel_in_image_help(convert_BGR2RGB(image), data)
     while data[1]:
         True
     return data[0]
@@ -373,7 +376,7 @@ def pick_pixel_in_image(image):
 def get_histogram_from_marking(marked, image, color, num_bins):    
     plain_color = np.full(image.shape, fill_value = color)
     mask = np.all(marked == plain_color, axis = 2)
-    luminosity = np.sum(image[mask] * np.asarray((0.11, 0.59, 0.33)), axis = 1) / 255
+    luminosity = np.sum(image[mask] * np.asarray((0.11, 0.59, 0.3)), axis = 1) / 255
     hist, bin_edges = np.histogram(luminosity, bins = num_bins, range = (0,1), density = True)
     hist = hist/num_bins
     out = {}
@@ -387,7 +390,7 @@ def get_histogram_from_outside_rect(image, rect, num_bins):
              image[:rect[0], rect[1]:].reshape(-1,3),
              image[rect[0]:, rect[1]+rect[3]:].reshape(-1,3),
              image[rect[0]+rect[2]:, rect[1]:rect[1]+rect[3]].reshape(-1,3)))
-    luminosity = np.sum(relevant_pixel * np.asarray((0.11, 0.59, 0.33)), axis = 1) / 255
+    luminosity = np.sum(relevant_pixel * np.asarray((0.11, 0.59, 0.3)), axis = 1) / 255
     hist, bin_edges = np.histogram(luminosity, bins = num_bins, range = (0,1), density = True)
     hist = hist/num_bins
     out = {}
@@ -397,7 +400,7 @@ def get_histogram_from_outside_rect(image, rect, num_bins):
 
 def get_histogram_from_inside_pixels(image, inside_pixel, num_bins):
     relevant_pixel = np.asarray([image[coord] for coord in inside_pixel])
-    luminosity = np.sum(relevant_pixel * np.asarray((0.11, 0.59, 0.33)), axis = 1) / 255
+    luminosity = np.sum(relevant_pixel * np.asarray((0.11, 0.59, 0.3)), axis = 1) / 255
     hist, bin_edges = np.histogram(luminosity, bins = num_bins, range = (0,1), density = True)
     hist = hist/num_bins
     out = {}
@@ -449,7 +452,7 @@ def graph_from_image(n = None, file_name = None, image = None, marking = "full_a
     if not file_name:
         file_name = get_random_image(image_type = "DRONE", n = n)
     if not image:
-        image = cv2.imread(file_name)
+        image = img.imread(file_name)
     
     num_bins = 30
     neighborhood = 1.5
@@ -509,3 +512,58 @@ def graph_from_image(n = None, file_name = None, image = None, marking = "full_a
 ###############################################################################################################
 ###############################################################################################################
 ###############################################################################################################
+
+def get_random_circuit(n = None, eps = 0.2, specific = None):
+    folder = "data\\circuits\\"
+    all_circuits = [s for s in os.listdir(folder) if s.endswith(".bench")]
+    if specific:
+        with open(folder + specific, "r") as file:
+            return file.read().split("\n"), folder + specific
+    with open("data\\circuits\\size_overview.txt", "r") as file:
+        d = eval(file.read())
+    circuits = np.asarray(all_circuits)
+    file_name = np.random.choice(circuits)
+    if n:
+        all_sizes = np.vectorize(lambda file_name : d[file_name])(circuits)
+        rel_diff = np.abs(n - all_sizes)/n
+        while np.all(rel_diff > eps):
+            eps += 0.2
+        circuits = circuits[np.where(rel_diff <= eps)]
+        rel_diff = rel_diff[np.where(rel_diff <= eps)]
+        prob = 1/np.emath.power(np.where(0.05 <= rel_diff, rel_diff, 0.05), 2)
+        prob = prob / np.sum(prob)   
+        file_name = np.random.choice(circuits, p = prob)
+    with open(folder + file_name, "r") as file:
+        return file.read().split("\n"), folder + file_name
+    
+def graph_from_circuit(n = None, specific = None):
+    lines, file_name = get_random_circuit(n = n, specific = specific)
+    G = nx.DiGraph()
+    ops_count = defaultdict(lambda : int())
+    inputs = set()
+    outputs = set()
+    K = len(lines)
+    for line in lines:
+        if not line.startswith("#") and len(line) > 0:
+            if line.startswith("INPUT"):
+                node = line.split("(")[-1][:-1]
+                inputs.add(node)
+            elif line.startswith("OUTPUT"):
+                node = line.split("(")[-1][:-1]
+                outputs.add(node)
+            else:
+                out_node = line.split(" ")[0]
+                op = line.split(" ")[2].split("(")[0]
+                ops_count[op] += 1
+                in_outputs = [*line.split("(")[-1][:-1].split(", "), out_node]
+                component = f"{op}{len(in_outputs)-1}_{ops_count[op]}"
+                G.add_node(component, is_gate = True, node_type = "gate")
+                for node in in_outputs:
+                    if not(node in inputs or node in outputs):
+                        G.add_node(node + "_n1", node_type = "net")
+                    G.add_edge(node + "_n1", node + "_n2", weight = 1, op_type = op)
+                    G.add_edge(component, node + "_n1", weight = K, op_type = op)
+                    G.add_edge(node + "_n2", component, weight = K, op_type = op)
+    G.graph["fixed_start"] = rd.sample([n for n in G if "is_gate" in G.nodes[n]], k = 2)
+    G.graph["file_name"] = file_name
+    return G

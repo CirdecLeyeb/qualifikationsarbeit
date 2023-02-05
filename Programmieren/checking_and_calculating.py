@@ -7,6 +7,7 @@ import sensible_implementation as impl
 import counting_implementation as count
 import numpy as np
 import matplotlib.pyplot as pt
+import os
 
 eps = 2e-14
 
@@ -215,6 +216,10 @@ def compare_ops(alg_names,
                     output[keyw][alg_name][len(G)].append(operations_count[keyw])
     return dict(output)
 
+
+
+
+
 def plot_compare_ops(alg_names, 
                node_count = [100, 125, 150], 
                graph_type = "complicated_scheduling_network",
@@ -237,6 +242,49 @@ def plot_compare_ops(alg_names,
             pt.plot(node_count, [np.mean(data[op][alg_name][n]) for n in node_count], "x:")
         #pt.xticks(x, operations)
         pt.xlabel(op)
+        pt.legend(alg_names)
+        pt.show()
+        
+        
+def plot_saved_comparison(alg_names, 
+                          num_range = [], 
+                          graph_type = "complicated_scheduling_network",
+                          plot_over = "node"):
+    folder = f"data/results/{graph_type}"
+    files = os.listdir(folder)
+    data = defaultdict(lambda : defaultdict(lambda : list()))
+    
+    if not num_range:
+        lowest_val = 0
+        highest_val = np.inf
+    elif len(num_range) == 1:
+        lowest_val = num_range[0]
+        highest_val = np.inf
+    else:
+        lowest_val, highest_val = num_range
+    
+    for alg in alg_names:
+        for relevant_file in [s for s in files if s.startswith(alg)]:
+            keyw = relevant_file[len(alg)+1:-4]
+            with open(folder + "/" + relevant_file) as file:
+                lines = file.read().split("\n")
+                for line in lines:
+                    if not line:
+                        continue
+                    n, e, val, date, test = eval(line)
+                    if plot_over == "node" and lowest_val < n and n < highest_val:
+                        data[keyw][alg].append((n, val))
+                    if plot_over == "edge" and lowest_val < e and e < highest_val:
+                        data[keyw][alg].append((e, val))
+
+    for keyw in data:
+        for alg_name in alg_names:
+            data[keyw][alg_name].sort()
+            x_data = [x for x,y in data[keyw][alg_name]]
+            y_data = [y for x,y in data[keyw][alg_name]]
+            pt.plot(x_data, y_data, "x:")
+        #pt.xticks(x, operations)
+        pt.xlabel(keyw)
         pt.legend(alg_names)
         pt.show()
 
