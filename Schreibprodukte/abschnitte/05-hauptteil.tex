@@ -7,7 +7,7 @@
 
 \section{Frühere Ansätze}
 \label{sec:fruheransatze}
-\*subsection{Definition von Netzwerk, Fluss und Residualkapazität}
+\subsection*{Definition von Netzwerk, Fluss und Residualkapazität}
 
 Wir beginnen mit den grundlegenden Definitionen. Das Zentrum der Arbeit bilden dabei die Netzwerke und Flüsse, auf denen operiert werden soll.
 \TODO{} Ändere das "'Wir"'
@@ -433,7 +433,7 @@ $P \gets \emptyset$\;
 
 Wenn lediglich die saturierten Kanten aus dem gespeicherten Graphen entnommen würden, würden einige Sackgassen entstehen und vor der Augmentierung müsste die Pfadsuche wieder aufwändiger gestaltet werden oder der Levelgraph müsste neu erstellt werden. Um das zu verhindern, wird nach dem Augmentieren aufgeräumt, sodass der gespeicherte Graph auch unter dem augmentierten Fluss dem reduzierten Levelgraphen entspricht. Dabei werden alle losen Enden entfernt, die durch das Entfernen der saturierten Kanten entstehen. Sollten dabei alle Kanten des gespeicherten Graphen verschwinden, bedeutet es, dass kein kürzester Pfad der vorherigen Länge in $G_f$ existiert und der Levelgraph neu aufgestellt werden muss. Insgesamt kann das Aufräumen mit zwei "'abzuarbeitenden"' Warteschlangen folgendermaßen ablaufen:
 
-Alle Kanten, die in die Warteschlangen $Q^r$ und $Q^l$ aufgenommen werden, werden im Levelgraph $\reduct{G}$ entfernt. Sobald eine Kante $(u,v)$ aus $Q^r$ entfernt, so wird der Endknoten $v$ untersucht (quasi der "'rechte"' Knoten). Falls $v$ keine eingehenden Kanten mehr besitzt, handelt es sich um ein loses Ende und alle ausgehenden Kanten $(v,w)$ werden in die Warteschlange eingefügt. Analog wird in $Q^l$ verfahren, wobei jedoch für Kanten $(u,v)$ geprüft wird, ob der Startknoten $u$ noch \emph{ausgehende} Kanten besitzt und falls nicht, werden alle eingehenden Kanten von $u$ in die Warteschlange aufgenommen. 
+Alle Kanten, die in die Warteschlangen $Q^r$ und $Q^l$ aufgenommen werden, werden im Levelgraph $\reduct{G}$ entfernt. Sobald eine Kante $(u,v)$ aus $Q^r$ entfernt, wird der Endknoten $v$ untersucht (quasi der "'rechte"' Knoten). Falls $v$ keine eingehenden Kanten mehr besitzt, um ein loses Ende und $v$ wird in die Menge $V_{\text{obsolet}}$ aufgenommen. Dann werden alle ausgehenden Kanten $(v,w)$ in die Warteschlange $Q^r$ eingefügt. Analog wird in $Q^l$ verfahren, wobei jedoch für Kanten $(u,v)$ geprüft wird, ob der Startknoten $u$ nach Entfernen von $(u,v)$ noch \emph{ausgehende} Kanten besitzt und falls nicht, werden alle eingehenden Kanten von $u$ in die Warteschlange aufgenommen. 
 
 \begin{algorithm}
 \caption{Levelgraph aufräumen nach Augmentierung (TRIMM)}
@@ -463,6 +463,14 @@ $Q^l \gets Sat$\;
 $\reduct{V} \gets \reduct{V} \setminus V_{\text{obsolet}}$\;
 \end{algorithm}
 
+\begin{figure}[h]
+	\centering
+	\input{../figs/2_2_3_red_levGraph_trimming}
+	%\includegraphics[width=0.8\textwidth]{../figs/2_2_3_red_levGraph_trimming}
+	\caption{Aufräumen des reduzierten Levelgraphen nach einer Augmentierung}
+	\label{fig:reduz_levGraph_trimming}
+\end{figure}
+
 \begin{lemma} Wenn ein Fluss $f$ mit der Funktion AUGMENT augmentiert wird und dann mit den resultierenden saturierten Kanten die Funktion TRIMM aufgerufen wird, entspricht der gespeicherte Graph genau $\reduct{G}(\l)$, wobei $\l = \text{dist}(s,t)$ vor der Augmentierung.
 \label{th:augment_levelG_correct}
 \end{lemma}
@@ -477,14 +485,6 @@ Eine Kante $(u,v)$, die auf einem $s$-$t$-Pfad liegt, in dem keine saturierte Ka
 \end{proof}
 
 
-\begin{figure}[h]
-	\centering
-	%\input{../figs/2_2_3_red_levGraph_trimming}
-	\includegraphics[width=0.8\textwidth]{../figs/2_2_3_red_levGraph_trimming}
-	\caption{Aufräumen des reduzierten Levelgraphen nach einer Augmentierung}
-	\label{fig:reduz_levGraph_trimming}
-\end{figure}
-
 \begin{korollar} Wenn $\l = \text{dist}(s,t)$ und der der gespeicherte Graph nach Augmentieren und Aufräumen leer ist, gibt es im Residualgraphen keinen augmentierenden Pfad mehr mit Länge $\l$ oder weniger.
 \end{korollar}
 
@@ -495,7 +495,9 @@ Da der gespeicherte Graph nach dem Aufräumen $\reduct{G}(\l)$ entspricht, folgt
 
 Hieraus folgt auch direkt, dass der Algorithmus von Dinits ebenso wie der Algorithmus von Edmonds-Karp in Abschnitt~\ref{sec:fruheransatze} terminiert und daher korrekt ist.
 
-Insgesamt besteht der Dinic-Algorithmus in der Originalfassung aus zwei Schleifenebenen. In jeder Phase (äußere Schleife), wird zunächst der reduzierte Levelgraph von neuem aufgestellt und dann wird in mehreren Iterationen (innere Schleife) in diesem Levelgraphen so lange augmentiert, bis dieser verschwindet. Zuletzt wird aus den Residualkapazitäten der Fluss zurückgerechnet. \TODO{} blockierender Fluss einarbeiten!!
+Insgesamt besteht der Dinic-Algorithmus in der Originalfassung aus zwei Schleifenebenen. In jeder Phase (äußere Schleife), wird zunächst der reduzierte Levelgraph von neuem aufgestellt und dann wird in mehreren Iterationen (innere Schleife) in diesem Levelgraphen so lange augmentiert, bis dieser verschwindet. Zuletzt wird aus den Residualkapazitäten der Fluss zurückgerechnet. 
+
+Über die innere Schleife wird ein blockierender Fluss errechnet und in den Fluss aufgenommen. Das ist ein Muster, dass sich in vielen ähnlichen Algorithmen wiederfindet, wie z.B. dem Algorithmus von Karzanov[\TODO{}Zitat]. Ein blockierender Fluss ist dabei ein Teilfluss, der in einem Residualgraphen alle augmentierenden Pfade mit Länge kleiner oder gleich einem $\l\in \N$ verhindert. Im Algorithmus von Edmonds-Karp ist dieser nur impliziert: Wenn man alle Augmentierungen der gleichen Länge zu Phasen zusammenfasst, stellt der errechnete Fluss am Ende jeder Phase einen blockierenden Fluss dar.
 
 \begin{algorithm}
 \caption{Dinic-Algorithmus (originale Version)}
@@ -545,28 +547,28 @@ Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $O(|V|^2\cdot |E|)$. I
 
 \subsection*{Konzept und Ablauf}
 
-Während Yefim Dinitz mit dem reduzierten Levelgraphen eine möglichst reine Datenstruktur anstrebte\footnote{\cite{Dinitz.2006}}, wurden von Even und Itai die Anforderungen gelockert und stattdessen die Augmentierungen verfeinert. Im Algorithmus wird neben dem obligatorischen Residualgraphen $G_f$ also nicht mehr auf dem reduzierten Levelgraphen gearbeitet, sondern stattdessen wird mit einem "'einfachen"' Levelgraphen $\level{G}$. Der Hauptunterschied besteht darin, dass $\level{G}$ alle kürzesten Pfade von $s$ nach $t$ enthalten muss und nicht mehr ausschließlich aus denen besteht.
+Während Yefim Dinitz mit dem reduzierten Levelgraphen eine möglichst reine Datenstruktur anstrebte\TODO{}\cite{Dinitz.2006}, wurden von Even und Itai die Anforderungen gelockert und stattdessen die Augmentierungen verfeinert. Im Algorithmus wird neben dem obligatorischen Residualgraphen $G_f$ also nicht mehr auf dem reduzierten Levelgraphen gearbeitet, sondern stattdessen wird mit einem "'einfachen"' Levelgraphen $\level{G}$. Der Hauptunterschied besteht darin, dass $\level{G}$ alle kürzesten Pfade von $s$ nach $t$ enthalten muss und nicht mehr ausschließlich aus denen besteht.
 
 \begin{definition}
 	\label{def:einfachLevelGraph}
-	Für ein Residualgraphen $G_f$ und $\l \in \N$ erfüllt ein einfacher Levelgraph der Länge $\l$ $\level{G}(\l) = (\level{V}(\l), \level{E}(\l))$ folgende Eigenschaften:
+	Für ein Residualgraphen $G_f$ und $\l \in \N$ erfüllt ein einfacher Levelgraph der Länge $\l$ folgende Eigenschaften, wobei $\level{G}(\l) = (\level{V}(\l), \level{E}(\l))$ :
 	\begin{itemize}
 		\item $\reduct{G}(\l) \subset \level{G}(\l) \subset G_f$
 		\item $\forall (u,v)$ von $s$ in $\level{G}(\l)$ erreichbar$: \text{dist}(s,u) + 1 = \text{dist}(s,v)$ (Abstandsbedingung)
-		\item $\forall P$ als $s$-$v$-Pfad in $\level{G}(\l): |P| \leq \l$
+		\item $\forall P$ als $s$-$v$-Pfad in $\level{G}(\l): |P| \leq \l$ (Pfadbeschränkung)
 	\end{itemize}
 	Der Einfachheit halber ist $\level{G} = \level{G}(\l)$ für $\l = \text{dist}(s,t)$
 \end{definition}
 
+Wie in Abbildung~\ref{fig:Beispiel_einfach_levGraph} zu sehen ist, sind die Anforderungen an den einfachen Levelgraphen nicht besonders hoch. Relevant ist nur der von $s$ erreichbare Teil, weshalb zum Beispiel die von Knoten $3$ ausgehenden Kanten die Abstandsbedingung verletzen können. Inbesondere gibt es nicht, wie beim reduzierten Residualgraphen $\reduct{G}$ zu jedem Residualnetzwerk einen eindeutigen Graphen.
+
 \begin{figure}[h]
 	\centering
-	%\input{../figs/2_3_1_einfach_levGraph_example}
-	\includegraphics[width=0.8\textwidth]{../figs/2_3_1_einfach_levGraph_example}
+	\input{../figs/2_3_1_einfach_levGraph_example}
+%	\includegraphics[width=0.8\textwidth]{../figs/2_3_1_einfach_levGraph_example}
 	\caption{Beispiel eines einfachen Levelgraphen zu einem Residualnetzwerk}
 	\label{fig:Beispiel_einfach_levGraph}
 \end{figure}
-
-Wie in Abbildung~\ref{fig:Beispiel_einfach_levGraph} zu sehen ist, sind die Anforderungen an den einfachen Levelgraphen nicht besonders hoch. Relevant ist eigentlich nur der von $s$ erreichbare Teil, weshalb zum Beispiel die von Knoten $3$ ausgehenden Kanten die Abstandsbedingung verletzen können.
 
 \begin{lemma}Wenn in einem einfachen Levelgraphen $\level{G}(\l)$, $s$ keine ausgehenden Kanten besitzt, so gibt es im dahinteriegendem Residualgraphen $G_f$ keinen augmentierenden Pfad mit einer Länge von $\l$ oder weniger.
 \end{lemma}
@@ -575,7 +577,7 @@ Wie in Abbildung~\ref{fig:Beispiel_einfach_levGraph} zu sehen ist, sind die Anfo
 Da $\reduct{G}(\l) \subset \level{G}(\l)$ folgt daraus, dass $s$ keine ausgehenden Kanten in $\reduct{G}(\l)$ besitzt. Daraus folgt notwendigerweise, dass es keinen $s$-$t$-Pfad mit einer Länge von $\l$ oder weniger in $G_f$ geben kann, da dieser sonst inklusive der von $s$ ausgehenden Kante in $\reduct{G}(\l)$ enthalten wäre.
 \end{proof}
 
-Der einfache Levelgraph kann durch eine Breitensuche von $s$ aus aufgebaut werden. Es werden alle neuentdeckten Knoten mit dem Abstand zu $s$ versehen und, falls der Knoten bereits bekannt ist, wird die Kante hinzugefügt, wenn sie wie im Levelgraph zu erwarten von einem Level zum nächsten führt. Die Breitensuche wird abgebrochen, sobald keine relevanten Kanten mehr gefunden werden können. Das ist der Fall, wenn der aktuelle Knoten auf einer Höhe mit $t$ liegt. Das Vorgehen wird in Algorithmus~\ref{alg:einfachLevelG} beschrieben. Es wird hier also die inverse Breitensuche gespart, die in der Originalversion den Levelgraphen reduzierte.
+Der einfache Levelgraph kann durch eine Breitensuche von $s$ aus aufgebaut werden. Es werden alle neuentdeckten Knoten mit dem Abstand zu $s$ versehen und, falls der Knoten bereits bekannt ist, wird die Kante hinzugefügt, wenn sie, wie im Levelgraph erwünscht, von einem Level zum nächsten führt. Die Breitensuche wird abgebrochen, sobald keine relevanten Kanten mehr gefunden werden können. Das ist der Fall, wenn der aktuelle Knoten auf einer Höhe mit $t$ liegt. Das Vorgehen wird in Algorithmus~\ref{alg:einfachLevelG} beschrieben. Es wird hier also die inverse Breitensuche weggelassen, die in der Originalversion den Levelgraphen reduzierte.
 
 \begin{algorithm}
 \caption{Einfachen Levelgraph erstellen (CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2)}
@@ -608,14 +610,20 @@ dist$(s,s) \gets 0$\;
 \begin{proof}
 Da $\level{G}$ von $s$ aus per Breitensuche erstellt wird, sind alle Kanten in $\level{E}$ von $s$ aus erreichbar.
 Durch die Klauseln in Zeile 11 und 14 wird jedoch sichergestellt, dass nur Kanten $(u,v)$ aufgenommen werden, die $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ erfüllen.
-Da obendrauf die Breitensuche durch die Bedingungsklausel in Zeile 8 gestoppt wird, sobald ein Kante gefunden wird, die von einem Knoten ausgeht, der genauso weit von $s$ ist wie $t$, ist es unmöglich, dass ein Pfad $P$ aufgenommen wird mit $|P| > \text{dist}(s,t)$. 
+Da obendrauf die Breitensuche durch die Bedingungsklausel in Zeile 8 gestoppt wird, sobald ein Kante gefunden wird, die von einem Knoten ausgeht, der genauso weit von $s$ ist wie $t$, ist es unmöglich, dass ein Pfad $P$ entsteht wird mit $|P| > \text{dist}(s,t)$. 
 
-Während $\level{G} \subset G_f$ klar ist, so ergibt sich $\reduct{G} \subset \level{G}$ im Vergleich mit Algorithmus~\ref{alg:redLevelG}. Dort werden von den in der ersten Breitensuche erreichbaren Kanten $(u,v)$ nur jene in $\reduct{G}$ aufgenommen, die in der inversen Breitensuche gefunden werden und $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ erfüllen.
+Während $\level{G} \subset G_f$ trivial ist, so ergibt sich $\reduct{G} \subset \level{G}$ im Vergleich mit Algorithmus~\ref{alg:redLevelG}. Dort werden von den in der ersten Breitensuche erreichbaren Kanten $(u,v)$ nur jene in $\reduct{G}$ aufgenommen, die in der inversen Breitensuche gefunden werden und $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ erfüllen.
 In $\level{E}$ hingegen werden alle Kanten aufgenommen, die in der ersten Breitensuche erreichbar sind und die Abstandsbedingung erfüllen. Das bedeutet, dass jede Kante, die in $\reduct{G}$ aufgenommen wird, auch in $\level{G}$ aufgenommen wird.
 \end{proof}
 
-Der Hauptnutzen des Aufräumen in der Originalversion des Dinic Algorithmus war, dass das Augmentieren besonders simpel gestaltet werden konnte und immer nach $\l$ zu einem augmentierenden Pfad geführt hat.
-Beim Augmentieren im einfachen Levelgraphen muss hingegen mit Sackgassen gerechnet werden, die aber einfach entfernt werden können und daher nur maximal einmal im Levelgraphen aufgerufen werden. Wenn dagegen am Ende der Pfadsuche $t$ gefunden wird, wird entlang des Pfades augmentiert und es werden alle saturierten Kanten aus dem Levelgraphen entfernt. Der ganze Prozess ist in Algorithmus~\ref{alg:augmenteinfachLevelG} zusammengetragen.
+Der Hauptnutzen des Aufräumen in der Originalversion des Dinic Algorithmus war, dass das Augmentieren besonders simpel gestaltet werden konnte und immer nach $\l$ Schritten zu einem augmentierenden Pfad geführt hat.
+Beim Augmentieren im einfachen Levelgraphen muss hingegen mit Sackgassen gerechnet werden. Dazu kommt, dass der ganze Prozess etwas kompakter gestaltet wird, als zuvor: 
+Statt nach jeder Augmentierung oder Sackgasse von vorne bei $s$ zu beginnen, werden nur so viele Schritte rückwärts gemacht wie nötig um den nächstmöglichen Pfad zu prüfen. 
+
+Dafür wird der temporäre Pfad als Liste $P$ gespeichert, wobei Kanten hinten angehängt werden können ("'add"') und das letzte Element in einem Schritt gleichzeitig zurückgegeben und aus der Liste entfernt werden kann ("'pop"'). Sobald kein Nachfolger mehr zu finden ist, wird geprüft, ob der gefundene Pfad zu $t$ oder in eine Sackgasse führt. 
+Falls $P$ zu $t$ führt, handelt es sich um einen zulässigen Pfad und der Fluss wird (indirekt über die Residualkapazitäten) augmentiert und alle saturierten Kanten werden daraufhin entfernt. Andernfalls handelt es sich um eine Sackgasse und nur die letzte Kante wird entfernt.
+Die Pfad wird soweit gekürzt, bis alle aufgelisteten Kanten wieder im Graphen enthalten sind. 
+Algorithmus~\ref{alg:augmenteinfachLevelG} zusammengetragen.
 
 \begin{algorithm}
 \caption{Augmentieren im einfachen Levelgraph (AUGMENT\textunderscore{}2)}
@@ -626,13 +634,12 @@ $u \gets s$\;
 \While{$\exists v \in \level{G} : (s,v) \in \level{G}$}{
 	\While{$\exists v \in \level{G} : (u,v) \in \level{G}$}{
 		$v \gets$ beliebiger Nachfolger von $u$ in $\level{G}$\;
-		$P \gets (P, (u,v))$\;
-		$\text{pred}(v) \gets u$\;
+		$P.add((u,v))$\;
 		$u \gets v$\;
 	}
 	\uIf{$v = t$}{
 		$Sat \gets \emptyset$\;
-		$\gamma \gets \min(c_f(u',v')|(u',v') \in P)$\;
+		$\gamma \gets \min\{c_f(u',v')|(u',v') \in P\}$\;
 		\For{$(u',v') \in P$}{
 			$c_f(u',v') \gets c_f(u',v') - \gamma$\;
 			$c_f(v',u') \gets c_f(v',u') + \gamma$\;
@@ -640,38 +647,42 @@ $u \gets s$\;
 				$Sat \gets Sat \cup \{(u',v')\}$\;
 			}
 		}
+		$E_{\text{obsolet}} \gets Sat$\;
+		\While{$Sat \not = \emptyset$}{
+			$(u,v) \gets P.pop()$\;
+			$Sat \gets Sat \setminus \{(u,v)\}$\;
+		}
 	}	
 	\Else{
-		$Sat \gets \{(\text{pred}(v),v)\}$\;
+		$(u,v) \gets P.pop()$\;
+		$E_{\text{obsolet}} \gets \{(u,v)\}$\;
 	}
-	$\level{E} \gets \level{E} \setminus Sat$\;
-	\While{$Sat \not = \emptyset$}{
-		$(u',v') \gets P.pop()$\;
-		$Sat \gets Sat \setminus \{(u',v')\}$\;
-		$u,v \gets u'$\;
-	}
+	$\level{E} \gets \level{E} \setminus E_{\text{obsolet}}$\;
 }
 \end{algorithm}
 
-\begin{lemma} Nach jedem Durchlaufen der äußeren Schleife in AUGMENT\textunderscore{}2 entspricht der gespeicherte Graph weiterhin einem einfachen Levelgraphen.
+\begin{lemma} Nach jeder Iteration der äußeren Schleife in AUGMENT\textunderscore{}2 entspricht der gespeicherte Graph weiterhin einem einfachen Levelgraphen.
 \end{lemma}
 
 \begin{proof}
-Wenn am Ende der Pfadsuche der gefundene Pfad nicht in $t$ endet und die letzte Kante $e$ entfernt wird, kann es sich bei $e$ nur um eine Sackgasse in $\level{G}$ handeln. Dabei wird $\reduct{G}(\l) \subset \level{G}(\l)$ auch erhalten, da alle Kanten in $\reduct{G}(\l)$ Teil eines $s$-$t$-Pfades sind. Das Entfernen dieser Kante verletzt damit keine der drei Eigenschaft, die den einfachen Graphen definieren.
+Zunächst einmal wird festgehalten, dass bei jedem Schleifendurchlauf die einzige Änderungen am gespeicherten Graphen aus dem Entfernen der Kanten $E_{\text{obsolet}}$ besteht. Daher kann die Pfadbeschränkung nicht verletzt werden. 
+Außerdem kann die Abstandsbedingung nicht verletzt werden, da für einen Knoten $v$, für alle eingehende Kante $(u,v)$, zwei Möglichkeiten gibt. Entweder erfüllt $(u,v)$ die Abstandsbedingung oder $u$ ist von $s$ nicht erreichbar. Durch Entfernen von Kanten ändert sich $\text{dist}(s,v)$ daher nur, wenn $v$ keine eingehenden Kanten mehr besitzt, die von $s$ erreichbar sind.
 
-Wenn stattdessen durch die Pfadsuche ein augmentierender Pfad gefunden wird, verschwinden durch die Augmentierung alle saturierte Kanten in $G_f$. Diese werden dann auch in Zeile Zeile \TODO{}22 entfernt, weshalb weiterhin $\level{G}(\l) \subset G_f$. Im Vergleich dazu werden bei der Funktion TRIMM zum Aufräumen nach einer Augmentierung ggf. noch weitere Kanten entfernt, weshalb auch $\reduct{G}(\l) \subset \level{G}(\l)$ weiterhin erfüllt ist.
-Für einen Knoten $v$, dessen eingehende und nun saturierte Kante $(u,v)$ entfernt wurde, gibt es zwei Möglichkeiten. Falls $v$ von $s$ in $\level{G}(\l)$ nicht mehr erreichbar ist, ist $v$ für die Abstandsbedingung nicht mehr relevant. Falls $v$ weiter von $s$ in $\level{G}(\l)$ erreichbar ist, zum Beispiel über eine Kante $(u',v)$, dann ändert sich $\text{dist}(s,v)$ nicht und alle ausgehenden Kanten von $v$ erfüllen die Abstandsbedingung weiterhin.
-Durch Entfernen einer Kante kann kein Pfad mit größerer Länge entstehen, weshalb insgesamt in jedem Fall $\level{G}(\l)$ weiterhin ein einfachen Levelgraphen der Länge $\l$ ist.
+Wenn am Ende der Pfadsuche der gefundene Pfad $P$ nicht in $t$ endet und die letzte Kante $e$ entfernt wird, kann es sich bei $e$ nur um eine Sackgasse in $\level{G}$ handeln. Daher kann $e$ auch nicht in $\reduct{G}(\l)$ enthalten sein, da es sonst Teil eines $s$-$t$-Pfades wäre. Also wird $\reduct{G}(\l) \subset \level{G}(\l)$ erhalten. Da in diesem Fall der Residualgraph nicht geändert wird gilt auch weiterhin $\level{G}(\l) \subset G_f$.
+
+Wenn stattdessen durch die Pfadsuche ein augmentierender Pfad gefunden wird, verschwinden durch die Augmentierung alle saturierte Kanten in $G_f$. Diese werden dann auch als $E_{\text{obsolet}}$ entfernt, weshalb weiterhin $\level{G}(\l) \subset G_f$. Da $\reduct{G}(\l)$ keine saturierten Kanten enthalten kann, wird $\reduct{G}(\l) \subset \level{G}(\l)$ durch das Entfernen weiter eingehalten.
+
+Das Entfernen von $E_{\text{obsolet}}$ verletzt somit keine der drei Eigenschaft, die den einfachen Graphen definieren.
 \end{proof}
 
 \begin{korollar} Nach einem Aufruf von AUGMENT\textunderscore{}2 auf einen einfachen Levelgraphen $\level{G}$ der Länge $\l$ gibt es keinen augmentierenden Pfad der Länge $\l$ mehr.
 \end{korollar}
 
 \begin{proof}
-Die Schleife wird auf dem Levelgraphen so lange aufgerufen, bis es in $\level{G}$ keine ausgehenden Kanten von $s$ gibt. Wie in Lemma~\ref{th:empty_einfach_levelG} bewiesen, bedeutet dies, dass kein augmentierender Pfad der Länge $\l$ mehr existiert. Da in jedem Schleifendurchlauf mindestens eine Kante aus $\level{G}$ entfernt wird, kann es nicht unendlich viele Durchläufe geben und die Schleife terminiert auf jeden Fall.
+Da in jedem Schleifendurchlauf mindestens eine Kante aus $\level{G}$ entfernt wird, kann es nicht unendlich viele Durchläufe geben und die Schleife terminiert auf jeden Fall. Genauer wird die Schleife beendet, sobald es in $\level{G}$ keine ausgehenden Kanten von $s$ gibt. Wie in Lemma~\ref{th:empty_einfach_levelG} bewiesen, bedeutet dies, dass kein augmentierender Pfad der Länge $\l$ mehr existiert. 
 \end{proof}
 
-Sobald es in $\level{G}$ keine ausgehenden Kanten von $s$ gibt, wird der Levelgraph neu erstellt, die kürzesten Pfade sind jedoch länger als in der Phase zuvor, genau wie bei der Originalversion des Algorithmus von Dinits.
+Sobald es in $\level{G}$ keine ausgehenden Kanten von $s$ gibt, wird der Levelgraph neu erstellt, die kürzesten Pfade sind jedoch länger als in der Phase zuvor. Es wird also genau wie bei der Originalversion des Algorithmus von Dinits für jeden Levelgraphen ein blockierender Fluss berechnet und hinzugefügt.
 Sollte der einfache Levelgraph schon vor einer Augmentierung leer sein, so wäre auch der reduzierte Levelgraph als Teilgraph leer. Das bedeutet, dass der Fluss $f$ in diesem Fall bereits maximal ist, wie in Abschnitt~\ref{sec:ablauf_ursprunglich_DA} bewiesen. Der Dinic-Algorithmus nach Even und Itai reduziert sich damit auf das abwechselnde Aufrufen von CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2 und AUGMENT\textunderscore{}2.
 
 \begin{algorithm}
@@ -700,11 +711,11 @@ Die Laufzeit des Dinic-Algorithmus nach Even und Itai liegt in $O(|V|^2\cdot |E|
 \end{satz}
 
 \begin{proof}
-In einer Phase werden wieder alle Augmentierungen zusammengefasst, die auf einem Levelgraphen einer bestimmten Länge ausgeführt werden.
+Angenommen der Algorithmus befinde sich im Schleifendurchlauf (Phase), in der $\text{dist}(s,t) = \l$. Beim Aufruf von AUGMENT\textunderscore{}2 wird eine Schleife gestartet, die in etwa den Iterationen der Originalversion entsprechen. Aufgrund der Pfadbeschränkung in $\level{G}$ werden in dieser Schleife maximal $\l$ Schritte vorgenommen werden, bis entweder $t$ erreicht wird oder eine Sackgasse. Die Pfadsuche bedeutet also einen Aufwand von $O(\l)$. Falls $t$ erreicht wird, wird entlang des Pfads augmentiert, was ebenfalls einen Aufwand in $O(\l)$ bedeutet. In beiden Fällen wird mindestens eine Kante aus $\level{G}$ entfernt.
 
-Angenommen der Algorithmus befinde sich in einer Phase, in der $\text{dist}(s,t) = \l$. Bei jeder Augmentierung (Aufruf von AUGMENT\textunderscore{}2) werden auf dem Levelgraphen maximal $\l$ Schritte vorgenommen, bis entweder $t$ erreicht wird oder eine Sackgasse. In beiden Fällen wird mindestens eine Kante aus $\level{G}$ entfernt, weshalb hier der Aufwand pro Phase in $O(\ell \cdot |E|) = O(|V| \cdot |E|)$ liegt. Das Erstellen des Levelgraphens ist als Breitensuche in $O(|V| + |E|)$ und damit wieder vernachlässigbar.
+Daher kann es maximal $O(|E|)$ Iterationen geben, jeweils mit einem Aufwand von $O(\l)$, weshalb der Aufwand pro Phase von AUGMENT\textunderscore{}2 in $O(\ell \cdot |E|) = O(|V| \cdot |E|)$ liegt. Das Erstellen des Levelgraphens ist als Breitensuche in $O(|V| + |E|)$ und deshalb vernachlässigbar.
 
-Aus gleichen Gründen wie bei Satz~\ref{th:laufzeit_DA_original}, werden im Algorithmus maximal $|V|$ Phasen durchschritten, weshalb sich eine Maximallaufzeit von $O(|V|^2\cdot |E|)$ ergibt.
+Aus den gleichen Gründen wie bei Satz~\ref{th:laufzeit_DA_original}, werden im Algorithmus maximal $|V|$ Phasen durchschritten, weshalb sich eine Maximallaufzeit von $O(|V|^2\cdot |E|)$ ergibt.
 \end{proof}
 
 \section{Implementierung des DA}
@@ -714,7 +725,7 @@ Bei der Implementierung des Algorithmus stellt sich zunächst einmal die Frage d
 Die Inzidenzmatrix ist eine Matrix, die nur 0en und 1en umfasst. Jeder Knoten entspricht einer Spalte und jede Kante einer Zeile. In jeder Zeile sind nur genau die Einträge nicht 0, die Anfangs- und Endknoten der zugehörigen Kante markieren. Diese Darstellung ist nicht besonders effektiv, eine andere Darstellung, die häufiger für sehr dichte Matrizen genutzt wird, ist die Inzidenzmatrix. In dieser stellen sowohl die Zeilen als auch die Spalten verschiedene Knoten dar. Ein Nichtnull-Eintrag ist hierbei gleichbedeutend mit einer Kante zwischen den Knoten der jeweiligen Zeile und Spalte. 
 Die dritte Darstellungsart ist besonders effektiv in Matrizen, die weniger dicht sind. In Adjazenzlisten werden für jeden Knoten alle Nachfolger gespeichert. Während in der Inzidenzmatrix das Prüfen der Existenz einer Kante besonders schnell ist, ist in den Adjazenzlisten das Finden der Nachfolgern besonders effektiv. Letzteres ist die am meisten genutzte Operation in den oben beschriebenen Algorithmen.
 
-In modernen Programmiersprachen werden Adjazenzlisten oftmals als HashSets umgesetzt[\TODO: Zitat??], das bedeutet, dass Hinzufügen, Entfernen, Durchiterieren, Aufrufen (und damit auch Existenzprüfung) amortisiert in $O(1)$ möglich sind. Damit sind die Tiefen- und Breitensuche in $O(|E|)$ möglich und auch alle obigen Laufzeitabschätzungen basieren darauf, dass diese Operationen in konstanter Zeit durchführbar sind. Im nachfolgenden Abschnitt wurde mit der Programmiersprache Python gearbeitet und es wurde das Paket networkx[\TODO{} ordentliches Zitat] verwendet.
+In modernen Programmiersprachen werden Adjazenzlisten oftmals als HashSets umgesetzt\TODO{}: \cite{Valiente.2022}, das bedeutet, dass Hinzufügen, Entfernen, Durchiterieren, Aufrufen (und damit auch Existenzprüfung) amortisiert in $O(1)$ möglich sind. Damit sind die Tiefen- und Breitensuche in $O(|E|)$ möglich und auch alle obigen Laufzeitabschätzungen basieren darauf, dass diese Operationen in konstanter Zeit durchführbar sind. Im nachfolgenden Abschnitt wurde mit der Programmiersprache Python gearbeitet und es wurde das Paket networkx[\TODO{} ordentliches Zitat] verwendet.
 
 Was die Umsetzung der Algorithmen im konkreten betrifft, so sollte zunächst einmal festgehalten werden, dass es nicht sinnvoll ist, über den ürsprünglichen hinaus weitere Graphen wie den Residualgraphen oder Levelgraphen zu erstellen. 
 Es ist deutlich zielführender die Teilgraphen durch Markierungen oder durch andere Eigenschaften zu unterscheiden. 
@@ -726,8 +737,9 @@ Der Levelgraph hingegen lässt sich durch die $\text{dist}$-Markierungen an den 
 
 Wie bereits erwähnt, handelt es sich bei der Laufzeitabschätzung von $O(|V|^2|E|)$ um eine harte Grenze, anders gesagt, es gibt Familien von Beispiele, in denen die Schranke ausgereizt wird. 
 Eine solche Familie von Netzwerkproblemen $\left(G(\l,n,m),s,t,c(\l,n,m)\right)_{\l,n,m}$ wurde 1981 von Zvi Galil vorgestellt. (\TODO Einreichungsjahr 1978, Revision in 1980, veröffentlichung 1981?)
+
 Dieses Beispiel ist insbesondere daher interessant, da es ein worst-case-Szenario nicht nur für den Dinic-Algorithmus darstellt, sondern auch für eine Reihe ähnlicher Algorithmen, die im Allgemeinen darauf basieren einen Fluss in Phasen zu verbessern. 
-Dabei unterscheiden sich die Phasen durch die Länge der kürzesten augmentierenden Pfade. Zu den Algorithmen zählen auch der Edmonds-Karp-Algorithmus (sofern man alle Augmentierungen einer Länge zu einer Phase zusammenfasst) und der Preflow-Push-Algorithmus von Karzanov[ZITAT].
+In jeder Phase wird der Fluss solange erhöht, bis sich die Länge des kürzesten augmentierenden Pfads ändert, man berechnet also in jeder Phase einen blockierenden Fluss. Zu den Algorithmen zählen auch der Edmonds-Karp-Algorithmus (sofern man alle Augmentierungen einer Länge zu einer Phase zusammenfasst) und der Preflow-Push-Algorithmus von Karzanov[\TODO: ZITAT].
 
 Die von Galil vorgeschlagene Familie von Netzwerkproblemen ist durch $\l,n,m \in \N$ parametrisiert. Die einzige Einschränkung dabei ist, dass $n < m$ gelten muss, ansonsten können die Parameter frei gewählt werden. 
 Eine Probleminstanz $(G(\l,n,m),s,t,c(\l,n,m))$ besteht dabei aus $4\l$ Einheiten $H(i)$ und einem Mittelelement $M$. In dem Beispiel ist es wichtig, dass in einigen über einige Kanten Fluss quasi uneingeschränkt erlaubt ist, jedoch ist die Kantenkapazität eine Funktion in $\R_0^+$. Daher wird $K = (\l + 1)mn$ als Kapazität für Kanten definiert, die (quasi) unbegrenzte Kapazität besitzen. Dass dies ausreicht, wird unten bei der Beschreibung der Augmentierungen deutlich.
@@ -759,31 +771,28 @@ Von $s$ führen zwei Ketten mit je $\l$ Einheiten $H(i)$ zu $p$ und $q'$, dabei 
 	\centering    
 	%\input{../figs/2_5_3_worst_case_ganz}
 	\includegraphics[width=0.9\textwidth]{../figs/2_5_3_worst_case_ganz}
-	\caption{Eine Einheit $H(i)$}
+	\caption{Die Gesamtheit des Graphen $G(\l,n,m)$}
 	\label{fig:worst_case_Einheit}
 \end{figure}
 
 Wenn die beiden Endknoten nicht mitgezählt werden, besteht jede Einheit aus 13 Knoten und 15 Kanten. Das Mittelelement umfasst (einschließlich $p$, $p'$, $q$ und $q'$) $2m+10$ Knoten und $nm+2m+8$ Kanten. Zusammen mit $s$, $t$ und den $\l-1$ verbindenden Knoten auf jeder Kette, besteht $G(\l,n,m)$ aus $56\l+2m+8$ Knoten und $15\l{}nm+2m+8$ Kanten.
 
 Roter Faden:
-\begin{enumerate}
-	\item Wähle nun für $120 \leq |V| \leq |E| \leq |V|^2$, $\l = \frac{1}{120}V$, $m = \frac{1}{8}V$, $n =2\frac{E}{V}$
+\begin{itemize}
+	\item Wähle nun für $120 \leq |V| \leq |E| \leq |V|^2$, $\l = \frac{1}{120}|V|$, $m = \frac{1}{8}|V|$, $n =2\frac{|E|}{|V|}$
 	\item Galil zeigte per Induktion, dass sich über die Phasen zwei Formen des Levelgraph abwechseln. -> Mit i
-	\item In jeder Phase wird der Fluss um $mn$ erhöht.
-	\item Insgesamt werden $2\l+2$ Phasen durchlaufen. Da bedeutet eine Laufzeit in $\Omega(V)$
+	\item In jeder Phase wird der Fluss entlang von $mn$ jeweils um 1 erhöht.
+	\item Insgesamt werden $2\l+2$ Phasen durchlaufen. Da bedeutet eine Laufzeit in $\Omega(|V|)$
 	\item Levelgraph-Erstellung fällt nicht wirklich ins Gewicht
-	\item Aufwand des DA ist Länge des Pfads $p$ erfüllt immer $6\l + 3 \leq p \leq 24\l + 13$ mal Anzahl augmentierender Pfade $mn = \Omega(E)$, also $\Omega(VE)$
-	\item Aufwand des Edmonds-Karp-Algorithmus ist dagegen eine Breitensuche für jeden der $mn$ augmentierenden Pfade, also $\Omega((mn)^2)$
-	\item Beim Preflow-Push-Algorithmus von Karzanov reduziert sich der Aufwand auf $\Omega(V^2)$ [nur Verweis nicht Beweis]
+	\item Aufwand des DA ist Länge des Pfads $p$, welches immer $6\l + 3 \leq p \leq 24\l + 13$ erfüllt. Multipliziert mit der Anzahl augmentierender Pfade $mn = \Omega(|E|)$, also $\Omega(|V||E|)$ Aufwand pro Phase
+	\item Aufwand des Edmonds-Karp-Algorithmus ist dagegen eine Breitensuche für jeden der $mn$ augmentierenden Pfade, also $\Omega((mn)^2) = \Omega(|E|^2)$ pro Phase
+	\item Beim Preflow-Push-Algorithmus von Karzanov reduziert sich der Aufwand auf $\Omega(V^2)$ [nur Verweis nicht Beweis], das liegt daran, dass  an den inneren Knoten des Mittelelements, jeweils immer $n$ Einheiten gleichzeitig "'gepushed"' werden können, wie es im Algorithmus genannt wird. Daher werden nur $m = \Omega(|V|)$ Iterationen benötigt, die jeweils einen Aufwand von $m$ Schritten erfordern. So ergibt sich der Aufwand von $\Omega(m^2) = \Omega(|V|^2)$ pro Phase.
 	\item Feststellen, dass die zeitliche Beschränkung vor allem durch das Augmentieren entlang von Pfaden bedingt wird.
-\end{enumerate}
+\end{itemize}
 
 
 \section{Weitere Entwicklung}
 \label{sec:weitere_entwicklung}
-
-\textit{- Hier fehlt noch ein wenig Konkretes, da die komplizierteren Algorithmen \dots kompliziert sind}
-
 
 Erwähnung, dass Laufzeit für Spezialfälle besonders niedrig gesetzt werden kann, mit Beispielen (am besten Beispiele, die vielleicht auch bei der Rechenstudie betrachtet werden, wie z.B. $O(|V|^{5/2})$ für bipartites Matching)
 
