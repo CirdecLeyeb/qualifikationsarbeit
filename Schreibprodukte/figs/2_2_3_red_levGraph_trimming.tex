@@ -1,70 +1,56 @@
 \begin{tikzpicture}
-	\node [dot] (s) at (0,4) {$s$};
-	\node [dot] (1) at (1.5,5.2) {1};
-	\node [dot] (2) at (1.5,2.8) {2};
-	\node [dot] (3) at (4.5,5.2) {3};
-	\node [dot] (4) at (4.5,2.8) {4};
-	\node [dot] (t) at (6,4) {$t$};
+	\node [dot] (s) at (3.5,0) {$s$};
+	\node [dot] (1) at (5,1.5) {1};
+	\node [dot] (2) at (5,0) {2};
+	\node [dot] (3) at (5,-1.5) {3};
+	\node [dot] (4) at (6.5,0) {4};
+	\node [dot] (5) at (6.5,-1.5) {5};
+	\node [dot] (t) at (8,0) {$t$};
 	\path[edges]
-		(s) edge[bend right=10, red] node[pos=0.5, below,sloped] {\fandc{2}{4}} (1)
-		(1) edge[bend right=10] node[pos=0.5, above,sloped] {\fandc{0}{1}} (s)
-		(s) edge 			node[pos=0.5, below,sloped] {\fandc{0}{2}} (2)
-		(1) edge 			node[pos=0.5, above,sloped] {\fandc{2}{2}} (3)
-		(1) edge[bend right=10, red] node[pos=0.4, below,sloped] {\fandc{0}{4}} (4)
-		(4) edge[bend right=10] node[pos=0.4, above,sloped] {\fandc{0}{2}} (1)
-		(2) edge 			node[pos=0.5, below,sloped] {\fandc{0}{1}} (4)
-		(3) edge 			node[pos=0.5, above,sloped] {\fandc{2}{2}} (t)
-		(4) edge[bend right=10, red]	node[pos=0.4, below,sloped] {\fandc{0}{2}} (t)
-		(t) edge[bend right=10]	node[pos=0.4, above,sloped] {\fandc{0}{1}} (4);
-	\node [dot] (s) at (7,4) {$s$};
-	\node [dot] (1) at (8.5,5.2) {1};
-	\node [dot] (2) at (8.5,2.8) {2};
-	\node [dot] (3) at (11.5,5.2) {3};
-	\node [dot] (4) at (11.5,2.8) {4};
-	\node [dot] (t) at (13,4) {$t$};
+		(s) edge node[pos=0.5, above,sloped] {1} (1)
+		(s) edge[red] node[pos=0.5, below,sloped] {2} (2)
+		(s) edge node[pos=0.5, below,sloped] {3} (3)
+		(1) edge node[pos=0.5, above,sloped] {3} (4)
+		(2) edge node[pos=0.5, above,sloped] {1} (4)
+		(2) edge[red] node[pos=0.5, below,sloped] {5} (5)
+		(3) edge node[pos=0.5, below,sloped] {1} (5)
+		(4) edge node[pos=0.5, above,sloped] {4} (t)
+		(5) edge[red] node[pos=0.5, below,sloped] {2} (t);
+	\node (none) at (5.75,2.5) {Augment. Pfad:};
+	\node (none) at (5.75,-2.5) {$Sat = \{(s,2), (5,t)\}$};
+	\node [dot] (s) at (9,0) {$s$};
+	\node [dot] (1) at (10.5,1.5) {1};
+	\node [dot] (2) at (10.5,0) {2};
+	\node [dot] (3) at (10.5,-1.5) {3};
+	\node [dot] (4) at (12,0) {4};
+	\node [dot] (5) at (12,-1.5) {5};
+	\node [dot] (t) at (13.5,0) {$t$};
 	\path[edges]
-		(s) edge[bend right=10] node[pos=0.5, below,sloped] {\fandc{4}{4}} (1)
-		(1) edge[bend right=10] node[pos=0.5, above,sloped] {\fandc{0}{1}} (s)
-		(s) edge 			node[pos=0.5, below,sloped] {\fandc{0}{2}} (2)
-		(1) edge 			node[pos=0.5, above,sloped] {\fandc{2}{2}} (3)
-		(1) edge[bend right=10] node[pos=0.4, below,sloped] {\fandc{2}{4}} (4)
-		(4) edge[bend right=10] node[pos=0.4, above,sloped] {\fandc{0}{2}} (1)
-		(2) edge 			node[pos=0.5, below,sloped] {\fandc{0}{1}} (4)
-		(3) edge 			node[pos=0.5, above,sloped] {\fandc{2}{2}} (t)
-		(4) edge[bend right=10]	node[pos=0.4, below,sloped] {\fandc{2}{2}} (t)
-		(t) edge[bend right=10]	node[pos=0.4, above,sloped] {\fandc{0}{1}} (4);
-	\node [dot] (s) at (0,0) {$s$};
-	\node [dot] (1) at (1.5,1.2) {1};
-	\node [dot] (2) at (1.5,-1.2) {2};
-	\node [dot] (3) at (4.5,1.2) {3};
-	\node [dot] (4) at (4.5,-1.2) {4};
-	\node [dot] (t) at (6,0) {$t$};
+		(s) edge (1)
+		(s) edge[lightgray] (2)
+		(s) edge (3)
+		(1) edge (4)
+		(2) edge[lightgray](4)
+		(2) edge[lightgray] (5)
+		(3) edge (5)
+		(4) edge (t)
+		(5) edge[lightgray] (t);
+	\node (none) at (11.25,2.5) {Ergebnis Zeile 11:};
+	\node (none) at (11.25,-2.5) {$V_{\text{obsolet}}=\{2\}$};
+	\node [dot] (s) at (14.5,0) {$s$};
+	\node [dot] (1) at (16,1.5) {1};
+	\node [dot] (2) at (16,0) {2};
+	\node [dot] (3) at (16,-1.5) {3};
+	\node [dot] (4) at (17.5,0) {4};
+	\node [dot] (5) at (17.5,-1.5) {5};
+	\node [dot] (t) at (19,0) {$t$};
 	\path[edges]
-		(s) edge[bend right=10, red] node[pos=0.5, below,sloped] {2} (1)
-		(1) edge[bend right=10] node[pos=0.5, above,sloped] {3} (s)
-		(s) edge 			node[pos=0.3, below,sloped] {2} (2)
-		(3) edge 			node[pos=0.5, above,sloped] {2} (1)
-		(1) edge[bend right=10, red] node[pos=0.4, below,sloped] {4} (4)
-		(4) edge[bend right=10] node[pos=0.4, above,sloped] {2} (1)
-		(2) edge 			node[pos=0.5, below,sloped] {1} (4)
-		(t) edge 			node[pos=0.5, above,sloped] {2} (3)
-		(4) edge[bend right=10, red]	node[pos=0.4, below,sloped] {2} (t)
-		(t) edge[bend right=10]	node[pos=0.4, above,sloped] {1} (4);
-	
-	\node [dot] (s) at (7,0) {$s$};
-	\node [dot] (1) at (8.5,1.2) {1};
-	\node [dot] (2) at (8.5,-1.2) {2};
-	\node [dot] (3) at (11.5,1.2) {3};
-	\node [dot] (4) at (11.5,-1.2) {4};
-	\node [dot] (t) at (13,0) {$t$};
-	\path[edges]
-		(1) edge[bend right=10] node[pos=0.5, above,sloped] {5} (s)
-		(s) edge 			node[pos=0.3, below,sloped] {2} (2)
-		(3) edge 			node[pos=0.5, above,sloped] {2} (1)
-		(1) edge[bend right=10] node[pos=0.4, below,sloped] {2} (4)
-		(4) edge[bend right=10] node[pos=0.4, above,sloped] {4} (1)
-		(2) edge 			node[pos=0.5, below,sloped] {1} (4)
-		(t) edge 			node[pos=0.5, above,sloped] {2} (3)
-		(t) edge 			node[pos=0.4, above,sloped] {3} (4);
+		(s) edge (1)
+		(s) edge[lightgray] (3)
+		(1) edge (4)
+		(3) edge[lightgray] (5)
+		(4) edge (t);
+	\node (none) at (16.75,2.5) {Ergebnis Zeile 21:};
+	\node (none) at (16.75,-2.5) {$V_{\text{obsolet}}=\{2,3,5\}$};
 \end{tikzpicture}	
 

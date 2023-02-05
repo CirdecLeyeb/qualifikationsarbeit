@@ -6,7 +6,7 @@
 	\path[edges]
 		(s) edge[red] 	node[pos=0.5, above, sloped] {\fandc{0}{N}} (1)
 		(s) edge 		node[pos=0.5, below,sloped] {\fandc{0}{N}} (2)
-		(1) edge[red] 	node[pos=0.5, above,sloped] {\fandc{0}{1}} (2)
+		(1) edge[red] 	node[pos=0.5, right] {\fandc{0}{1}} (2)
 		(1) edge			node[pos=0.5, above,sloped] {\fandc{0}{N}} (t)
 		(2) edge[red]	node[pos=0.5, below,sloped] {\fandc{0}{N}} (t);
 	
@@ -18,7 +18,7 @@
 	\path[edges]
 		(s) edge 		node[pos=0.5, above, sloped] {\fandc{1}{N}} (1)
 		(s) edge[red]	node[pos=0.5, below,sloped] {\fandc{0}{N}} (2)
-		(1) edge[red] 	node[pos=0.5, above,sloped] {\fandc{1}{1}} (2)
+		(1) edge[red] 	node[pos=0.5, right] {\fandc{1}{1}} (2)
 		(1) edge[red]	node[pos=0.5, above,sloped] {\fandc{0}{N}} (t)
 		(2) edge			node[pos=0.5, below,sloped] {\fandc{1}{N}} (t);
 	\node (ww) at (13,0) {$\rightarrow \dots$};
