@@ -285,16 +285,16 @@ Jeder $s$-$t$-Pfad $P'$ in $G_\new{f}$, der keine neue Kante $(v,u)$ mit $c_\old
 	\label{fig:Beweis_monotonie_augment_pfad}
 \end{figure}
 
-\begin{korollar}Die Laufzeit des Edmonds-Karp-Algorithmus liegt in $O(|V|\cdot |E|^2)$ 
+\begin{korollar}Die Laufzeit des Edmonds-Karp-Algorithmus liegt in $\mathcal{O}(|V|\cdot |E|^2)$ 
 \end{korollar}
 
 \begin{proof}
 Wie zuvor gezeigt, ist die Länge der kürzesten Pfade im Residualgraphen bei den beschriebenen Augmentierungen schwach monoton steigend. Noch genauer, kann keine neuentstehende Kante zum Augmentieren entlang eines Pfades derselben Länge genutzt werden. Da bei jeder Augmentierung immer mindestens eine Kante saturiert wird und damit im Residualgraphen verschwindet, können maximal $|E|$ Augmentierungen durchgeführt werden, bis es keinen kürzesten augmentierenden Pfad mehr der gleichen Länge geben kann.
-Da diese Pfade einfache Pfade sind, kann der längste Pfad maximal alle $|V|$ Knoten umfassen. Es finden also insgesamt $O(|V|\cdot |E|)$ Augmentierungen statt.
-Da jede Augmentierung aus einer Breitensuche besteht, wird diese in $O(|V|+|E|)$ durchgeführt, welches wir als $O(|E|)$ gelten lassen, da wir davon ausgehen, dass der Graph zusammenhängend ist. Insgesamt ergibt sich damit die Gesamtlaufzeit des Edmonds-Karp-Algorithmus von $O(|V|\cdot |E|^2)$ 
+Da diese Pfade einfache Pfade sind, kann der längste Pfad maximal alle $|V|$ Knoten umfassen. Es finden also insgesamt $\mathcal{O}(|V|\cdot |E|)$ Augmentierungen statt.
+Da jede Augmentierung aus einer Breitensuche besteht, wird diese in $\mathcal{O}(|V|+|E|)$ durchgeführt, welches wir als $\mathcal{O}(|E|)$ gelten lassen, da wir davon ausgehen, dass der Graph zusammenhängend ist. Insgesamt ergibt sich damit die Gesamtlaufzeit des Edmonds-Karp-Algorithmus von $\mathcal{O}(|V|\cdot |E|^2)$ 
 \end{proof}
 
-Interessanterweise strebten Edmonds und Karp mit der Fokussierung auf \emph{kürzeste} augmentierende Pfade in die gleiche Richtung wie Yefim Dinitz um die Ford-Fulkerson-Methode auszuarbeiten, obwohl sie vollkommen unabhängig voneinander arbeiteten.\cite{Korte.2018}
+Bei der Laufzeitabschätzung des Edmonds-Karp-Algorithmus handelt es sich tatsächlich um eine harte\TODO{} (Wort?) Grenze, ein zugehöriges Beispiel ist in Abschnitt \ref{sec:worst-case} aufgeführt. Interessanterweise strebten Edmonds und Karp mit der Fokussierung auf \emph{kürzeste} augmentierende Pfade in die gleiche Richtung wie Yefim Dinitz um die Ford-Fulkerson-Methode auszuarbeiten, obwohl sie vollkommen unabhängig voneinander arbeiteten.\cite{Korte.2018}
 
 
 
@@ -525,22 +525,22 @@ $\forall\, e \in E: f(e) = \max(0, c(e) - c_f(e))$\;
 Es wird im folgenden davon ausgegangen, dass das die elementaren Graph-Operationen in konstanter Zeit möglich sind, wie z.B. das Finden von ausgehenden Kanten eines Knotens oder das Hinzufügen/Entfernen von Knoten und Kanten, mehr dazu im Abschnitt~\ref{sec:Implementierung_DA}. Weiter wird davon ausgegangen, dass die Funktionswerte von $f$, $c_f$, etc... per wahlfreien Zugriff abgerufen werden können, also ebenso wie die elementaren arithmetischen Operationen auch in konstanter Zeit ablaufen.
 
 \begin{satz}
-Die Laufzeit des Dinic-Algorithmus in der Originalversion liegt in $O(|V|^2\cdot |E|)$.
+Die Laufzeit des Dinic-Algorithmus in der Originalversion liegt in $\mathcal{O}(|V|^2\cdot |E|)$.
 \label{th:laufzeit_DA_original}
 \end{satz}
 
 \begin{proof}
-Als erstes wird festgestellt, dass die Anzahl der Kanten im Residualgraphen $E_f$ zu jedem Zeitpunkt in der Ordnung der Kanten des ursprünglichen Graphen liegen. Kanten in $E_f$ sind Kanten, die einen positiven Wert $c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$ besitzen. Da $c$ und $f$ nur auf $E$ definiert sind und nichtnegative Werte annehmen, folgt daraus, dass $|E_f| \leq 2|E|$. Breitensuchen im Residualgraphen werden daher, genauso wie Breitensuchen im Originalgraphen in $O(|V| + |E|)$ durchgeführt.
+Als erstes wird festgestellt, dass die Anzahl der Kanten im Residualgraphen $E_f$ zu jedem Zeitpunkt in der Ordnung der Kanten des ursprünglichen Graphen liegen. Kanten in $E_f$ sind Kanten, die einen positiven Wert $c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$ besitzen. Da $c$ und $f$ nur auf $E$ definiert sind und nichtnegative Werte annehmen, folgt daraus, dass $|E_f| \leq 2|E|$. Breitensuchen im Residualgraphen werden daher, genauso wie Breitensuchen im Originalgraphen in $\mathcal{O}(|V| + |E|)$ durchgeführt.
 
 In einer Phase werden folgende Schritte ausgeführt: Zuächst wird der Levelgraph erstellt und dann wird so lange augmentiert und aufgeräumt, bis der Levelgraph leer ist.
 
-Die Erstellung des Levelgraphens besteht aus zwei Breitensuchen auf dem Residualgraphen, ist also in $O(|V| + |E|)$ Operationen möglich. Wenn der Levelgraphen die Länge $\l$ besitzt, wird in $O(\l) = O(V)$ ein Pfad im Levelgraphen gefunden und augmentiert. Ebenso wird auch das Aufräumen in $O(|V|)$ erledigt, weil jeder Knoten höchstens einmal aus dem Levelgraphen entnommen werden kann. Damit liegt der Aufwand pro Iteration in $O(|V|)$. 
+Die Erstellung des Levelgraphens besteht aus zwei Breitensuchen auf dem Residualgraphen, ist also in $\mathcal{O}(|V| + |E|)$ Operationen möglich. Wenn der Levelgraphen die Länge $\l$ besitzt, wird in $\mathcal{O}(\l) = \mathcal{O}(V)$ ein Pfad im Levelgraphen gefunden und augmentiert. Ebenso wird auch das Aufräumen in $\mathcal{O}(|V|)$ erledigt, weil jeder Knoten höchstens einmal aus dem Levelgraphen entnommen werden kann. Damit liegt der Aufwand pro Iteration in $\mathcal{O}(|V|)$. 
 
-Da weiterhin in jeder Iteration mindestens eine Kante voll ausgeschöpft und damit aus dem Levelgraphen entnommen wird, kann es in einer Phase maximal $O(|E|)$ Iterationen geben. Somit ist die Erstellung des Levelgraphen mit einer Laufzeit von $O(|V| + |E|)$ neben den $O(|V|\cdot|E|)$ anderen Operationen pro Phase vernachlässigbar.
+Da weiterhin in jeder Iteration mindestens eine Kante voll ausgeschöpft und damit aus dem Levelgraphen entnommen wird, kann es in einer Phase maximal $\mathcal{O}(|E|)$ Iterationen geben. Somit ist die Erstellung des Levelgraphen mit einer Laufzeit von $\mathcal{O}(|V| + |E|)$ neben den $\mathcal{O}(|V|\cdot|E|)$ anderen Operationen pro Phase vernachlässigbar.
 
 Es kann keinen augmentierenden Pfad geben, der länger ist als $|V|$, da es sich um einfache Pfade handelt und deshalb kann es bei der Durchführung maximal $|V|$ Phasen geben.
 
-Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $O(|V|^2\cdot |E|)$. In Abschnitt~\ref{sec:schwachstellen} befindet sich auch ein Beispiel, bei der die Laufzeit tatsächlich $O(|V|^2\cdot |E|)$ beträgt, da es sich um eine harte Grenze handelt.
+Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $\mathcal{O}(|V|^2\cdot |E|)$. In Abschnitt~\ref{sec:worst-case} befindet sich auch ein Beispiel, bei der die Laufzeit tatsächlich $\mathcal{O}(|V|^2\cdot |E|)$ beträgt, da es sich um eine harte Grenze handelt.
 \end{proof}
 
 
@@ -582,7 +582,7 @@ Da $\reduct{G}(\l) \subset \level{G}(\l)$ folgt daraus, dass $s$ keine ausgehend
 Der einfache Levelgraph kann durch eine Breitensuche von $s$ aus aufgebaut werden. Es werden alle neuentdeckten Knoten mit dem Abstand zu $s$ versehen und, falls der Knoten bereits bekannt ist, wird die Kante hinzugefügt, wenn sie, wie im Levelgraph erwünscht, von einem Level zum nächsten führt. Die Breitensuche wird abgebrochen, sobald keine relevanten Kanten mehr gefunden werden können. Das ist der Fall, wenn der aktuelle Knoten auf einer Höhe mit $t$ liegt. Das Vorgehen wird in Algorithmus~\ref{alg:einfachLevelG} beschrieben. Es wird hier also die inverse Breitensuche weggelassen, die in der Originalversion den Levelgraphen reduzierte.
 
 \begin{algorithm}
-\caption{Einfachen Levelgraph erstellen (CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2)}
+\caption{Einfachen Levelgraph erstellen (SIMPLE\textunderscore{}LEVELGRAPH)}
 \label{alg:einfachLevelG}
 \KwData{Residualgraph $G_f = (V, E_f)$, Knoten $s,t$}
 \KwResult{$\level{G} = (\level{V}, \level{E})$, Distanzfunktion $\text{dist}$}
@@ -606,7 +606,7 @@ dist$(s,s) \gets 0$\;
 }
 \end{algorithm}
 
-\begin{lemma} Mit CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2 wird ein einfacher Levelgraph der Länge $\text{dist}(s,t)$ entsprechend der Definition~\ref{def:einfachLevelGraph} erstellt.
+\begin{lemma} Mit SIMPLE\textunderscore{}LEVELGRAPH wird ein einfacher Levelgraph der Länge $\text{dist}(s,t)$ entsprechend der Definition~\ref{def:einfachLevelGraph} erstellt.
 \end{lemma}
 
 \begin{proof}
@@ -628,7 +628,7 @@ Die Pfad wird soweit gekürzt, bis alle aufgelisteten Kanten wieder im Graphen e
 Algorithmus~\ref{alg:augmenteinfachLevelG} zusammengetragen.
 
 \begin{algorithm}
-\caption{Augmentieren im einfachen Levelgraph (AUGMENT\textunderscore{}2)}
+\caption{Augmentieren im einfachen Levelgraph (AUGMENT\textunderscore{}COMPACT)}
 \label{alg:augmenteinfachLevelG}
 \KwData{einfacher Levelgraph $\level{G}$}
 $P \gets ()$\;
@@ -663,7 +663,7 @@ $u \gets s$\;
 }
 \end{algorithm}
 
-\begin{lemma} Nach jeder Iteration der äußeren Schleife in AUGMENT\textunderscore{}2 entspricht der gespeicherte Graph weiterhin einem einfachen Levelgraphen.
+\begin{lemma} Nach jeder Iteration der äußeren Schleife in AUGMENT\textunderscore{}COMPACT entspricht der gespeicherte Graph weiterhin einem einfachen Levelgraphen.
 \end{lemma}
 
 \begin{proof}
@@ -677,7 +677,7 @@ Wenn stattdessen durch die Pfadsuche ein augmentierender Pfad gefunden wird, ver
 Das Entfernen von $E_{\text{obsolet}}$ verletzt somit keine der drei Eigenschaft, die den einfachen Graphen definieren.
 \end{proof}
 
-\begin{korollar} Nach einem Aufruf von AUGMENT\textunderscore{}2 auf einen einfachen Levelgraphen $\level{G}$ der Länge $\l$ gibt es keinen augmentierenden Pfad der Länge $\l$ mehr.
+\begin{korollar} Nach einem Aufruf von AUGMENT\textunderscore{}COMPACT auf einen einfachen Levelgraphen $\level{G}$ der Länge $\l$ gibt es keinen augmentierenden Pfad der Länge $\l$ mehr.
 \end{korollar}
 
 \begin{proof}
@@ -685,7 +685,7 @@ Da in jedem Schleifendurchlauf mindestens eine Kante aus $\level{G}$ entfernt wi
 \end{proof}
 
 Sobald es in $\level{G}$ keine ausgehenden Kanten von $s$ gibt, wird der Levelgraph neu erstellt, die kürzesten Pfade sind jedoch länger als in der Phase zuvor. Es wird also genau wie bei der Originalversion des Algorithmus von Dinits für jeden Levelgraphen ein blockierender Fluss berechnet und hinzugefügt.
-Sollte der einfache Levelgraph schon vor einer Augmentierung leer sein, so wäre auch der reduzierte Levelgraph als Teilgraph leer. Das bedeutet, dass der Fluss $f$ in diesem Fall bereits maximal ist, wie in Abschnitt~\ref{sec:ablauf_ursprunglich_DA} bewiesen. Der Dinic-Algorithmus nach Even und Itai reduziert sich damit auf das abwechselnde Aufrufen von CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2 und AUGMENT\textunderscore{}2.
+Sollte der einfache Levelgraph schon vor einer Augmentierung leer sein, so wäre auch der reduzierte Levelgraph als Teilgraph leer. Das bedeutet, dass der Fluss $f$ in diesem Fall bereits maximal ist, wie in Abschnitt~\ref{sec:ablauf_ursprunglich_DA} bewiesen. Der Dinic-Algorithmus nach Even und Itai reduziert sich damit auf das abwechselnde Aufrufen von SIMPLE\textunderscore{}LEVELGRAPH und AUGMENT\textunderscore{}COMPACT.
 
 \begin{algorithm}
 \caption{Dinic-Algorithmus (Version von Even und Itai)}
@@ -693,12 +693,10 @@ Sollte der einfache Levelgraph schon vor einer Augmentierung leer sein, so wäre
 \KwData{$G = (V, E)$ mit Kantenkapazitäten $c: E \to \R^+_0$ und Initialfluss $f: E \to \R^+_0$}
 \KwResult{maximaler Fluss $f: E \to \R^+_0$}
 $\forall\, (u,v) \in E: c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$\;
-$\level{G},\text{ dist} \gets \text{CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2}(G, s, t, c_f)$\;
+$\level{G},\text{ dist} \gets \text{SIMPLE\textunderscore{}LEVELGRAPH}(G, s, t, c_f)$\;
 \While{$\text{dist}(s,t) \not = \infty$}{
-  	\While{$\exists v \in \level{G} : (s,v) \in \level{G}$}{
-  		$\text{AUGMENT\textunderscore{}2}(\level{G})$ \;
-  	}
-	$\level{G},\text{ dist} \gets \text{CREATE\textunderscore{}LEVELGRAPH\textunderscore{}2}(G, s, t, c_f)$\;
+	$\text{AUGMENT\textunderscore{}COMPACT}\left(\level{G}\right)$ \;
+	$\level{G},\text{ dist} \gets \text{SIMPLE\textunderscore{}LEVELGRAPH}(G, s, t, c_f)$\;
 }
 $\forall\, e \in E: f(e) = \max(0, c(e) - c_f(e))$\;
 \end{algorithm}
@@ -708,16 +706,16 @@ $\forall\, e \in E: f(e) = \max(0, c(e) - c_f(e))$\;
 \label{subsec:laufzeit_DA_Even_Itai}
 
 \begin{satz}
-Die Laufzeit des Dinic-Algorithmus nach Even und Itai liegt in $O(|V|^2\cdot |E|)$.
+Die Laufzeit des Dinic-Algorithmus nach Even und Itai liegt in $\mathcal{O}(|V|^2\cdot |E|)$.
 \label{th:laufzeit_DA_Even_Itai}
 \end{satz}
 
 \begin{proof}
-Angenommen der Algorithmus befinde sich im Schleifendurchlauf (Phase), in der $\text{dist}(s,t) = \l$. Beim Aufruf von AUGMENT\textunderscore{}2 wird eine Schleife gestartet, die in etwa den Iterationen der Originalversion entsprechen. Aufgrund der Pfadbeschränkung in $\level{G}$ werden in dieser Schleife maximal $\l$ Schritte vorgenommen werden, bis entweder $t$ erreicht wird oder eine Sackgasse. Die Pfadsuche bedeutet also einen Aufwand von $O(\l)$. Falls $t$ erreicht wird, wird entlang des Pfads augmentiert, was ebenfalls einen Aufwand in $O(\l)$ bedeutet. In beiden Fällen wird mindestens eine Kante aus $\level{G}$ entfernt.
+Angenommen der Algorithmus befinde sich im Schleifendurchlauf (Phase), in der $\text{dist}(s,t) = \l$. Beim Aufruf von AUGMENT\textunderscore{}COMPACT wird eine Schleife gestartet, die in etwa den Iterationen der Originalversion entsprechen. Aufgrund der Pfadbeschränkung in $\level{G}$ werden in dieser Schleife maximal $\l$ Schritte vorgenommen werden, bis entweder $t$ erreicht wird oder eine Sackgasse. Die Pfadsuche bedeutet also einen Aufwand von $\mathcal{O}(\l)$. Falls $t$ erreicht wird, wird entlang des Pfads augmentiert, was ebenfalls einen Aufwand in $\mathcal{O}(\l)$ bedeutet. In beiden Fällen wird mindestens eine Kante aus $\level{G}$ entfernt.
 
-Daher kann es maximal $O(|E|)$ Iterationen geben, jeweils mit einem Aufwand von $O(\l)$, weshalb der Aufwand pro Phase von AUGMENT\textunderscore{}2 in $O(\ell \cdot |E|) = O(|V| \cdot |E|)$ liegt. Das Erstellen des Levelgraphens ist als Breitensuche in $O(|V| + |E|)$ und deshalb vernachlässigbar.
+Daher kann es maximal $\mathcal{O}(|E|)$ Iterationen geben, jeweils mit einem Aufwand von $\mathcal{O}(\l)$, weshalb der Aufwand pro Phase von AUGMENT\textunderscore{}COMPACT in $\mathcal{O}(\ell \cdot |E|) = \mathcal{O}(|V| \cdot |E|)$ liegt. Das Erstellen des Levelgraphens ist als Breitensuche in $\mathcal{O}(|V| + |E|)$ und deshalb vernachlässigbar.
 
-Aus den gleichen Gründen wie bei Satz~\ref{th:laufzeit_DA_original}, werden im Algorithmus maximal $|V|$ Phasen durchschritten, weshalb sich eine Maximallaufzeit von $O(|V|^2\cdot |E|)$ ergibt.
+Aus den gleichen Gründen wie bei Satz~\ref{th:laufzeit_DA_original}, werden im Algorithmus maximal $|V|$ Phasen durchschritten, weshalb sich eine Maximallaufzeit von $\mathcal{O}(|V|^2\cdot |E|)$ ergibt.
 \end{proof}
 
 \section{Implementierung des DA}
@@ -727,99 +725,34 @@ Bei der Implementierung des Algorithmus stellt sich zunächst einmal die Frage d
 Die Inzidenzmatrix ist eine Matrix, die nur 0en und 1en umfasst. Jeder Knoten entspricht einer Spalte und jede Kante einer Zeile. In jeder Zeile sind nur genau die Einträge nicht 0, die Anfangs- und Endknoten der zugehörigen Kante markieren. Diese Darstellung ist nicht besonders effektiv, eine andere Darstellung, die häufiger für sehr dichte Matrizen genutzt wird, ist die Inzidenzmatrix. In dieser stellen sowohl die Zeilen als auch die Spalten verschiedene Knoten dar. Ein Nichtnull-Eintrag ist hierbei gleichbedeutend mit einer Kante zwischen den Knoten der jeweiligen Zeile und Spalte. 
 Die dritte Darstellungsart ist besonders effektiv in Matrizen, die weniger dicht sind\cite{Valiente.2022}. In Adjazenzlisten werden für jeden Knoten alle Nachfolger gespeichert. Während in der Inzidenzmatrix das Prüfen der Existenz einer Kante besonders schnell ist, ist in den Adjazenzlisten das Finden der Nachfolgern besonders effektiv. Letzteres ist die am meisten genutzte Operation in den oben beschriebenen Algorithmen.
 
-In modernen Programmiersprachen werden Adjazenzlisten oftmals als HashSets umgesetzt\TODO{}: , das bedeutet, dass Hinzufügen, Entfernen, Durchiterieren, Aufrufen (und damit auch Existenzprüfung) amortisiert in $O(1)$ möglich sind. Damit sind die Tiefen- und Breitensuche in $O(|E|)$ möglich und auch alle obigen Laufzeitabschätzungen basieren darauf, dass diese Operationen in konstanter Zeit durchführbar sind. Im nachfolgenden Abschnitt wurde mit der Programmiersprache Python gearbeitet und es wurde das Paket networkx\cite{SciPyProceedings_11} \TODO verwendet.
+In modernen Programmiersprachen werden Adjazenzlisten oftmals als HashSets umgesetzt\TODO{}: , das bedeutet, dass Hinzufügen, Entfernen, Durchiterieren, Aufrufen (und damit auch Existenzprüfung) amortisiert in $\mathcal{O}(1)$ möglich sind. Damit sind die Tiefen- und Breitensuche in $\mathcal{O}(|E|)$ möglich und auch alle obigen Laufzeitabschätzungen basieren darauf, dass diese Operationen in konstanter Zeit durchführbar sind. Im nachfolgenden Abschnitt wurde mit der Programmiersprache Python gearbeitet und es wurde das Paket networkx\cite{SciPyProceedings_11} \TODO verwendet.
 
 Was die Umsetzung der Algorithmen im konkreten betrifft, so sollte zunächst einmal festgehalten werden, dass es nicht sinnvoll ist, über den ürsprünglichen hinaus weitere Graphen wie den Residualgraphen oder Levelgraphen zu erstellen. 
 Es ist deutlich zielführender die Teilgraphen durch Markierungen oder durch andere Eigenschaften zu unterscheiden. 
 So wird z.B. der ursprüngliche Graph um alle Rückwärtskanten ergänzt, auf allen wird Fluss und Residualfluss definiert und es werden nur die Kanten zum Residualgraphen gezählt, die über eine positive Residualkapazität verfügen. 
 Der Levelgraph hingegen lässt sich durch die $\text{dist}$-Markierungen an den Knoten umsetzen. Es werden dann nur die Kanten $(u,v)$ betrachtet mit $\text{dist}(s,u) + 1 = \text{dist}(s,v)$. Das Entfernen einer Kante lässt sich auch mithilfe einer Markierung an der Kante realisieren, die nur in diesem Fall auf "'wahr"' gesetzt wird.
 
-\section{Ein Worst-case-Szenario des DA}
-\label{sec:schwachstellen}
-
-Wie bereits erwähnt, handelt es sich bei der Laufzeitabschätzung von $O(|V|^2|E|)$ um eine harte Grenze, anders gesagt, es gibt Familien von Beispiele, in denen die Schranke ausgereizt wird. 
-Eine solche Familie von Netzwerkproblemen $\left(G(\l,n,m),s,t,c(\l,n,m)\right)_{\l,n,m}$ wurde 1981 von Zvi Galil vorgestellt~\cite{Galil.1981}.
-
-Dieses Beispiel ist insbesondere daher interessant, da es ein worst-case-Szenario nicht nur für den Dinic-Algorithmus darstellt, sondern auch für eine Reihe ähnlicher Algorithmen, die im Allgemeinen darauf basieren einen Fluss in Phasen zu verbessern. 
-In jeder Phase wird der Fluss solange erhöht, bis sich die Länge des kürzesten augmentierenden Pfads ändert, man berechnet also in jeder Phase einen blockierenden Fluss. Zu den Algorithmen zählen auch der Edmonds-Karp-Algorithmus (sofern man alle Augmentierungen einer Länge zu einer Phase zusammenfasst) und der Preflow-Push-Algorithmus von Karzanov[\TODO: ZITAT].
-
-Die von Galil vorgeschlagene Familie von Netzwerkproblemen ist durch $\l,n,m \in \N$ parametrisiert. Die einzige Einschränkung dabei ist, dass $n < m$ gelten muss, ansonsten können die Parameter frei gewählt werden. 
-Eine Probleminstanz $(G(\l,n,m),s,t,c(\l,n,m))$ besteht dabei aus $4\l$ Einheiten $H(i)$ und einem Mittelelement $M$. In dem Beispiel ist es wichtig, dass in einigen über einige Kanten Fluss quasi uneingeschränkt erlaubt ist, jedoch ist die Kantenkapazität eine Funktion in $\R_0^+$. Daher wird $K = (\l + 1)mn$ als Kapazität für Kanten definiert, die (quasi) unbegrenzte Kapazität besitzen. Dass dies ausreicht, wird unten bei der Beschreibung der Augmentierungen deutlich.
-
-Eine Einheit $H(i)$ verbindet zwei Knoten über zwei Pfade, wobei der eine 12 Kanten und der andere 3 Kanten lang ist. Alle Kanten besitzen (quasi) unbegrenzte Kapazität mit Ausnahme einer Kante auf der kürzeren Seite, welche die Kapazität $imn$ erhält, siehe Abbildung~\ref{fig:worst_case_Einheit}. Zum Mittelelement $M$ gehören zwei Pfade mit je 4 Kanten, von $p$ nach $p'$ und von $q'$ nach $q$. Dazu kommen zwei Mengen $S_1$ und $S_2$, mit je $m$ Knoten. $p$ wird nun mit jedem Knoten aus $S_1$ verbunden und $q$ mit jedem Knoten in $S_2$, außerdem werden zwischen $S_1$ und $S_2$ Kanten aufgespannt, sodass jeder Knoten in $S_1$ mit $n$ Knoten in $S_2$ verbunden ist. Es erhalten wieder alle Kanten quasi unbegrenzte Kapazität, außer den Kanten zwischen $S_1$ und $S_2$, deren Kapazität auf 1 beschränkt ist, siehe Abbildung~\ref{fig:worst_case_Mittelelement} (mit $n = 2, m = 5$).
-
-
-\begin{figure}[h]
-	\centering    
-    \begin{minipage}{0.45\textwidth}
-		\centering
-		%\input{../figs/2_5_1_worst_case_Einheit}
-		\includegraphics[width=0.8\textwidth]{../figs/2_5_1_worst_case_Einheit}
-		\caption{Eine Einheit $H(i)$}
-		\label{fig:worst_case_Einheit}
-    \end{minipage}\hfill
-    \begin{minipage}{0.45\textwidth}
-        \centering
-		%\input{../figs/2_5_2_worst_case_Mittelelement}
-		\includegraphics[width=0.8\textwidth]{../figs/2_5_2_worst_case_Mittelelement}
-		\caption{Das Mittelelement $M$}
-		\label{fig:worst_case_Mittelelement}
-    \end{minipage}
-\end{figure}
-
-Von $s$ führen zwei Ketten mit je $\l$ Einheiten $H(i)$ zu $p$ und $q'$, dabei werden die $i$ der Reihe nach größer, es liegen also zwei $H(1)$-Einheiten an $s$ und je eine $H(\l)$-Einheit führt zu $p$ bzw. $q'$. Symmetrisch dazu führen über zwei Ketten je $\l$ $H(i)$-Einheiten mit absteigendem $i$ von $p'$ und $q$ zu $t$. Die Zusammenstellung ist in Abbildung~\ref{fig:worst_case_ganz} dargestellt.
-
-\begin{figure}[h]
-	\centering    
-	%\input{../figs/2_5_3_worst_case_ganz}
-	\includegraphics[width=0.9\textwidth]{../figs/2_5_3_worst_case_ganz}
-	\caption{Die Gesamtheit des Graphen $G(\l,n,m)$}
-	\label{fig:worst_case_ganz}
-\end{figure}
-
-Wenn die beiden Endknoten nicht mitgezählt werden, besteht jede Einheit aus 13 Knoten und 15 Kanten. Das Mittelelement umfasst (einschließlich $p$, $p'$, $q$ und $q'$) $2m+10$ Knoten und $mn+2m+8$ Kanten. Zusammen mit $s$, $t$ und den $\l-1$ verbindenden Knoten auf jeder Kette, besteht $G(\l,n,m)$ aus $56\l+2m+8$ Knoten und $60\l{}+mn+2m+8$ Kanten.
-
-Wähle nun für $120 \leq |V| \leq |E| \leq |V|^2$ folgende Parameter: 
-\begin{align*}
-	l = &\left\lfloor \frac{1}{120}|V| \right\rfloor \in \Omega(|V|)\\
-	m = &\left\lfloor \frac{1}{8}|V|   \right\rfloor\\
-	n = &\left\lfloor 2\frac{|E|}{|V|} \right\rfloor \quad \Rightarrow \quad mn \in \Omega(|E|)
-\end{align*}
-Das bedeutet für den Graphen $G(\l,n,m)$:
-\begin{align*}
-	V(\l,n,m) &= 56\l+2m+8 \leq \frac{56}{120}|V| + \frac{2}{8}|V| + 8 \\
-	&\leq \frac{3}{4} |V| + 8 \\
-	&\leq |V|\\
-	E(\l,n,m) &= 60\l{}+mn+2m+8  \\
-	&\leq \frac{60}{120}|V| + \frac{1}{8}|V|\cdot 2\frac{|E|}{|V|} + \frac{2}{8}|V| + 8 \\
-	&\leq \frac{3}{4}|V| + \frac{1}{4}|E| \\
-	&\leq |E|
-\end{align*}
-
-
-
-Roter Faden:
-\begin{itemize}
-	\item 
-	\item Galil zeigte per Induktion, dass sich über die Phasen zwei Formen des Levelgraph abwechseln. -> Mit i
-	\item In jeder Phase wird der Fluss entlang von $mn$ jeweils um 1 erhöht.
-	\item Insgesamt werden $2\l+2$ Phasen durchlaufen. Da bedeutet eine Laufzeit in $\Omega(|V|)$
-	\item Levelgraph-Erstellung fällt nicht wirklich ins Gewicht
-	\item Aufwand des DA ist Länge des Pfads $p$, welches immer $6\l + 3 \leq p \leq 24\l + 13$ erfüllt. Multipliziert mit der Anzahl augmentierender Pfade $mn = \Omega(|E|)$, also $\Omega(|V||E|)$ Aufwand pro Phase
-	\item Aufwand des Edmonds-Karp-Algorithmus ist dagegen eine Breitensuche für jeden der $mn$ augmentierenden Pfade, also $\Omega((mn)^2) = \Omega(|E|^2)$ pro Phase
-	\item Beim Preflow-Push-Algorithmus von Karzanov reduziert sich der Aufwand auf $\Omega(V^2)$ [nur Verweis nicht Beweis], das liegt daran, dass  an den inneren Knoten des Mittelelements, jeweils immer $n$ Einheiten gleichzeitig "'gepushed"' werden können, wie es im Algorithmus genannt wird. Daher werden nur $m = \Omega(|V|)$ Iterationen benötigt, die jeweils einen Aufwand von $m$ Schritten erfordern. So ergibt sich der Aufwand von $\Omega(m^2) = \Omega(|V|^2)$ pro Phase.
-	\item Feststellen, dass die zeitliche Beschränkung vor allem durch das Augmentieren entlang von Pfaden bedingt wird.
-\end{itemize}
-
-
 \section{Weitere Entwicklung}
 \label{sec:weitere_entwicklung}
 
-Erwähnung, dass Laufzeit für Spezialfälle besonders niedrig gesetzt werden kann, mit Beispielen (am besten Beispiele, die vielleicht auch bei der Rechenstudie betrachtet werden, wie z.B. $O(|V|^{5/2})$ für bipartites Matching)
+Erwähnung, dass Laufzeit für Spezialfälle besonders niedrig gesetzt werden kann, mit Beispielen die teilweise auch bei der Rechenstudie betrachtet werden, wie $\mathcal{O}(|V|^{5/2})$ für bipartites Matching. Laufzeit für unit-capacity, erwähne den integer case in $\mathcal{O}(|E|\cdot \log U)$
 
-Erklärung des Preflow-Push-Ansatzes (bekannt durch Karzanov), mit einem groben Pseudo-Code, als Vertiefung des Ansatzes über blockierende Flüsse, wobei der Residualgraph verworfen wird.
+Erklärung des Karzanov-Algorithmus (manchmal auch "'preflow-push"' genannt), mit einem groben Pseudo-Code, als Vertiefung des Ansatzes über blockierende Flüsse, wobei der Residualgraph verworfen wird.
+\begin{itemize}
+	\item der Grundgedanke ist, dass es eigentlich nur wichtig ist, dass auf irgendeine Weise ein blockierender Fluss auf Basis des Levelgraphen errechnet wird. -> Für jeden Pfad im LEvelgraphen muss es mindestens eine saturierte Kante geben!
+	\item Statt immer einen zulässigen Fluss zu haben, arbeitet man mit preflows, ähnlich wie Flüsse, nur dass die Flusserhaltung weggelassen wird
+	\item pushe so viel Fluss, wie ausgehende Kapazität ermöglicht, falls an einem Knoten mehr Fluss eingeht als ausgehende Kapazität vorhanden ist, markiere einen \emph{excess}. Das entspricht einen preflow.
+	\item Excess wird nun durch \emph{balancing} an Vorgänger-Knoten zurückgedrängt, bis es unsaturierte ausgehende Kanten gibt, an der Stelle wird ein neuer Excess kreiert, der durch ein push wieder verteilt wird. etc.. bis alle Knoten bis auf s und t ausbalanciert sind.
+\end{itemize}
+Cherkassky veröffentlichte einen Algorithmus mit einer Laufzeit in $\mathcal{O}(|V|^2 \cdot \sqrt{|E|})$
 
-Der Schritt der darüberhinaus geht, ist dann der Push-Relabel-Ansatz, der Preflows und Push-Operationen ähnlich denen von Karzanov nutzt [Zitat]. Für diesen Ansatz wurde in einer optimierten Version letzten Endes (2012!) eine allgemeine maximale Laufzeit von $O(|V| \cdot |E|)$ nachgewiesen. 
+Es gab dann noch einige weitere Algorithmen, die durch aufwändigere Datenstrukturen die Laufzeit sogar auf $\mathcal{O}(|E||V| \cdot \log^2|V|)$ reduzieren \TODO{} Zeitraum
+
+Der Schritt der darüberhinaus geht, ist dann der Push-Relabel-Ansatz, der Preflows und Push-Operationen ähnlich denen von Karzanov nutzt [Zitat], aber darauf verzichtet am Ende jeder Phase einen korrekten Fluss zu fordern. 
+
+Ein Ansatz war auch Nutzen von anderen Distanzfunktion, nach denen die Pfadlängen sortiert werden, Bäume zur Augmentierung zu nutzen statt Pfaden.
+
+Weitere Ansätze wurde eine allgemeine maximale Laufzeit von $\mathcal{O}(|V| \cdot |E|)$ nachgewiesen. 
 
 Eine sehr aktuelle Entwicklung ist der Algorithmus in fast linearer Zeit von Chen, Kyng, Liu, Peng und Probst Gutenberg. Dieser kann interessanterweise ohne Mehraufwand auch für das weitergehende Min-Cost-Flow-Problem
 

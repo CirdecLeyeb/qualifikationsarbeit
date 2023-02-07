@@ -6,12 +6,92 @@
 \label{ch:rechenstudie}
 
 
+\section{Vergleich anhand eines worst-case-Szenarios}
+\label{sec:worst-case}
+
+Wie bereits erwähnt, handelt es sich bei der Laufzeitabschätzung von $\mathcal{O}(|V|^2|E|)$ um eine harte Grenze, anders gesagt, es gibt Familien von Beispiele, in denen die Schranke ausgereizt wird. 
+Eine solche Familie von Netzwerkproblemen $\left(G(\l,n,m),s,t,c(\l,n,m)\right)_{\l,n,m}$ wurde 1981 von Zvi Galil vorgestellt~\cite{Galil.1981}.
+
+Dieses Beispiel ist insbesondere daher interessant, da es ein worst-case-Szenario nicht nur für den Dinic-Algorithmus darstellt, sondern auch für eine Reihe ähnlicher Algorithmen, die im Allgemeinen darauf basieren einen Fluss in Phasen zu verbessern. 
+In jeder Phase wird der Fluss solange erhöht, bis sich die Länge des kürzesten augmentierenden Pfads ändert, man berechnet also in jeder Phase einen blockierenden Fluss. Zu den Algorithmen zählen auch der Edmonds-Karp-Algorithmus (sofern man alle Augmentierungen einer Länge zu einer Phase zusammenfasst) und der Preflow-Push-Algorithmus von Karzanov[\TODO: ZITAT].
+
+Die von Galil vorgeschlagene Familie von Netzwerkproblemen ist durch $\l,n,m \in \N$ parametrisiert. Die einzige Einschränkung dabei ist, dass $n < m$ gelten muss, ansonsten können die Parameter frei gewählt werden. 
+Eine Probleminstanz $(G(\l,n,m),s,t,c(\l,n,m))$ besteht dabei aus $4\l$ $H(i)$-Einheiten und einem Mittelelement $M$. In dem Beispiel ist es wichtig, dass in einigen über einige Kanten Fluss quasi uneingeschränkt erlaubt ist, jedoch ist die Kantenkapazität eine Funktion in $\R_0^+$. Daher wird $K = (\l + 1)mn$ als Kapazität für Kanten definiert, die (quasi) unbegrenzte Kapazität besitzen. Dass dies ausreicht, wird unten bei der Beschreibung der Augmentierungen deutlich.
+
+Eine $H(i)$-Einheit  verbindet zwei Knoten über zwei Pfade, wobei der eine 12 Kanten und der andere 3 Kanten lang ist. Alle Kanten besitzen (quasi) unbegrenzte Kapazität mit Ausnahme einer Kante auf der kürzeren Seite, welche die Kapazität $imn$ erhält, siehe Abbildung~\ref{fig:worst_case_Einheit}. Zum Mittelelement $M$ gehören zwei Pfade mit je 4 Kanten, von $p$ nach $p'$ und von $q'$ nach $q$. Dazu kommen zwei Mengen $S_1$ und $S_2$, mit je $m$ Knoten. $p$ wird nun mit jedem Knoten aus $S_1$ verbunden und $q$ mit jedem Knoten in $S_2$, außerdem werden zwischen $S_1$ und $S_2$ Kanten aufgespannt, sodass jeder Knoten in $S_1$ mit $n$ Knoten in $S_2$ verbunden ist. Es erhalten wieder alle Kanten quasi unbegrenzte Kapazität, außer den Kanten zwischen $S_1$ und $S_2$ genannt \emph{Bottleneck-Kanten}, deren Kapazität auf 1 beschränkt ist, siehe Abbildung~\ref{fig:worst_case_Mittelelement} mit $n = 2, m = 5$.
+
+
+\begin{figure}[h]
+	\centering    
+    \begin{minipage}{0.45\textwidth}
+		\centering
+		%\input{../figs/2_5_1_worst_case_Einheit}
+		\includegraphics[width=0.8\textwidth]{../figs/2_5_1_worst_case_Einheit}
+		\caption{Eine Einheit $H(i)$}
+		\label{fig:worst_case_Einheit}
+    \end{minipage}\hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+		%\input{../figs/2_5_2_worst_case_Mittelelement}
+		\includegraphics[width=0.8\textwidth]{../figs/2_5_2_worst_case_Mittelelement}
+		\caption{Das Mittelelement $M$}
+		\label{fig:worst_case_Mittelelement}
+    \end{minipage}
+\end{figure}
+
+Von $s$ führen zwei Ketten mit je $\l$ $H(i)$-Einheiten  zu $p$ und $q'$, dabei werden die $i$ der Reihe nach größer, es liegen also zwei $H(1)$-Einheiten an $s$ und je eine $H(\l)$-Einheit führt zu $p$ bzw. $q'$. Symmetrisch dazu führen über zwei Ketten mit $\l$ $H(i)$-Einheiten mit absteigendem $i$ jeweils von $p'$ und $q$ zu $t$. Im Nachfolgenden werden die Ketten von $s$ nach $p$ und von $q$ nach $t$ als \emph{primär} bezeichnet, die anderen beiden von $s$ nach $q'$ und von $p'$ nach $t$ sind die sekundären Ketten. Die Zusammenstellung ist in Abbildung~\ref{fig:worst_case_ganz} dargestellt.
+
+\begin{figure}[h]
+	\centering    
+	%\input{../figs/2_5_3_worst_case_ganz}
+	\includegraphics[width=0.9\textwidth]{../figs/2_5_3_worst_case_ganz}
+	\caption{Die Gesamtheit des Graphen $G(\l,n,m)$}
+	\label{fig:worst_case_ganz}
+\end{figure}
+
+Wenn die beiden Endknoten nicht mitgezählt werden, besteht jede Einheit aus 13 Knoten und 15 Kanten. Das Mittelelement umfasst (einschließlich $p$, $p'$, $q$ und $q'$) $2m+10$ Knoten und $mn+2m+8$ Kanten. Zusammen mit $s$, $t$ und den $\l-1$ verbindenden Knoten auf jeder Kette, besteht $G(\l,n,m)$ aus $56\l+2m+8$ Knoten und $60\l{}+mn+2m+8$ Kanten.
+
+Wähle nun für $120 \leq |V| \leq |E| \leq |V|^2$ folgende Parameter: 
+\begin{align*}
+	l = &\left\lfloor \frac{1}{120}|V| \right\rfloor \in \Omega\left(|V|\right)\\
+	m = &\left\lfloor \frac{1}{8}|V|   \right\rfloor \in \Omega(|V|)\\
+	n = &\left\lfloor 2\frac{|E|}{|V|} \right\rfloor \quad \Rightarrow \quad mn \in \Omega\left(|E|\right)
+\end{align*}
+Das bedeutet für den Graphen $G(\l,n,m)$:
+\begin{align*}
+	V(\l,n,m) &= 56\l+2m+8 \leq \frac{56}{120}|V| + \frac{2}{8}|V| + 8 \\
+	&\leq \frac{3}{4} |V| + 8 \\
+	&\leq |V|\\
+	E(\l,n,m) &= 60\l{}+mn+2m+8  \\
+	&\leq \frac{60}{120}|V| + \frac{1}{8}|V|\cdot 2\frac{|E|}{|V|} + \frac{2}{8}|V| + 8 \\
+	&\leq \frac{3}{4}|V| + \frac{1}{4}|E| \\
+	&\leq |E|
+\end{align*}
+
+Galil zeigt per Induktion, dass bei der Berechnung des maximalen Flusses über blockierende Flüsse genau $2\l + 2$ Phasen durchlaufen werden. Außerdem wird der Fluss in jeder Phase über genau $mn$ Pfade mit einer Länge zwischen $6\l+3$ und $24\l+11$. Das liegt daran, dass sich zwei (einfache) Levelgraphen $L_a(j)$ und $L_b(j)$ für $j = 0 \dots \l$ abwechseln. 
+
+Vor dem $j$-ten Schritt gilt val$(f) = 2imn$, dabei führt der Fluss in allen $H(i)$-Einheiten mit $i \geq j$ komplett über den kürzeren, kapazitätsbeschränkten Pfad. In den anderen $H(i)$-Einheiten sind die kürzeren Pfade jeweils voll ausgelastet und der Rest des Flusses wird über den längeren Weg geführt. Außerdem führt der gesamte Fluss im Mittelelement über die Pfade außen und die Kanten im Inneren sind komplett frei. Damit führen in $L_a(j)$ alle kürzesten $s$-$t$-Pfade von $s$ über die primären Ketten und das Innere des Mittelelements nach $t$, siehe Abbildung\TODO. 
+
+Nach Augmentierung des Flusses um $imn$, ist jeweils der kürzere Pfad der beiden primären $H(j+1)$-Einheiten saturiert, sowie die Bottleneck-Kanten im Mittelelement. Daraus resultiert $L_b(j)$, siehe Abbildung\TODO, wo alle $s$-$t$-Pfade über die sekundären Ketten und im Mittelement von $q'$ über $q$ und $p$ nach $p'$ führen, da in den sekundären  $H(j+1)$-Einheiten der kürzere Pfad noch frei ist. Auch hier wird der Fluss um $mn$ erhöht und es resultiert der Levelgraph $L_a(j+1)$.
+
+Der Rechenaufwand des Dinic-Algorithmus setzt sich nun folgendermaßen zusammen: In jeder der $2\l + 2 \in \Omega(|V|)$ Phasen wird der Levelgraph erstellt und es wird augmentiert. Da entlang von $mn \in \Omega(|E|)$ verschiedenen Pfaden augmentiert wird, jeweils mit einer Länge in $\Omega(\l) = \Omega(|V|)$, liegt der Aufwand für die Augmentierungen pro Phase in $\Omega(|V||E|)$. Der Aufwand der Levelgrapherstellung ist dagegen vernachlässigbar. Insgesamt erhält man einen Gesamtaufwand von $\Omega(|V|^2|E|)$.
+
+Im Unterschied dazu benötigt jede Augmentierung entlang eines Pfades mithilfe des Edmonds-Karp-Algorithmus eine Breitensuche, welche notwendigerweise alle Kanten der Levelgraphen $L_a(j)$ bzw. $L_b(j)$ durchlaufen muss, mit Ausnahme der Bottleneck-Kanten, die in der jeweiligen Phase bereits saturiert wurden. In jeder Phase ergibt sich damit ein Aufwand in $\Omega(mn)$ für jede der $mn$ Augmentierungen. An der Anzahl der Phase ändert sich natürlich nichts und es ergibt sich ein Gesamtaufwand von $\Omega(|V||E|^2)$.
+
+Beim Preflow-Push-Algorithmus von Karzanov reduziert sich der Aufwand pro Phase auf $\Omega(V^2)$. Das liegt daran, dass über die inneren Knoten des Mittelelements, jeweils immer $n$ Einheiten gleichzeitig "'gepushed"' werden können, wie es im Algorithmus genannt wird. Daher werden nur $m \in \Omega(|V|)$ Iterationen benötigt, die jeweils einen Aufwand von $m$ Schritten erfordern. So ergibt sich der Aufwand in $\Omega(m^2) = \Omega(|V|^2)$ pro Phase und ein Gesamtaufwand in $\Omega(|V|^3)$.
+
+\begin{itemize}
+	\item Feststellen, dass die zeitliche Beschränkung vor allem durch das Augmentieren entlang von Pfaden bedingt wird.
+	\item Vorteil von DA über EK: Je mehr Augmentierungen der gleichen Länge umso besser
+	\item Vorteil von KA über DA: Je mehr Augmentierungspfade desto besser
+\end{itemize}
+
 \section{Beschreibung des Vorgehens}
 \label{sec:beschreibung_rechenstudie}
 
 \begin{itemize}
-	\item Ziel ist es nun zu untersuchen, wie anfällig der Dinic-Algorithmus ist, in den worst-case-Fall zu fallen
-	\item Dazu der Vergleich mit dem Edmonds-Karp-Algorithmus, der deutlich einfacher umgesetzt werden kann, und dem Preflow-Push-Algorithmus, der meistens schon der Default-Algorithmus ist, besser perfomt oder ähnliche Schwachstellen aufweist.
+	\item Ziel ist es zu vergleichen, wie stark sich die Unterschiede der worst-case-Fälle in Anwendungsfällen ausschlagen, in der Anzahl der Operationen und in der Rechenzeit
+	\item Dazu der Vergleich mit dem Edmonds-Karp-Algorithmus, der deutlich einfacher umgesetzt werden kann, und dem Preflow-Push-Algorithmus, der meistens schon der Default-Algorithmus ist\TODO [Zitat Networkx, dass die preflow push nach Karzanov umsetzen?], besser perfomt oder ähnliche Schwachstellen aufweist.
 	\item Es wird mit networkx unter python gearbeitet
 	\item 
 \end{itemize}
@@ -21,9 +101,17 @@
 
 
 \begin{itemize}
-	\item 3 Graphkategorien aktuell angestrebt: Scheduling, GrabCut, Flow-Balanced-Bipartition
+	\item 3 Graphkategorien aktuell angestrebt: Scheduling, GraphCut, Flow-Balanced-Bipartition
 	\item Beschreibung der Graphen und wie die Beispiele gewählt/zufällig erstellt werden
-	\item noch was
+	\begin{itemize}
+		\item Scheduling network:\\
+		Erkläre den Graphen, kurze Abbildung, Beschreibe insbesondere die verwendeten Proportionen!
+		\item GraphCut\\
+		Prinzip erklären mit Bild, Segmentierung darstellen. Beispielgraphen. Test-set beschreiben und 
+		\item Flow-Balanced-Bipartition\\
+		Anwendungsbereich erklären, ein bisschen detaillierter erklären, wie die Heuristik funkioniert, erklären, dass die heuristik sich inbseondere dadurch unterscheidet, dass sie auch mit Zufall arbeitet.
+		
+	\end{itemize}
 \end{itemize}
 
 
@@ -31,12 +119,12 @@
 \label{subsec:laufzeitvergleich}
 
 \begin{itemize}
-	\item Erkläre, dass Schleifen und einzelne Operationen gezählt werden sollen.
+	\item Erkläre, dass neben der Rechenzeit auch die Anzahl Phasen und Iterationen, sowie einzelne Operationen gezählt werden sollen.
 	\item im Anhang beschreiben, dass es einmal die "normale", aber lesbare Implementierung gibt, und dann die hoffnungslos unlesbare Version, die nur zum auslesen der Operationen ist.
 \end{itemize}
 
 \subsection*{Hypothese}
-\label{sec:hypothese}
+\label{subsec:hypothese}
 
 Ich gehe davon aus, dass dinic insbesondere beim Matching extrem viel Aufwand spart, aber beim GrabCut hoffnungslos hinter preflow-push bleibt. 
 
@@ -45,13 +133,8 @@ Ich gehe davon aus, dass dinic insbesondere beim Matching extrem viel Aufwand sp
 
 Mögichst schön darstellen, ein paar Graphen, wahrscheinlich Balken in drei Farben für die drei Algorithmen, nach Anzahl der Operationen für kleine $n$ und für sehr große $n$.
 
-\subsection*{Evaluation der Hypothese}
-\label{sec:bewertung_hypothese}
-
-Ich hatte natürlich recht.
-
-\section{Einordnen der Ergebnisse}
-\label{sec:einordnen}
+\subsection*{Einordnen der Ergebnisse}
+\label{subsec:einordnen}
 
 Ja, preflow-push ist schneller, meistens, aber man sollte beachten, dass auch schon bei den kleineren Beispielen öfters ungenauigkeiten, durch Auslöschungen reinkommen, die zwar in einem 0/1-Netzwerk nicht relevant sind, aber bei Zufallswerten sich stark kumulieren. Gleichzeitig sei auch gesagt, dass die Implementation von Preflow-push nicht gerade optimal war!!
 
