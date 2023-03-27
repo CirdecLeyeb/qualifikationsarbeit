@@ -9,8 +9,9 @@
 \label{sec:fruheransatze}
 \subsection*{Definition von Netzwerk, Fluss und Residualkapazität}
 
-Wir beginnen mit den grundlegenden Definitionen. Das Zentrum der Arbeit bilden dabei die Netzwerke und Flüsse, auf denen operiert werden soll.
-\TODO{} Ändere das "'Wir"'
+In diesem Kapitel werden die theoretischen Grundlagen rund um den Dinic-Algorithmus diskutiert. 
+Das Zentrum der Arbeit bilden dabei die Netzwerke und Flüsse, die im Folgenden untersucht werden.
+Um Eindeutigkeit und Klarheit zu garantieren, werden zunächst die beiden grundlegenden Begriffe definiert.
 
 \begin{definition}
 	\label{def:netzwerk}
@@ -21,7 +22,7 @@ Wir beginnen mit den grundlegenden Definitionen. Das Zentrum der Arbeit bilden d
 	Ein Fluss $f$ ist eine kantenweise definierte Funktion $f : E \mapsto \R_0^+$, wobei $f(u,v) > 0 \impl f(v,u) = 0$, falls $(v,u) \in E$
 \end{definition}
 
-Es sei hierbei hervorgehoben, dass keine entgegengesetzten Kanten ausgeschlossen werden, es ist also durchaus möglich, dass für Knoten $u,v \in V$ sowohl $(u,v)$ als auch $(v,u)$ im Graphen enthalten sind und beide unterschiedliche Kantenkapazitäten erhalten. In der Literatur wird dies häufig ausgeschlossen, indem bei positiven Kapazitäten in entgegengesetzten Richtungen nur die Differenz in die Betrachtung miteinbezogen wird. Dies ist hier nicht der Fall, da die Möglichkeit von Fluss in beiden Richtungen zwischen zwei Knoten in einigen Anwendungsfällen von entscheidender Bedeutung ist. 
+Es sei hierbei hervorgehoben, dass keine entgegengesetzten Kanten ausgeschlossen werden, es ist also durchaus möglich, dass für Knoten $u,v \in V$ sowohl $(u,v)$ als auch $(v,u)$ im Graphen enthalten sind und beide unterschiedliche Kantenkapazitäten erhalten. In der Literatur wird dies häufig ausgeschlossen, indem bei positiven Kapazitäten in entgegengesetzten Richtungen nur die Differenz in die Betrachtung miteinbezogen wird. Dies ist hier nicht der Fall, da die Möglichkeit von Fluss in beiden Richtungen zwischen zwei Knoten in einigen Anwendungsfällen von entscheidender Bedeutung ist, siehe Abschnitt~\ref{subsec:GraphCut}.
 
 Es sei angemerkt, dass im folgenden die Notation der Kapazitäts- und der Flussfunktion nicht streng gesehen wird, konkret ist für eine Kante $e = (u,v)$ mit $f(u,v)$ immer $f\left((u,v)\right)$ gemeint.
 
@@ -31,7 +32,7 @@ Es sei angemerkt, dass im folgenden die Notation der Kapazitäts- und der Flussf
 \end{definition}
 \begin{definition}
 	\label{def:valid_fluss}
-	Ein zulässiger Fluss $f$ erfüllt im Flussnetzwerk $(G,u,s,t, f)$ folgende Eigenschaften:
+	Ein zulässiger Fluss $f$ erfüllt im Flussnetzwerk $(G,c,s,t, f)$ folgende Eigenschaften:
 	\begin{itemize}
 		\item Kapazitätsbeschränkung: $\forall \ e \in E : f(e) \leq c(e)$
 		\item Eindeutige Flussrichtung: $\forall \ \{(u,v), (v,u)\} \subset E : f(u,v) = 0 \lor f(v,u) = 0$
@@ -83,6 +84,7 @@ Die Residualkapazität ist als Funktion für zulässige Flüsse $f$ wohldefinier
 Für ein Netzwerk mit gegebenen Kantenkapazitäten kann auch eindeutig, sofern existent, aus dem Residualnetzwerk einen zugehörigen, ein zulässiger Fluss mit $f(u,v) := \max(0, c(u,v) - c_f(u,v))$ berechnet werden. Dadurch kann auch alleine im Residualnetzwerk abgelesen werden, ob ein Fluss zulässig ist. 
 
 \begin{satz}
+	\label{th:Anforderung_Residualkap}
 Wenn zu einem Netzwerk $(G,c,s,t)$ nichtnegative Werte $c_f(e)$ gegeben sind, sodass
 \begin{enumerate}
 	\item[(1)] Auf jeder Doppelkante $(u,v), (v,u)$ gilt $$c(u,v) -c_f(u,v) = -(c(v,u) - c_f(v,u))$$
@@ -161,7 +163,7 @@ Das hat zur Folge, dass sich entsprechend auch die Residualkapazitäten ändern:
 \end{satz}
 
 \begin{proof}
-Zeige, dass nach dem Augmentieren die Anforderungen an die Residualkapazitäten weiterhin erfüllt werden.
+Zeige, dass nach dem Augmentieren die Anforderungen an die Residualkapazitäten in Satz~\ref{th:Anforderung_Residualkap} weiterhin erfüllt werden.
 \begin{itemize}
 	\item[(1)]Sei $(u,v), (v,u)$ eine Doppelkante, sodass $(u,v) \in P$.
 		\begin{align*}
@@ -169,7 +171,7 @@ Zeige, dass nach dem Augmentieren die Anforderungen an die Residualkapazitäten 
 			&&&= c_f(u,v) + c_f(v, u) \\
 			\impl & c(u,v) - c_{f'}(u,v) &&= -(c(v,u) - c_{f'}(v,u))
 		\end{align*}
-	\item[(2)]Sei $v \in V \setminus \{ s,t \}$, ein Knoten in $P$. Dann gibt es $u, w \in V$, sodass $(u,v), (v,w) \in P$. Da $P$ ein einfacher Pfad ist, gilt für alle anderen $y \in V$: $c_{f'}(y,v) = c_f(y,v)$
+	\item[(2)]Sei $v \in V \setminus \{ s,t \}$, ein Knoten in $P$. Dann gibt es $u, w \in V$, sodass $(u,v), (v,w) \in P$. Da $P$ ein einfacher Pfad ist, gilt für alle anderen $y \in V \setminus\{u,w\}$: $c_{f'}(y,v) = c_f(y,v)$
 		\begin{align*}
 			\sum_{u \in V} c_{f'}(u,v) = &\sum_{y \in V \setminus\{u,w\}} c_{f'}(y,v) + c_{f'}(u,v) + c_{f'}(w,v) \\
 			 = &\sum_{y \in V \setminus\{u,w\}} c_f(y,v) + c_f(u,v) - \gamma + c_f(w,v) + \gamma \\
@@ -177,7 +179,7 @@ Zeige, dass nach dem Augmentieren die Anforderungen an die Residualkapazitäten 
 			 = &\sum_{u \in V} c_f(u,v) = \sum_{u \in V} c(u,v) \quad \text{da $f$ bereits zulässig}
 		\end{align*}		 
 \end{itemize}
-Da $c_{f'}$ die in der vorigen Behauptung genannten Punkte erfüllt, handelt es sich bei $f'$ um einen zulässigen Fluss.
+Da $c_{f'}$ beide in Satz~\ref{th:Anforderung_Residualkap} genannten Punkte erfüllt, handelt es sich bei $f'$ um einen zulässigen Fluss.
 \end{proof}
 
 \begin{figure}[h]
@@ -205,35 +207,36 @@ Die Ford-Fulkerson-Methode besteht darin, dass ein gegebener Fluss nacheinander 
 		\item Ein minimaler Schnitt ist daher ein Schnitt $S_{\min}$, sodass es keinen anderen Schnitt $\overline{S}$ gibt mit $c(S) > c(\overline{S})$
 	\end{itemize}
 \end{definition}
-Das \emph{Max-Flow-Min-Cut}-Theorem besagt, dass der Wert eines maximalen Flusses in einem Netzwerk genau dem Wert des minimalen Schnitts entspricht. Dieser Umstand wird nun auch beim nächsten Beweis genutzt:
+Das \emph{Max-Flow-Min-Cut}-Theorem besagt, dass der Wert eines maximalen Flusses in einem Netzwerk genau dem Wert des minimalen Schnitts entspricht. Dieser Umstand wird nun auch beim nächsten Beweis genutzt.
 
 \begin{satz} Ein Fluss $f$ im Netzwerk $(G,c,s,t)$  ist genau dann maximal, wenn es keinen augmentierenden Pfad gibt.
 \end{satz}
 
 \begin{proof}
 Die eine Richtung ist trivial, denn falls es für den Fluss $f$ einen augmentierenden Pfad $P$ gibt, ist der entlang $P$ augmentierte Fluss $f'$ ebenfalls ein zulässiger Fluss mit $\text{val}(f') > \text{val}(f)$.
-Für die andere Richtung betrachte ein Flussnetzwerk $(G,c,s,t,f)$, in dem es keinen augmentierenden Pfad $P$. Anders formuliert bedeutet es, dass im Residualgraph $G_f$ kein $s$-$t$-Pfad existiert. Nun gilt in jedem Schnitt $S \subset V$, dass 
+
+Betrachte für die andere Richtung ein Flussnetzwerk $(G,c,s,t,f)$, in dem es keinen augmentierenden Pfad $P$ gibt. Das ist der Fall gdw. im Residualgraph $G_f$ kein $s$-$t$-Pfad existiert. Gleichzeitig gilt für jedem Schnitt $S \subset V$:
 \begin{align*}
 	\sum_{(u,v) \in E_S} f(u,v) - f(v,u) =& \sum_{\substack{u \in S\\ v \not \in S}} f(u,v) - \sum_{\substack{u \in S\\ v \not \in S}} f(v,u) \\
 	=& \sum_{\substack{u \in S\\ v \not \in S}} f(u,v) - \sum_{\substack{u \in S\\ v \not \in S}} f(v,u) + \sum_{u,v \in S} f(u,v) - \sum_{v,u \in S} f(v,u)\\
 	=& \sum_{\substack{u \in S\\ v \in V}} f(u,v) - \sum_{\substack{u \in S\\ v \in V}} f(v,u)\\
 	=& \sum_{\substack{u \in S \setminus\{s\}\\ v \in V}} f(u,v) - \sum_{\substack{u \in S \setminus\{s\} \\ v \in V}} f(v,u) + \sum_{v \in V} f(s,v) - \sum_{v \in V} f(v,s)\\
-	=& \sum_{u \in S \setminus\{s\}} \left( \sum{v \in V} f(u,v) - \sum_{v \in V} f(v,u)\right) + \sum_{v \in V} f(s,v) - \sum_{v \in V} f(v,s) \\
-	=& \sum_{u \in S \setminus\{s\}}\left( 0 \right) + \sum_{v \in V} f(s,v) - \sum_{v \in V} f(v,s) = \text{val}(f)
+	=& \sum_{u \in S \setminus\{s\}} \left( \sum_{v \in V} f(u,v) - \sum_{v \in V} f(v,u)\right) + \sum_{v \in V} f(s,v) - \sum_{v \in V} f(v,s) \\
+	=& \sum_{u \in S \setminus\{s\}}\left( 0 \right) + \sum_{v \in V} f(s,v) - \sum_{v \in V} f(v,s) \geq \text{val}(f)
 \end{align*}
 Setze $S = \{v \in V| \exists s\text{-}v\text{-Pfad in } G_f\}$ als den Schnitt, der alle in $G_f$ von $s$ erreichbaren Knoten umfasst. 
 Dies ist ein zulässiger Schnitt, da $t$ nach der Voraussetzung enthalten nicht ist. 
 Da $e \in G_f$ gdw. $c_f(e) > 0$, folgt $c_f(e) = 0$ für alle $e \in E_S$. Daher gilt:
 $$0 = \sum_{(u,v) \in E_{S}} c_f(u,v) = \sum_{(u,v) \in E_{S}} c(u,v) - f(u,v) + f(v,u) \geq c(S) - \text{val}(f)$$
-Da laut dem \emph{Max-Flow-Min-Cut}-Theorem $\text{val}(f) \leq c(S)$ gilt, folgt, dass $f$ maximal ist.
+Da laut dem \emph{Max-Flow-Min-Cut}-Theorem $\text{val}(f) \leq c(S)$ gilt, folgt dass $f$ maximal ist.
 \end{proof}
 
 Für die Bestimmung von maximalen Flüssen ergibt sich also durch iteratives Augmentieren eine ziemlich simple Methode, bei der einfache $s$-$t$-Pfade im Residualgraphen gesucht werden. Da im Residualgraphen nur Kanten mit positiver Residualkapazität enthalten sind, entspricht dieser unweigerlich einem augmentierenden Pfad. Sobald es keinen solchen Pfad mehr gibt, ist der erhaltende Fluss maximal. Es stellt sich jedoch die Frage, wie viele Iterationen zu einem Ende führen und ob es Fälle gibt, in denen trotz unendlich vieler Iterationen noch keine optimale Lösung gefunden wird.
 
-Leider gibt es für die allgemeine Formulierung zwei Beispiele, die ausnutzen, wie unkonkret die Ford-Fulkerson-Methode ist.
+Leider gibt es für die allgemeine Formulierung zwei Beispiele, die ausnutzen, wie unkonkret die Ford-Fulkerson-Methode ist. Immerhin gilt für die Methode von Ford und Fulkerson, dass bei ganzzahligen Kapazitätswerten alle sinnvollen augmentierenden Pfade auch ganzzahlig sind (es ist z.B. nicht sinnvoll um einen Wert $\gamma$ zu augmentieren, der nicht möglichst hoch ist). Dadurch, dass alle augmentierenden Pfade ganzzahlig sind und mit jeder Augmentierung der Wert des Flusses daher um einen ganzzahligen Wert steigt, ist in diesem Fall die Anzahl der Augmentierungen durch den Wert des maximalen Fluss beschränkt.
 \begin{enumerate}
-	\item In Anhang XXX ist ein Beispiel von einem reellwertigen Netzwerk gezeigt, in dem unendlich viele Augmentierungen durchgeführt werden können, ohne dass das Maximum erreicht wird (es ist z.B. nicht sinnvoll um einen Wert $\gamma$ zu augmentieren, der nicht möglichst hoch ist). Immerhin gilt für die Methode von Ford und Fulkerson, dass bei ganzzahligen Kapazitätswerten alle sinnvollen augmentierenden Pfade auch ganzzahlig sind. Dadurch, dass alle augmentierenden Pfade ganzzahlig sind und mit jeder Augmentierung der Wert des Flusses daher um einen ganzzahligen Wert steigt, ist in diesem Fall die Anzahl der Augmentierungen durch den Wert des maximalen Fluss beschränkt.
-	\item In Abbildung~\ref{fig:Beispiel_schlechte_laufzeit} müssen im schlimmsten Fall die beiden gezeigten Augmentierungen insgesamt $2N$-mal durchgeführt werden, um den Netzwerkfluss von $0$ zu Maximum von $2N$ zu führen.
+	\item Im Anhang auf Seite \pageref{sec:negativ-beispiel_ford-fulkerson} ist ein Beispiel von einem reellwertigen Netzwerk gezeigt, in dem unendlich viele, sinnvolle Augmentierungen durchgeführt werden können, ohne dass das Maximum erreicht wird.
+	\item In Abbildung~\ref{fig:Beispiel_schlechte_laufzeit} müssen im schlimmsten Fall die beiden gezeigten Augmentierungen insgesamt $2N$-mal durchgeführt werden, um den Netzwerkfluss von $0$ zum Maximum von $2N$ zu führen.
 \end{enumerate}
 
 \begin{figure}[h]
@@ -261,9 +264,7 @@ $\forall\, (u,v) \in E: c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$\;
 \end{algorithm}
 
 In ihrer Arbeit von 1970 wird bewiesen, dass die Terminierung garantiert werden kann, wenn immer entlang eines (bezüglich Kantenzahl) kürzesten Pfad augmentiert wird. Diese lassen sich mithilfe einer einfachen Breitensuche auch schnell finden.
-
-\TODO{} Breitensuche bei Edmonds-Karp genauer im Algorithmus beschreiben?
-
+s
 \begin{satz} Wenn ein Fluss $f$ entlang eines kürzesten augmentierenden Pfad $P$ der Länge $\l$ um $\gamma = \min(c_f(e) | e \in P)$ erhöht wird, entsteht im Residualgraph $G_f$ kein neuer augmentierender Pfad der nicht mindestens Länge $\l + 2$ besitzt.
 \label{th:augment_makes_longer_path}
 \end{satz}
@@ -294,7 +295,8 @@ Da diese Pfade einfache Pfade sind, kann der längste Pfad maximal alle $|V|$ Kn
 Da jede Augmentierung aus einer Breitensuche besteht, wird diese in $\mathcal{O}(|V|+|E|)$ durchgeführt, welches wir als $\mathcal{O}(|E|)$ gelten lassen, da wir davon ausgehen, dass der Graph zusammenhängend ist. Insgesamt ergibt sich damit die Gesamtlaufzeit des Edmonds-Karp-Algorithmus von $\mathcal{O}(|V|\cdot |E|^2)$ 
 \end{proof}
 
-Bei der Laufzeitabschätzung des Edmonds-Karp-Algorithmus handelt es sich tatsächlich um eine harte\TODO{} (Wort?) Grenze, ein zugehöriges Beispiel ist in Abschnitt \ref{sec:worst-case} aufgeführt. Interessanterweise strebten Edmonds und Karp mit der Fokussierung auf \emph{kürzeste} augmentierende Pfade in die gleiche Richtung wie Yefim Dinitz um die Ford-Fulkerson-Methode auszuarbeiten, obwohl sie vollkommen unabhängig voneinander arbeiteten.\cite{Korte.2018}
+Bei der Laufzeitabschätzung des Edmonds-Karp-Algorithmus handelt es sich tatsächlich um eine harte Grenze, ein zugehöriges Beispiel ist in Abschnitt \ref{sec:worst-case} aufgeführt. 
+Interessanterweise strebten Edmonds und Karp mit der Fokussierung auf \emph{kürzeste} augmentierende Pfade in die gleiche Richtung wie Yefim Dinitz um die Ford-Fulkerson-Methode auszuarbeiten, obwohl sie vollkommen unabhängig voneinander arbeiteten~\cite{Korte.2018}.
 
 
 
@@ -495,11 +497,11 @@ Dies ist einfach die Schlussfolgerung aus Lemma~\ref{th:augment_levelG_correct} 
 Da der gespeicherte Graph nach dem Aufräumen $\reduct{G}(\l)$ entspricht, folgt, wenn dieser Graph leer ist, dass $G_f$ auch kein augmentierenden Pfad mehr mit Länge $\l$ oder weniger enthält.
 \end{proof}
 
-Hieraus folgt auch direkt, dass der Algorithmus von Dinits ebenso wie der Algorithmus von Edmonds-Karp in Abschnitt~\ref{sec:fruheransatze} terminiert und daher korrekt ist.
+Hieraus folgt auch direkt, dass der Algorithmus von Dinitz ebenso wie der Algorithmus von Edmonds-Karp in Abschnitt~\ref{sec:fruheransatze} terminiert und daher korrekt ist.
 
 Insgesamt besteht der Dinic-Algorithmus in der Originalfassung aus zwei Schleifenebenen. In jeder Phase (äußere Schleife), wird zunächst der reduzierte Levelgraph von neuem aufgestellt und dann wird in mehreren Iterationen (innere Schleife) in diesem Levelgraphen so lange augmentiert, bis dieser verschwindet. Zuletzt wird aus den Residualkapazitäten der Fluss zurückgerechnet. 
 
-Über die innere Schleife wird ein blockierender Fluss errechnet und in den Fluss aufgenommen. Das ist ein Muster, dass sich in vielen ähnlichen Algorithmen wiederfindet, wie z.B. dem Algorithmus von Karzanov[\TODO{}Zitat]. Ein blockierender Fluss ist dabei ein Teilfluss, der in einem Residualgraphen alle augmentierenden Pfade mit Länge kleiner oder gleich einem $\l\in \N$ verhindert. Im Algorithmus von Edmonds-Karp ist dieser nur impliziert: Wenn man alle Augmentierungen der gleichen Länge zu Phasen zusammenfasst, stellt der errechnete Fluss am Ende jeder Phase einen blockierenden Fluss dar.
+Über die innere Schleife wird ein blockierender Fluss errechnet und in den Fluss aufgenommen. Das ist ein Muster, dass sich in vielen ähnlichen Algorithmen wiederfindet, wie z.B. dem Algorithmus von Karzanov~\cite{Galil.1981}. Ein blockierender Fluss ist dabei ein Teilfluss, der in einem Residualgraphen alle augmentierenden Pfade mit Länge kleiner oder gleich einem $\l\in \N$ verhindert. Im Algorithmus von Edmonds-Karp ist dieser nur impliziert: Wenn man alle Augmentierungen der gleichen Länge zu Phasen zusammenfasst, stellt der errechnete Fluss am Ende jeder Phase einen blockierenden Fluss dar.
 
 \begin{algorithm}
 \caption{Dinic-Algorithmus (originale Version)}
@@ -540,7 +542,7 @@ Da weiterhin in jeder Iteration mindestens eine Kante voll ausgeschöpft und dam
 
 Es kann keinen augmentierenden Pfad geben, der länger ist als $|V|$, da es sich um einfache Pfade handelt und deshalb kann es bei der Durchführung maximal $|V|$ Phasen geben.
 
-Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $\mathcal{O}(|V|^2\cdot |E|)$. In Abschnitt~\ref{sec:worst-case} befindet sich auch ein Beispiel, bei der die Laufzeit tatsächlich $\mathcal{O}(|V|^2\cdot |E|)$ beträgt, da es sich um eine harte Grenze handelt.
+Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $\mathcal{O}(|V|^2\cdot |E|)$. In Abschnitt~\ref{sec:worst-case} befindet sich auch ein Beispiel, bei der die Laufzeit tatsächlich in $\Omega(|V|^2\cdot |E|)$ liegt, da es sich um eine harte Grenze handelt.
 \end{proof}
 
 
@@ -549,7 +551,7 @@ Es ergibt sich insgesamt eine maximale Gesamtlaufzeit von $\mathcal{O}(|V|^2\cdo
 
 \subsection*{Konzept und Ablauf}
 
-Während Yefim Dinitz mit dem reduzierten Levelgraphen eine möglichst reine Datenstruktur anstrebte\TODO{}\cite{Dinitz.2006}, wurden von Even und Itai die Anforderungen gelockert und stattdessen die Augmentierungen verfeinert. Im Algorithmus wird neben dem obligatorischen Residualgraphen $G_f$ also nicht mehr auf dem reduzierten Levelgraphen gearbeitet, sondern stattdessen wird mit einem "'einfachen"' Levelgraphen $\level{G}$. Der Hauptunterschied besteht darin, dass $\level{G}$ alle kürzesten Pfade von $s$ nach $t$ enthalten muss und nicht mehr ausschließlich aus denen besteht.
+Während Yefim Dinitz mit dem reduzierten Levelgraphen eine möglichst reine Datenstruktur anstrebte, wurden von Even und Itai die Anforderungen gelockert und stattdessen die Augmentierungen verfeinert~\cite{Dinitz.2006}. Im Algorithmus wird neben dem obligatorischen Residualgraphen $G_f$ also nicht mehr auf dem reduzierten Levelgraphen gearbeitet, sondern stattdessen wird mit einem "'einfachen"' Levelgraphen $\level{G}$. Der Hauptunterschied besteht darin, dass $\level{G}$ alle kürzesten Pfade von $s$ nach $t$ enthalten muss und nicht mehr ausschließlich aus denen besteht.
 
 \begin{definition}
 	\label{def:einfachLevelGraph}
@@ -684,7 +686,7 @@ Das Entfernen von $E_{\text{obsolet}}$ verletzt somit keine der drei Eigenschaft
 Da in jedem Schleifendurchlauf mindestens eine Kante aus $\level{G}$ entfernt wird, kann es nicht unendlich viele Durchläufe geben und die Schleife terminiert auf jeden Fall. Genauer wird die Schleife beendet, sobald es in $\level{G}$ keine ausgehenden Kanten von $s$ gibt. Wie in Korollar~\ref{th:empty_levelG} bewiesen, bedeutet dies, dass kein augmentierender Pfad der Länge $\l$ mehr existiert. 
 \end{proof}
 
-Sobald es in $\level{G}$ keine ausgehenden Kanten von $s$ gibt, wird der Levelgraph neu erstellt, die kürzesten Pfade sind jedoch länger als in der Phase zuvor. Es wird also genau wie bei der Originalversion des Algorithmus von Dinits für jeden Levelgraphen ein blockierender Fluss berechnet und hinzugefügt.
+Sobald es in $\level{G}$ keine ausgehenden Kanten von $s$ gibt, wird der Levelgraph neu erstellt, die kürzesten Pfade sind jedoch länger als in der Phase zuvor. Es wird also genau wie bei der Originalversion des Algorithmus von Dinitz für jeden Levelgraphen ein blockierender Fluss berechnet und hinzugefügt.
 Sollte der einfache Levelgraph schon vor einer Augmentierung leer sein, so wäre auch der reduzierte Levelgraph als Teilgraph leer. Das bedeutet, dass der Fluss $f$ in diesem Fall bereits maximal ist, wie in Abschnitt~\ref{sec:ablauf_ursprunglich_DA} bewiesen. Der Dinic-Algorithmus nach Even und Itai reduziert sich damit auf das abwechselnde Aufrufen von SIMPLE\textunderscore{}LEVELGRAPH und AUGMENT\textunderscore{}COMPACT.
 
 \begin{algorithm}
@@ -721,42 +723,91 @@ Aus den gleichen Gründen wie bei Satz~\ref{th:laufzeit_DA_original}, werden im 
 \section{Implementierung des DA}
 \label{sec:Implementierung_DA}
 
-Bei der Implementierung des Algorithmus stellt sich zunächst einmal die Frage der Darstellung von Graphen im Computer. Allgemein gibt es drei verschiedene Möglichkeiten die Existenz von Kanten und Knoten darzustellen. 
+Bei der Implementierung des Algorithmus stellt sich zunächst einmal die Frage nach der Darstellung von Graphen im Computer. Allgemein gibt es drei verschiedene Möglichkeiten die Existenz von Kanten und Knoten darzustellen. 
 Die Inzidenzmatrix ist eine Matrix, die nur 0en und 1en umfasst. Jeder Knoten entspricht einer Spalte und jede Kante einer Zeile. In jeder Zeile sind nur genau die Einträge nicht 0, die Anfangs- und Endknoten der zugehörigen Kante markieren. Diese Darstellung ist nicht besonders effektiv, eine andere Darstellung, die häufiger für sehr dichte Matrizen genutzt wird, ist die Inzidenzmatrix. In dieser stellen sowohl die Zeilen als auch die Spalten verschiedene Knoten dar. Ein Nichtnull-Eintrag ist hierbei gleichbedeutend mit einer Kante zwischen den Knoten der jeweiligen Zeile und Spalte. 
-Die dritte Darstellungsart ist besonders effektiv in Matrizen, die weniger dicht sind\cite{Valiente.2022}. In Adjazenzlisten werden für jeden Knoten alle Nachfolger gespeichert. Während in der Inzidenzmatrix das Prüfen der Existenz einer Kante besonders schnell ist, ist in den Adjazenzlisten das Finden der Nachfolgern besonders effektiv. Letzteres ist die am meisten genutzte Operation in den oben beschriebenen Algorithmen.
+Die dritte Darstellungsart ist besonders effektiv in Matrizen, die weniger dicht sind. In Adjazenzlisten werden für jeden Knoten alle Nachfolger gespeichert. Während mit Inzidenzmatrizen die Existenzprüfung einer Kante besonders schnell ist, kann mit Adjazenzlisten das Durchlaufen aller Nachfolgern besonders effektiv umgesetzt werden~\cite{Valiente.2022}. Letzteres bildet quasi die Essenz der Breitensuche, welche in den oben beschriebenen Algorithmen eine sehr wichtige Rolle spielt.
 
-In modernen Programmiersprachen werden Adjazenzlisten oftmals als HashSets umgesetzt\TODO{}: , das bedeutet, dass Hinzufügen, Entfernen, Durchiterieren, Aufrufen (und damit auch Existenzprüfung) amortisiert in $\mathcal{O}(1)$ möglich sind. Damit sind die Tiefen- und Breitensuche in $\mathcal{O}(|E|)$ möglich und auch alle obigen Laufzeitabschätzungen basieren darauf, dass diese Operationen in konstanter Zeit durchführbar sind. Im nachfolgenden Abschnitt wurde mit der Programmiersprache Python gearbeitet und es wurde das Paket networkx\cite{SciPyProceedings_11} \TODO verwendet.
+In modernen Programmiersprachen werden Adjazenzlisten oftmals als HashSets umgesetzt~\cite{Valiente.2022}: Das bedeutet, dass Hinzufügen, Entfernen, Durchiterieren, Aufrufen (und damit auch Existenzprüfung) amortisiert in $\mathcal{O}(1)$ möglich sind. Damit sind die Tiefen- und Breitensuche in $\mathcal{O}(|E|)$ möglich und auch alle obigen Laufzeitabschätzungen basieren darauf, dass diese Operationen in konstanter Zeit durchführbar sind. Im nachfolgenden Abschnitt wurde mit der Programmiersprache Python gearbeitet und es wurde das Paket networkx~\cite{SciPyProceedings_11} verwendet.
 
-Was die Umsetzung der Algorithmen im konkreten betrifft, so sollte zunächst einmal festgehalten werden, dass es nicht sinnvoll ist, über den ürsprünglichen hinaus weitere Graphen wie den Residualgraphen oder Levelgraphen zu erstellen. 
+Was die Umsetzung der Algorithmen im konkreten betrifft, so sollte zunächst einmal festgehalten werden, dass es nicht sinnvoll ist, über den ürsprünglichen Graphen hinaus weitere zu erstellen wie z.B. Residualgraphen oder Levelgraphen. 
 Es ist deutlich zielführender die Teilgraphen durch Markierungen oder durch andere Eigenschaften zu unterscheiden. 
-So wird z.B. der ursprüngliche Graph um alle Rückwärtskanten ergänzt, auf allen wird Fluss und Residualfluss definiert und es werden nur die Kanten zum Residualgraphen gezählt, die über eine positive Residualkapazität verfügen. 
-Der Levelgraph hingegen lässt sich durch die $\text{dist}$-Markierungen an den Knoten umsetzen. Es werden dann nur die Kanten $(u,v)$ betrachtet mit $\text{dist}(s,u) + 1 = \text{dist}(s,v)$. Das Entfernen einer Kante lässt sich auch mithilfe einer Markierung an der Kante realisieren, die nur in diesem Fall auf "'wahr"' gesetzt wird.
+Für die hier genutzten Algorithmen wird der ursprüngliche Graph um alle Rückwärtskanten ergänzt.
+Anschließend wird auf allen Kanten Fluss und Residualfluss definiert und es werden nur die Kanten zum Residualgraphen gezählt, die über eine positive Residualkapazität verfügen. 
+Der Levelgraph hingegen lässt sich durch $\text{dist}$-Markierungen an den Knoten umsetzen. 
+Wenn Operationen auf dem Levelgraphen stattfinden werden nur Kanten $(u,v)$ als vorhanden betrachtet mit $\text{dist}(s,u) + 1 = \text{dist}(s,v)$.
+Das Entfernen einer Kante lässt sich auch mithilfe einer $\text{blocked}$-Markierung an der Kante realisieren, die nur in diesem Fall auf "'wahr"' gesetzt wird.
 
 \section{Weitere Entwicklung}
 \label{sec:weitere_entwicklung}
 
-Erwähnung, dass Laufzeit für Spezialfälle besonders niedrig gesetzt werden kann, mit Beispielen die teilweise auch bei der Rechenstudie betrachtet werden, wie $\mathcal{O}(|V|^{5/2})$ für bipartites Matching. Laufzeit für unit-capacity, erwähne den integer case in $\mathcal{O}(|E|\cdot \log U)$
+Bei der oben nachgewiesenen maximalen Laufzeit von $\mathcal{O}(|V|^{2}\cdot |E|)$ handelt es sich um eine harte Grenze, wie in Abschnitt~\ref{sec:worst_case} nachgewiesen wird. 
+Trotzdem kann nachgewiesen werden, dass die Laufzeit in Spezialfällen deutlich niedriger liegt, zum Beispiel liegt der Aufwand für die Berechnung eines bipartiten Matchings in $\mathcal{O}(|V|^{5/2})$ und wenn die Kapazitäten nur die Werte 0 und 1 annehmen können, liegt die Anzahl der Operation pro Phase sogar nur $\mathcal{O}(|E|)$. Im letzten Fall ergibt sich also eine Gesamtlaufzeit in $\mathcal{O}(|V|\cdot|E|)$ \cite{Dinitz.2006}.
 
-Erklärung des Karzanov-Algorithmus (manchmal auch "'preflow-push"' genannt), mit einem groben Pseudo-Code, als Vertiefung des Ansatzes über blockierende Flüsse, wobei der Residualgraph verworfen wird.
-\begin{itemize}
-	\item der Grundgedanke ist, dass es eigentlich nur wichtig ist, dass auf irgendeine Weise ein blockierender Fluss auf Basis des Levelgraphen errechnet wird. -> Für jeden Pfad im LEvelgraphen muss es mindestens eine saturierte Kante geben!
-	\item Statt immer einen zulässigen Fluss zu haben, arbeitet man mit preflows, ähnlich wie Flüsse, nur dass die Flusserhaltung weggelassen wird
-	\item pushe so viel Fluss, wie ausgehende Kapazität ermöglicht, falls an einem Knoten mehr Fluss eingeht als ausgehende Kapazität vorhanden ist, markiere einen \emph{excess}. Das entspricht einen preflow.
-	\item Excess wird nun durch \emph{balancing} an Vorgänger-Knoten zurückgedrängt, bis es unsaturierte ausgehende Kanten gibt, an der Stelle wird ein neuer Excess kreiert, der durch ein push wieder verteilt wird. etc.. bis alle Knoten bis auf s und t ausbalanciert sind.
-\end{itemize}
-Cherkassky veröffentlichte einen Algorithmus mit einer Laufzeit in $\mathcal{O}(|V|^2 \cdot \sqrt{|E|})$
+A. Karzanov stellte 1974 einen neuen Ansatz vor, der auf \emph{preflows} basiert statt auf augmentierenden Pfaden, dargestellt in Algorithmus~\ref{alg:karzanov}. Bei preflows handelt es sich um Flüsse, in denen ein Überschuss $\ex_f(v)$ auch an Knoten $v \not = t$ zugelassen wird.
+Die Flusserhaltung in Definition~\ref{def:valid_fluss} wird für "'zulässige preflows"' insofern gelockert, dass in jeden Knoten außer $t$ lediglich mindestens so viel Fluss eingehen muss wie ausgeht.
 
-Es gab dann noch einige weitere Algorithmen, die durch aufwändigere Datenstrukturen die Laufzeit sogar auf $\mathcal{O}(|E||V| \cdot \log^2|V|)$ reduzieren \TODO{} Zeitraum
+\begin{definition}
+	\label{def:excess}
+	Für einen (ggf. nicht-zulässigen) Fluss $f$ wird der Überschuss in einem Knoten $v \not = s$ folgendermaßen definiert:
+	$$\ex_f(v) = \sum_{\substack{u \in V \\ (u,v) \in E}} f(u,v) - \sum_{\substack{w \in V \\ (v,w) \in E}} f(v,w)$$
+	Zusätzlich wird $\ex_f(s) = \infty$ festgelegt.
+\end{definition}
 
-Der Schritt der darüberhinaus geht, ist dann der Push-Relabel-Ansatz, der Preflows und Push-Operationen ähnlich denen von Karzanov nutzt [Zitat], aber darauf verzichtet am Ende jeder Phase einen korrekten Fluss zu fordern. 
+\begin{algorithm}
+\caption{Karzanovs Algorithmus}
+\label{alg:karzanov}
+\KwData{$G = (V, E)$ mit Kantenkapazitäten $c: E \to \R^+_0$ und Initialfluss $f: E \to \R^+_0$}
+\KwResult{maximaler Fluss $f: E \to \R^+_0$}
+$\forall\, (u,v) \in E: c_f(u,v) = c(u,v) - f(u,v) + f(v,u)$\;
+$\forall\, v \in V: \ex_f(v) = 0$\;
+$\ex_f(s) = \infty$\;
+$\level{G},\text{ dist} \gets \text{SIMPLE\textunderscore{}LEVELGRAPH}(G, s, t, c_f)$\;
+\While{$\text{dist}(s,t) \not = \infty$}{
+ 	$V_\text{frozen} \gets \emptyset$\;
+	\While{$s \not \in V_\text{frozen}$}{
+		\For{$u$ in BFS on $E_f$ from $s$}{
+			\While{$\ex_f(u) > 0 \text{ and } \exists c_f(u,v) > 0$}{
+				$\text{PUSH}((u,v), \min(\ex_f(u), c_f(u,v)))$\;
+			}
+			\If{$\ex_f(u) > 0$}{
+				$v_\text{bal} \gets u$\;
+			}
+		}
+		$\text{BALANCE}(v_\text{bal})$\;
+	}
+	$\level{G},\text{ dist} \gets \text{SIMPLE\textunderscore{}LEVELGRAPH}(G, s, t, c_f)$\;
+}
+$\forall\, e \in E: f(e) = \max(0, c(e) - c_f(e))$\;
+\end{algorithm}
 
-Ein Ansatz war auch Nutzen von anderen Distanzfunktion, nach denen die Pfadlängen sortiert werden, Bäume zur Augmentierung zu nutzen statt Pfaden.
+Knoten $v \not = t$ mit Überschuss $\ex_f(v) > 0$ werden als \emph{aktiv} bezeichnet, wobei klar ist, dass ein preflow genau dann einem zulässigen Fluss entspricht, wenn es keine aktiven Knoten gibt. 
+Das Ziel des Algorithmus ist mit einer Serie von preflows möglichst schnell einen blockierenden Fluss im Levelgraphen $\level{G}$ zu bestimmen, womit das Vorgehen in gewisser Weise parallel zum DA ist, wo in jeder Phase auch ein blockierender Fluss gesucht wird. Dafür werde abwechselnd \emph{Push}- und \emph{Ausgleich}-Operationen auf dem Levelgraphen durchgeführt.
 
-Weitere Ansätze wurde eine allgemeine maximale Laufzeit von $\mathcal{O}(|V| \cdot |E|)$ nachgewiesen. 
+Bei der Push-Operation (PUSH) wird $\level{G}$ per BFS durchquert, wobei an jedem aktiven Knoten Push-\emph{Schritte} durchgeführt werden, sofern möglich.
+Bei einem Push-Schritt $((u,v), \delta)$ wird so viel Überschuss wie möglich von $u$ auf eine ausgehende Kante mit positiver Residualkapazität $(u,v)$ weitergegeben, falls $v$ nicht eingefroren ist.
+Der pro Schritt vergebene Fluss $\delta$ wird dabei vom vorliegenden Überschuss $\ex_f(u)$ und der Residualkapazität $c_f(u,v)$ beschränkt.
+Durch die entsprechende Definition, werden dadurch zu Beginn jeder Phase alle von $s$ ausgehenden Kantenkapazitäten komplett ausgereizt.
 
-Eine sehr aktuelle Entwicklung ist der Algorithmus in fast linearer Zeit von Chen, Kyng, Liu, Peng und Probst Gutenberg. Dieser kann interessanterweise ohne Mehraufwand auch für das weitergehende Min-Cost-Flow-Problem
+Für die Ausgleich-Operation (BALANCE) wird der in der BFS zuletzt besuchte, aktive Knoten $v_\text{bal}$ bestimmt.
+Es werden nun, solange $v_\text{bal}$ aktiv ist, die Push-Schritte in umgekehrter Reihenfolge reduziert oder rückgängig gemacht, die einen eingehenden Fluss für $v_\text{bal}$ darstellen.
+Das bedeutet, dass der zuletzt durchgeführte Push-Schritt $((u,v_\text{bal}),\delta)$ reduziert wird, falls $\delta > \ex_f(v_\text{bal})$. Sollte das nicht reichen, wird der Schritt komplett rückgängig gemacht und der vorletzte Push-Schritt wird betrachtet, etc...
+Schließlich ist $v_\text{bal}$ nicht mehr aktiv und wird als eingefroren markiert.
+Die Phase ist beendet, sobald $s$ als eingefroren markiert wurde, da in diesem Fall bis aus $s$ keine aktiven Knoten existieren
 
-Dabei sollte erwähnt werden, dass hinter den Laufzeitoptimierungen schwere Datenstrukturen hängen. Verweis auf Vergleiche von Cherkassky Goldberg 1997
+Der Algorithmus von Karzanov verfügt dabei über eine Laufzeit in $\mathcal{O}(|V|^3)$, da sich im Vergleich zum Dinic-Algorithmus nichts an der Anzahl der Phasen ändert, aber pro Phase nur maximal $\mathcal{O}(|V|^2)$ Operationen nötig sind.
+
+B. Cherkassky veröffentlichte kurz darauf auf der Basis der Arbeit von Dinitz und Karzanov einen Algorithmus mit einer Laufzeit in $\mathcal{O}(|V|^2 \cdot \sqrt{|E|})$.
+Dabei wurde die \emph{Push-Relabel}-Methode eingeführt (wenn auch ursprünglich anders bezeichnet). 
+Es handelt sich um eine Fortführung der von Karzanov eingeschlagenen Richtung~\cite{Dinitz.2006}, insofern dass mit preflows statt mit durchgehend zulässigen Flüssen gearbeitet wird.
+Ein bedeutender Unterschied besteht jedoch darin, dass die Korrektheit des Flusses nicht nach jeder Phase sondern erst ganz zum Schluss erfordert wird.
+
+Einige weitere Fortschritte wurden dadurch erzielt, dass die Push-Relabel-Methode mit speziellen Heuristiken versehen wird. 
+In modernen Ansätzen werden u.a. alternative Distanzfunktionen diskutiert oder die Nutzung von Bäumen zur Augmentierung statt Pfaden.
+Dabei ist zu beachten, dass bei vielen Algorithmen, der Rechenaufwand zu Lasten des Speicheraufwands und der Verständlichkeit reduziert wird~\cite{Cherkassky.1997}.
+
+Zuletzt wurde ein Algorithmus in fast linearer Zeit von Chen, Kyng, Liu, Peng und Probst Gutenberg präsentiert~\cite{chen2022maximum}.
+Mit fast linearer Zeit ist dabei eine amortisierte Laufzeit in $\mathcal{O}(|E|^{1 + \varepsilon})$ gemeint, für jedes $\varepsilon > 0$.
+Interessanterweise kann dieser Algorithmus auch ohne Mehraufwand für das weitergehende Min-Cost-Flow-Problem genutzt werden.
 
 
 

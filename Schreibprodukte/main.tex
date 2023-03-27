@@ -5,6 +5,9 @@
 % ================= Dokumentbeginn ================
 \begin{document}
 
+
+\includepdf{abschnitte/08-Eidesstattliche_Versicherung}
+
 %Seiten ohne Kopf- und Fußzeile sowie Seitenzahl
 \pagestyle{empty}
 
@@ -16,7 +19,7 @@
 \newpage 
 \thispagestyle{empty}
 \quad
-\addtocounter{page}{-1}
+\addtocounter{page}{-2}
 \newpage
 
 %Vorwort
@@ -37,12 +40,12 @@
 \clearpage
 
 %Abbildungsverzeichnis 
-\listoffigures
-\addtocontents{lof}{\protect\thispagestyle{fancy}}
-\addcontentsline{toc}{chapter}{\mdseries\textsc{\listfigurename}}
-\clearpage
+%\listoffigures
+%\addtocontents{lof}{\protect\thispagestyle{fancy}}
+%\addcontentsline{toc}{chapter}{\mdseries\textsc{\listfigurename}}
+%\clearpage
 
-%Tabellenverzeichnis
+%Algorithmenverzeichnis
 \renewcommand{\listalgorithmcfname}{Algorithmenverzeichnis}
 \addtocontents{loa}{\protect\thispagestyle{fancy}}
 \listofalgorithms
@@ -69,34 +72,21 @@
 
 
 \newpage
-\addcontentsline{toc}{chapter}{Anhang}
-\chapter*{Anhang}
-Was im Anhang auftauchen soll: 
-\begin{itemize}
-	\item Eidesstattliche Versicherung
-	\item Beispiel, aus 2.1 eines Netzwerks, das ewig augmentiert werden kann mit Ford-Fulkerson-Algorithmus
-	\item Übersicht über angehängte python-Dateien und -Skripts
-\end{itemize}
-
-\clearpage
-
-\addcontentsline{toc}{section}{Eidesstattliche Versicherung}
-
-\includepdf{abschnitte/08-Eidesstattliche_Versicherung}
 
 %Seitenanzahl in A-1, A-2 etc.
 \renewcommand*{\thepage}{A-\arabic{page}}
+
+\addcontentsline{toc}{chapter}{Anhang}
+\subfile{abschnitte/08-anhang}
+
+
+\clearpage
+
 
 %Literaturverzeichnis
 
 \bibliography{Literatur}
 \addcontentsline{toc}{chapter}{Literaturverzeichnis}
 
-
-%Quellenverzeichnis
-
-\chapter*{Quellenverzeichnis}
-\markboth{Quellenverzeichnis}{}
-\addcontentsline{toc}{chapter}{Quellenverzeichnis}
 
 \end{document}

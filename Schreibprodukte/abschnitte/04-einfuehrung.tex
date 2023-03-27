@@ -29,7 +29,7 @@ Nachweislich erspart der Levelgraph des Dinic-Algorithmus insgesamt eine Menge A
 Jedoch ist es eine Sache rechnerisch im allgemeinen Fall eine kurze Laufzeit zu besitzen, aber am Ende ist das Ziel aller Algorithmen auf bestimmte Problemstellungen angewendet zu werden, bei denen jeweils nur bestimmte Arten von Instanzen vorkommen.
 Daher muss zusätzlich zur theoretischen Analyse der allgemeinen Laufzeit auch verglichen werden, ob sich der erhöhte Rechenaufwand in bestimmten Anwendungen tatsächlich lohnt.
 
-\subsubsection*{Historie des Max-Flow-Problems}
+\subsubsection*{Entstehung und Verbreitung des Dinic-Algorithmus}
 \label{subsec:historie}
 
 Bereits im Jahr 1962 veröffentlichten Ford und Fulkerson den Ansatz mit augmentierenden Pfaden und lieferten insbesondere Beweise für dessen Korrektheit, mithilfe des Max-Flow-Min-Cut-Theorems\footnote{\cite{Ford.1962}}.
@@ -48,7 +48,7 @@ Erst 1974 wurden die Veröffentlichungen von Yefim Dinitz, sowie von Alexander K
 
 \subsubsection*{Der Plan}
 
-So komme ich zu meinem Vorhaben für diese Arbeit:
+\TODO{} (No ich!) So komme ich zu meinem Vorhaben für diese Arbeit:
 In einem großen ersten Teil soll der Dinic-Algorithmus von allen Seiten durchleuchtet werden, zunächst in der originalen Version von Yefim Dinitz und schließlich in der Version von Shimon Even und Alon Itai, die Weltberühmtheit erlangte.
 Beginnend mit der Beschreibung der Umsetzung, werden Residualgraph und das Erstellen und "'Zurechtschneiden"' des Levelgraphens erklärt, sowie das Finden von blockierenden Flüssen in einem Zusammenspiel von Breiten- und Tiefensuche.
 Daraufhin muss noch der Beweis über die Korrektheit des Algorithmus erfolgen, wobei die grobe Idee des Satzes von Ford-Fulkerson aufgegriffen wird.
@@ -57,7 +57,7 @@ Es folgt ein Beweis der Laufzeit, indem die zwei Schleifenebenen des Algorithmus
 Dann wird der Fokus auf die Implementierung und deren Auswirkungen auf Laufzeit gerichtet, insbesondere soll dabei klar werden, welche Teile des Algorithmus zwar für einen schönen theoretischen Beweis sorgen, aber in der Praxis nicht weggelassen werden können.
 Zuletzt kommen dann noch Überlegungen über die möglichen Schwachstellen des Algorithmus, die schließlich überleiten zur Rechenstudie, in welche die herausgearbeiteten Schwachstellen untersucht werden sollen.
 
-In der Rechenstudie wird also der Algorithmus von Dinitz mit anderen Algorithmen verglichen, mindestens mit einer selbstgeschriebenen Implementierung des Edmonds-Karp-Algorithmus, sowie einer möglichst simplen Umsetzung der Ford-Fulkerson-Methode. Um vollständig nachvollziehen zu können, wie, wann und warum ein Algorithmus schneller ist als ein anderer, wird die Rechenstudie jeweils an einer statistisch relevanten Anzahl an Graphen einer gewissen Kategorie durchgeführt. Dabei sind die verschiedenen Kategorien auf drei verschiedene Anwendungsfälle zugeschnitten: (quasi-)bipartites Matching, Bilderkennung und Chip-Design. Dabei soll die Performance insbesondere über bei steigender Graphgröße verglichen werden. Mithilfe der großen Zahl an Durchführungen soll dann für die verschiedene Graph-Kategorien entschieden werden, wie groß der Nutzen ist und ob es sich in den Fällen lohnt.
+In der Rechenstudie wird also der Algorithmus von Dinitz mit anderen Algorithmen verglichen, mindestens mit einer selbstgeschriebenen Implementierung des Edmonds-Karp-Algorithmus, sowie einer möglichst simplen Umsetzung der Ford-Fulkerson-Methode. Um vollständig nachvollziehen zu können, wie, wann und warum ein Algorithmus schneller ist als ein anderer, wird die Rechenstudie jeweils an einer statistisch relevanten Anzahl an Graphen einer gewissen Kategorie durchgeführt. Dabei sind die verschiedenen Kategorien auf drei verschiedene Anwendungsfälle zugeschnitten: Terminplanung, Bilderkennung und Flow-Balanced-Bipartition. Dabei soll die Performance insbesondere über bei steigender Graphgröße verglichen werden. Mithilfe der großen Zahl an Durchführungen soll dann für die verschiedene Graph-Kategorien entschieden werden, wie groß der Nutzen ist und ob es sich in den Fällen lohnt.
 
 
 \end{document}
