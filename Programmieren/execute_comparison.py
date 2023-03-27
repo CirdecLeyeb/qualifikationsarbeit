@@ -86,32 +86,32 @@ def yield_comparison_fbb(alg_names,
                 yield (False, "start counting", {"current_alg":alg_name})
                 correct = False
                 while not correct:
-                    try:
+                    #try:
                         start = time.time()
                         correct, operations_count = fbb.counting(count_alg, G, s, t)
                         time_passed = time.time() - start
                         if not correct:
                             yield (False, "restart bc overshot", {})
-                    except Exception as e: 
-                        print(e)
-                        correct = False
-                        time.sleep(1)
-                        yield (False, "Error occured", {})
+                    #except Exception as e: 
+                        #print(e)
+                        #correct = False
+                        #time.sleep(1)
+                        #yield (False, "Error occured", {})
                 operations_count["count_time"] = time_passed
                 yield (False, "resetting Graph", {})
                 impl.reset_Graph(G)
                 yield (False, "calculating time", {})
                 correct = False
                 while not correct:
-                    try:
+                    #try:
                         correct, time_passed = fbb.calculating(simple_alg, G, s, t)
                         if not correct:
                             yield (False, "restart bc overshot", {})
-                    except Exception as e: 
-                        print(e)
-                        correct = False
+                    #except Exception as e: 
+                        #print(e)
+                        #correct = False
                         time.sleep(1)
-                        yield (False, "Error occured", {})
+                        #yield (False, "Error occured", {})
                 operations_count["time"] = time_passed
                 yield (False, "algorithm completed", {})
                 impl.reset_Graph(G)
@@ -154,7 +154,7 @@ def processing_fbb_comparison(alg_names,
         else:
             update_progress(data, out[1], **out[2])
             
-def update_progress(data, message, **changed_data):
+def update_progress(data, message, clear_method = cls, **changed_data):
     for key in changed_data:
         data[key] = changed_data[key]
     if message == "Start":
@@ -201,8 +201,8 @@ def update_progress(data, message, **changed_data):
             text = data["text"]
             data["current_i"] += 1
             text[:2] = [first_bar(data, 40), second_bar(data, 40)]
-    cls()
     data["text"] = text
+    clear_method()
     print(data["starttext"] + "\n".join(text))
     
 def first_bar(data, bar_length):

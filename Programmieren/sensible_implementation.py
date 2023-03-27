@@ -287,6 +287,12 @@ def residual_graph_to_flow(G, s, t):
     for v in G[s]:
         flow_sum += G[s][v]["f"]
     return flow_sum
+    
+def calc_flow(G, s, t):
+    flow_sum = 0
+    for v in G[s]:
+        flow_sum += G[s][v]["f"] -  G[v][s]["f"]
+    return flow_sum
 
 def get_topo_order(G, s, t):
     topo_order = []

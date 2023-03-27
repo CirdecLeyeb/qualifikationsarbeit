@@ -249,7 +249,64 @@ def plot_compare_ops(alg_names,
 def plot_saved_comparison(alg_names, 
                           num_range = [], 
                           graph_type = "complicated_scheduling_network",
-                          plot_over = "node"):
+                          lowest_date = 0):
+    folder = f"data/results/{graph_type}"
+    files = os.listdir(folder)
+    data = defaultdict(lambda : defaultdict(lambda : list()))
+    
+    if not num_range:
+        lowest_val = 0
+        highest_val = np.inf
+    elif len(num_range) == 1:
+        lowest_val = num_range[0]
+        highest_val = np.inf
+    else:
+        lowest_val, highest_val = num_range
+    if not type(lowest_date) is int:
+        lowest_date = time.mktime(lowest_date.timetuple())
+    
+    for alg in alg_names:
+        for relevant_file in [s for s in files if s.startswith(alg)]:
+            with open(folder + "/" + relevant_file) as file:
+                lines = file.read().split("\n")
+                for line in lines:
+                    keyw = relevant_file[len(alg)+1:-4]
+                    if not line:
+                        continue
+                    n, e, val, date, test = eval(line)
+                    data["Edges"][alg].append((n, e))
+                    if lowest_val < n and n < highest_val and lowest_date < date:
+                        if keyw == "phases_iterations":
+                            keyw = "phases"
+                            data[keyw][alg].append((n, val[0]))
+                            keyw = "iterations"
+                            val = val[1]
+                        data[keyw][alg].append((n, val))
+    
+    pt.figure(figsize=(17,9))
+    index = 1
+    for keyw in data:
+        pt.subplot(2,4,index)
+        for alg_name in alg_names:
+            data[keyw][alg_name].sort()
+            x_data = [x for x,y in data[keyw][alg_name]]
+            y_data = [y for x,y in data[keyw][alg_name]]
+            pt.loglog(x_data, y_data, "x:")
+        #pt.xticks(x, operations)
+        if index == 1:
+            pt.legend(alg_names)
+        pt.xlabel(keyw)
+        index += 1
+    pt.legend(alg_names)
+    pt.show()
+
+        
+        
+        
+def plot_saved_comparison_smart(alg_names, 
+                          num_range = [], 
+                          graph_type = "complicated_scheduling_network",
+                          plot_over = "V*E"):
     folder = f"data/results/{graph_type}"
     files = os.listdir(folder)
     data = defaultdict(lambda : defaultdict(lambda : list()))
@@ -271,11 +328,10 @@ def plot_saved_comparison(alg_names,
                 for line in lines:
                     if not line:
                         continue
-                    n, e, val, date, test = eval(line)
-                    if plot_over == "node" and lowest_val < n and n < highest_val:
-                        data[keyw][alg].append((n, val))
-                    if plot_over == "edge" and lowest_val < e and e < highest_val:
-                        data[keyw][alg].append((e, val))
+                    V, E, val, date, test = eval(line)
+                    data_point = eval(plot_over)
+                    if lowest_val < V and V < highest_val:
+                        data[keyw][alg].append((data_point, val))
 
     for keyw in data:
         for alg_name in alg_names:

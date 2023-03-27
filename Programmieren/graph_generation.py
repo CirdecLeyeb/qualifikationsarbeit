@@ -157,6 +157,48 @@ def simplest_scheduling_network (modules = ["uni", 5], time_slots = 3, locations
     G.graph["bipartite_layout"] = True
     G.graph["fixed_start"] = ("s", "t")
     return G
+
+###############################################################################################################
+###############################################################################################################
+###############################################################################################################
+
+def worst_case_graph(num_nodes):
+    num_edges = int(num_nodes**1.5)
+    l = int(num_nodes/120)
+    m = int(num_nodes/8)
+    n = int(2*num_edges/num_nodes)
+    return worst_case_graph_help(l,m,n)
+
+def worst_case_graph_help(l,m,n):
+    K = (l+1)*m*n
+    G = nx.DiGraph()
+    def make_h_einheit(i, extra_str, start, end):
+        nx.add_path(G, [start, *[f"{extra_str}{i}-long-{index}" for index in range(11)], end], weight=K)
+        nx.add_path(G, [start, *[f"{extra_str}{i}-short-{index}" for index in range(2)], end], weight=i*m*n)
+
+    l_oben = ["s", *[f"v_l_oben{index}" for index in range(1,l)], "p"]
+    l_unten = ["s", *[f"v_l_unten{index}" for index in range(1,l)], "q'"]
+    r_oben = ["t", *[f"v_t_oben{index}" for index in range(1,l)], "p'"]
+    r_unten = ["t", *[f"v_t_unten{index}" for index in range(1,l)], "q"]
+    for i in range(1,l+1):
+        make_h_einheit(i, "l_oben", l_oben[i-1], l_oben[i])
+        make_h_einheit(i, "l_unten", l_unten[i-1], l_unten[i])
+        make_h_einheit(i, "r_oben", r_oben[i], r_oben[i-1])
+        make_h_einheit(i, "r_unten", r_unten[i], r_unten[i-1])
+
+    for index in range(m):
+        G.add_edge("p", f"S_1-{index}", weight = K)
+        G.add_edge(f"S_2-{index}", "q", weight = K)
+
+    middle_element = nx.bipartite.havel_hakimi_graph([n]*m, [n]*m, create_using=nx.Graph())
+    for u, v in middle_element.edges:
+        G.add_edge(f"S_1-{u}", f"S_2-{v-m}", weight = 1)
+
+    nx.add_path(G, ["p", *[f"side_p-{index}" for index in range(3)], "p'"], weight=K)
+    nx.add_path(G, ["q'", *[f"side_q-{index}" for index in range(3)], "q"], weight=K)
+    G.graph["fixed_start"] = ("s", "t")
+    return G
+
 ###############################################################################################################
 ###############################################################################################################
 ###############################################################################################################
@@ -182,7 +224,7 @@ def get_all_time_slots(weekdays = 5, distribution = 3):
     all_week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     if type(weekdays) is int:
         weekdays = all_week[:weekdays]
-    all_time_slots = ["8:30", "10:30", "12:30", "14:30", "16:30", "18:30"]
+    all_time_slots = ["8:30", "10:30", "12:30", "14:30", "16:30", "18:30", "20:30"]
     if type(distribution) is int:
         time_slots = all_time_slots[:distribution]
         weekday_to_slots = {weekday : [weekday + "_" + t for t in time_slots] for weekday in weekdays}
@@ -197,6 +239,8 @@ def get_locations(n):
     with open('data/hoersaele.csv', 'r') as read_obj:
         csv_reader = csv.reader(read_obj)
         all_rooms = list(csv_reader)
+    while len(all_rooms) < n:
+        all_rooms = all_rooms + [[s+"__", b, c] for s,b,c in all_rooms]
     all_rooms = rd.sample(all_rooms, n)
     if ['Großer Hörsaal AM','1045','1'] not in all_rooms:
         all_rooms.pop()
@@ -452,7 +496,7 @@ def graph_from_image(n = None, file_name = None, image = None, marking = "full_a
     if not file_name:
         file_name = get_random_image(image_type = "DRONE", n = n)
     if not image:
-        image = img.imread(file_name)
+        image = 255*img.imread(file_name)
     
     num_bins = 30
     neighborhood = 1.5
@@ -517,6 +561,9 @@ def get_random_circuit(n = None, eps = 0.2, specific = None):
     folder = "data\\circuits\\"
     all_circuits = [s for s in os.listdir(folder) if s.endswith(".bench")]
     if specific:
+        if len(specific) > 20:
+            with open(specific, "r") as file:
+                return file.read().split("\n"), specific
         with open(folder + specific, "r") as file:
             return file.read().split("\n"), folder + specific
     with open("data\\circuits\\size_overview.txt", "r") as file:
@@ -546,24 +593,29 @@ def graph_from_circuit(n = None, specific = None):
     for line in lines:
         if not line.startswith("#") and len(line) > 0:
             if line.startswith("INPUT"):
-                node = line.split("(")[-1][:-1]
+                node = line.split("(")[-1][:-1].replace(" ", "")
                 inputs.add(node)
+                G.add_edge(node + "_n1", node + "_n2", weight = 1)
+                G.add_edge("INPUT", node + "_n1", weight = K, op_type = "in")
+                G.add_edge(node + "_n2", "INPUT", weight = K, op_type = "in")
             elif line.startswith("OUTPUT"):
-                node = line.split("(")[-1][:-1]
+                node = line.split("(")[-1][:-1].replace(" ", "")
                 outputs.add(node)
             else:
                 out_node = line.split(" ")[0]
                 op = line.split(" ")[2].split("(")[0]
                 ops_count[op] += 1
                 in_outputs = [*line.split("(")[-1][:-1].split(", "), out_node]
-                component = f"{op}{len(in_outputs)-1}_{ops_count[op]}"
+                component = f"{op}{len(in_outputs)-1}_{ops_count[op]}".replace(" ", "")
                 G.add_node(component, is_gate = True, node_type = "gate")
                 for node in in_outputs:
+                    node = node.replace(" ", "")
                     if not(node in inputs or node in outputs):
                         G.add_node(node + "_n1", node_type = "net")
-                    G.add_edge(node + "_n1", node + "_n2", weight = 1, op_type = op)
-                    G.add_edge(component, node + "_n1", weight = K, op_type = op)
-                    G.add_edge(node + "_n2", component, weight = K, op_type = op)
+                    if not node in outputs:
+                        G.add_edge(node + "_n1", node + "_n2", weight = 1)
+                        G.add_edge(component, node + "_n1", weight = K, op_type = op)
+                        G.add_edge(node + "_n2", component, weight = K, op_type = op)
     G.graph["fixed_start"] = rd.sample([n for n in G if "is_gate" in G.nodes[n]], k = 2)
     G.graph["file_name"] = file_name
     return G

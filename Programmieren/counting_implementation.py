@@ -10,6 +10,7 @@ def very_slow_ford_fulkerson (G, s = "s", t = "t", count = None):
     initResidGraph(G, count)
     path = find_path_with_res_DFS(G, s, t, count)
     while path:
+        count.iteration(len(P))
         augment_along_Path_simplistic(G, path, count)
         initResidGraph(G, count)
         path = find_path_with_res_DFS(G, s, t, count)
@@ -23,6 +24,7 @@ def Edmonds_Karp (G, s = "s", t = "t", count = None):
     initResidGraph(G, count)
     P = find_path_with_res_BFS(G, s, t, count)
     while P:
+        count.iteration(len(P))
         augment_in_res_graph (G, P, count)
         P = find_path_with_res_BFS(G, s, t, count)
     return count, residual_graph_to_flow(G, s, t, count)
@@ -32,6 +34,7 @@ def dinic_nach_cherkassky_no_backtrack(G, s = "s", t = "t", count = None):
     initResidGraph(G, count)
     rank_all_dist_BFS(G, s, t, count)
     while count.op("lt", G.nodes[t]["dist"], float("inf")):   ###
+        count.phase()
         augment_with_DFS_no_backtrack(G, s, t, count)
         rank_all_dist_BFS(G, s, t, count)
     return count, residual_graph_to_flow(G, s, t, count)
@@ -42,6 +45,7 @@ def dinic(G, s = "s", t = "t", count = None):
     nodes_to_reset = count.func(set, G.nodes)                 ###
     rank_all_dist_BFS_smart(G, s, t, count, nodes_to_reset)
     while count.op("lt", G.nodes[t]["dist"], float("inf")):   ###
+        count.phase()
         augment_with_DFS(G, s, t, count)
         rank_all_dist_BFS_smart(G, s, t, count, nodes_to_reset)
     return count, residual_graph_to_flow(G, s, t, count)
@@ -51,6 +55,7 @@ def dinic_nach_cherkassky_old(G, s = "s", t = "t", count = None):
     initResidGraph(G, count)
     rank_all_dist_BFS(G, s, t, count)
     while count.op("lt", G.nodes[t]["dist"], float("inf")):   ###
+        count.phase()
         augment_with_DFS(G, s, t, count)
         rank_all_dist_BFS(G, s, t, count)
     return count, residual_graph_to_flow(G, s, t, count)
@@ -60,6 +65,7 @@ def preflow_push(G, s = "s", t = "t", count = None):
     initResidGraph(G, count)
     additional_flow = preflow_push_nach_KorteVygen(G, s, t, count)
     while count.op("gt", len(additional_flow), 0):            ###
+        count.phase()
         for (u,v) in additional_flow:
             G[u][v]["res"] = count.op("isub", G[u][v]["res"], additional_flow[(u,v)])     ###
             G[v][u]["res"] = count.op("iadd", G[v][u]["res"], additional_flow[(u,v)])                ###
@@ -165,6 +171,7 @@ def augment_with_DFS_no_backtrack(G, current, t, count, current_path = None):
             count.do(current_path, "append", (current, next_node))                      ###
             if count.op("eq", next_node, t):             ###
                 eps = count.func(min, [G[u][v]["res"] for u, v in current_path], count = len(current_path)) ###
+                count.iteration()
                 for (u,v) in current_path:
                     G[u][v]["res"] = count.op("isub", G[u][v]["res"], eps)                ###
                     G[v][u]["res"] = count.op("iadd", G[v][u]["res"], eps)                ###
@@ -199,6 +206,7 @@ def augment_with_DFS(G, current, t, count, current_path = None):
         edges = count.func(list, count.do(nx.utils, "pairwise", current_path, 
                                           count = len(current_path)), count = len(current_path))     ###
         eps = count.func(min, [G[u][v]["res"] for u, v in edges], count = len(edges))###
+        count.iteration()
         backtracked = False
         for (u,v) in edges:
             G[u][v]["res"] = count.op("isub", G[u][v]["res"], eps)                  ###
@@ -346,6 +354,16 @@ class operation_counter():
             return getattr(obj, func)()
         return getattr(obj, func)(*param, **named_param)
         
+    def iteration(self, path_len = None):
+        if path_len:
+            if not "current_path_len" in self.ops or path_len != self.ops["current_path_len"]:
+                self.ops["phases"] += 1
+                self.ops["current_path_len"] = path_len
+        self.ops["its"] += 1
+        
+    def phase(self):
+        self.ops["phases"] += 1
+        
     def func(self, funct, *param, count = 1):
         self.ops[funct] += count
         if len(param) == 0:
@@ -383,6 +401,7 @@ class operation_counter():
         sorted_outcome["Speicherzugriff"] += (self.ops['reverse'] +
                                         self.ops['pairwise'])
         sorted_outcome["Vergleich"] += self.ops['<built-in function min>']
+        sorted_outcome["phases_iterations"] = (self.ops['phases'], self.ops["its"])
         return sorted_outcome        
         
         
