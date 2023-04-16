@@ -18,22 +18,22 @@ In jeder Phase wird der Fluss solange erhöht, bis sich die Länge des kürzeste
 Die von Galil vorgeschlagene Familie von Netzwerkproblemen ist durch $\l,n,m \in \N$ parametrisiert. Die einzige Einschränkung dabei ist, dass $n < m$ gelten muss, ansonsten können die Parameter frei gewählt werden. 
 Eine Probleminstanz $(G(\l,n,m),s,t,c(\l,n,m))$ besteht dabei aus $4\l$ $H(i)$-Einheiten und einem Mittelelement $M$. In dem Beispiel ist es wichtig, dass in einigen über einige Kanten Fluss quasi uneingeschränkt erlaubt ist, jedoch ist die Kantenkapazität eine Funktion in $\R_0^+$. Daher wird $K = (\l + 1)mn$ als Kapazität für Kanten definiert, die (quasi) unbegrenzte Kapazität besitzen. Dass dies ausreicht, wird unten bei der Beschreibung der Augmentierungen deutlich.
 
-Eine $H(i)$-Einheit  verbindet zwei Knoten über zwei Pfade, wobei der eine 12 Kanten und der andere 3 Kanten lang ist. Alle Kanten besitzen (quasi) unbegrenzte Kapazität mit Ausnahme einer Kante auf der kürzeren Seite, welche die Kapazität $imn$ erhält, siehe Abbildung~\ref{fig:worst_case_Einheit}. Zum Mittelelement $M$ gehören zwei Pfade mit je 4 Kanten, von $p$ nach $p'$ und von $q'$ nach $q$. Dazu kommen zwei Mengen $S_1$ und $S_2$, mit je $m$ Knoten. $p$ wird nun mit jedem Knoten aus $S_1$ verbunden und $q$ mit jedem Knoten in $S_2$, außerdem werden zwischen $S_1$ und $S_2$ Kanten aufgespannt, sodass jeder Knoten in $S_1$ mit $n$ Knoten in $S_2$ verbunden ist. Es erhalten wieder alle Kanten quasi unbegrenzte Kapazität, außer den Kanten zwischen $S_1$ und $S_2$ genannt \emph{Bottleneck-Kanten}, deren Kapazität auf 1 beschränkt ist, siehe Abbildung~\ref{fig:worst_case_Mittelelement} mit $n = 2, m = 5$.
+Eine $H(i)$-Einheit  verbindet zwei Knoten über zwei Pfade, wobei der eine 12 Kanten und der andere 3 Kanten lang ist. Die Kanten auf dem längeren Pfad besitzen (quasi) unbegrenzte Kapazität, während der kürzere Pfad mit Kapazität $imn$ besetzt wird, siehe Abbildung~\ref{fig:worst_case_Einheit}. Zum Mittelelement $M$ gehören zwei Pfade mit je 4 Kanten, von $p$ nach $p'$ und von $q'$ nach $q$. Dazu kommen zwei Mengen $S_1$ und $S_2$, mit je $m$ Knoten. $p$ wird nun mit jedem Knoten aus $S_1$ verbunden und $q$ mit jedem Knoten in $S_2$, außerdem werden zwischen $S_1$ und $S_2$ Kanten aufgespannt, sodass jeder Knoten in $S_1$ mit $n$ Knoten in $S_2$ verbunden ist. Es erhalten wieder alle Kanten quasi unbegrenzte Kapazität, außer den Kanten zwischen $S_1$ und $S_2$ genannt \emph{Bottleneck-Kanten}, deren Kapazität auf 1 beschränkt ist, siehe Abbildung~\ref{fig:worst_case_Mittelelement} mit $n = 2, m = 5$.
 
 
 \begin{figure}[h]
 	\centering    
-    \begin{minipage}{0.45\textwidth}
+    \begin{minipage}{0.35\textwidth}
 		\centering
-		%\input{../figs/2_5_1_worst_case_Einheit}
-		\includegraphics[width=0.8\textwidth]{../figs/2_5_1_worst_case_Einheit}
-		\caption{Eine Einheit $H(i)$}
+		\input{../figs/3_1_1_worst_case_Einheit}
+		%\includegraphics[width=0.8\textwidth]{../figs/3_1_1_worst_case_Einheit}
+		\caption{Eine $H(i)$-Einheit}
 		\label{fig:worst_case_Einheit}
     \end{minipage}\hfill
-    \begin{minipage}{0.45\textwidth}
+    \begin{minipage}{0.3\textwidth}
         \centering
-		%\input{../figs/2_5_2_worst_case_Mittelelement}
-		\includegraphics[width=0.8\textwidth]{../figs/2_5_2_worst_case_Mittelelement}
+		\input{../figs/3_1_2_worst_case_Mittelelement}
+		%\includegraphics[width=0.8\textwidth]{../figs/3_1_2_worst_case_Mittelelement}
 		\caption{Das Mittelelement $M$}
 		\label{fig:worst_case_Mittelelement}
     \end{minipage}
@@ -43,8 +43,8 @@ Von $s$ führen zwei Ketten mit je $\l$ $H(i)$-Einheiten  zu $p$ und $q'$, dabei
 
 \begin{figure}[h]
 	\centering    
-	%\input{../figs/2_5_3_worst_case_ganz}
-	\includegraphics[width=0.9\textwidth]{../figs/2_5_3_worst_case_ganz}
+	%\input{../figs/3_1_3_worst_case_ganz}
+	\includegraphics[width=0.9\textwidth]{../figs/3_1_3_worst_case_ganz}
 	\caption{Die Gesamtheit des Graphen $G(\l,n,m)$}
 	\label{fig:worst_case_ganz}
 \end{figure}
@@ -70,7 +70,7 @@ Das bedeutet für den Graphen $G(\l,n,m)$:
 
 Galil zeigt per Induktion, dass bei der Berechnung des maximalen Flusses über blockierende Flüsse genau $2\l + 2$ Phasen durchlaufen werden. Außerdem wird der Fluss in jeder Phase über genau $mn$ Pfade mit einer Länge zwischen $6\l+3$ und $24\l+11$. Das liegt daran, dass sich zwei (einfache) Levelgraphen $L_a(j)$ und $L_b(j)$ für $j = 0 \dots \l$ abwechseln. 
 
-Vor dem $j$-ten Schritt gilt val$(f) = 2jmn$, dabei führt füllt der Fluss in allen $H(i)$-Einheiten mit $i \geq j$ den kürzeren, kapazitätsbeschränkten Pfad komplett aus. In den anderen $H(i)$-Einheiten sind die kürzeren Pfade jeweils voll ausgelastet und der Rest des Flusses wird über den längeren Weg geführt. Außerdem führt der gesamte Fluss im Mittelelement über die Pfade außen und die Kanten im Inneren sind komplett frei. Damit führen in $L_a(j)$ alle kürzesten $s$-$t$-Pfade von $s$ über die primären Ketten und das Innere des Mittelelements nach $t$, siehe Abbildung\ref{fig:worst_case_levelgraph_b}. 
+Vor dem $j$-ten Schritt gilt val$(f) = 2jmn$, dabei führt füllt der Fluss in allen $H(i)$-Einheiten mit $i \geq j$ den kürzeren, kapazitätsbeschränkten Pfad komplett aus \footnote{Es wird mit dem "'nullten"' Schritt $j = 0$ begonnen, da auf diese Weise die Indexbezeichnung übersichtlicher ist}. In den anderen $H(i)$-Einheiten sind die kürzeren Pfade jeweils voll ausgelastet und der Rest des Flusses wird über den längeren Weg geführt. Außerdem führt der gesamte Fluss im Mittelelement über die Pfade außen und die Kanten im Inneren sind komplett frei. Damit führen in $L_a(j)$ alle kürzesten $s$-$t$-Pfade von $s$ über die primären Ketten und das Innere des Mittelelements nach $t$, siehe Abbildung\ref{fig:worst_case_levelgraph_b}. 
 
 \begin{figure}[h]
 	\centering    
@@ -90,25 +90,25 @@ Nach Augmentierung des Flusses um $imn$, ist jeweils der kürzere Pfad der beide
 	\label{fig:worst_case_levelgraph_b}
 \end{figure}
 
-Der Rechenaufwand des Dinic-Algorithmus setzt sich nun folgendermaßen zusammen: In jeder der $2\l + 2 \in \Omega(|V|)$ Phasen wird der Levelgraph erstellt und es wird augmentiert. Da entlang von $mn \in \Omega(|E|)$ verschiedenen Pfaden augmentiert wird, jeweils mit einer Länge in $\Omega(\l) = \Omega(|V|)$, liegt der Aufwand für die Augmentierungen pro Phase in $\Omega(|V||E|)$. Der Aufwand der Levelgrapherstellung ist dagegen vernachlässigbar. Insgesamt erhält man einen Gesamtaufwand von $\Omega(|V|^2|E|)$.
+Der Rechenaufwand des Dinic-Algorithmus setzt sich nun folgendermaßen zusammen: In jeder der $2\l + 2 \in \Omega(|V|)$ Phasen wird der Levelgraph erstellt und es wird augmentiert. Da entlang von $mn \in \Omega(|E|)$ verschiedenen Pfaden augmentiert wird, jeweils mit einer Länge in $\Omega(\l) = \Omega(|V|)$, liegt der Aufwand für alle Augmentierungen pro Phase in $\Omega(|V||E|)$. Der Aufwand der Levelgrapherstellung ist dagegen vernachlässigbar. Insgesamt erhält man einen Gesamtaufwand von $\Omega(|V|^2|E|)$.
 
-Im Unterschied dazu benötigt jede Augmentierung entlang eines Pfades mithilfe des Edmonds-Karp-Algorithmus eine Breitensuche, welche notwendigerweise alle Kanten der Levelgraphen $L_a(j)$ bzw. $L_b(j)$ durchlaufen muss, mit Ausnahme der Bottleneck-Kanten, die in der jeweiligen Phase bereits saturiert wurden. In jeder Phase ergibt sich damit ein Aufwand in $\Omega(mn)$ für jede der $mn$ Augmentierungen. An der Anzahl der Phase ändert sich natürlich nichts und es ergibt sich ein Gesamtaufwand von $\Omega(|V||E|^2)$.
+Im Unterschied dazu benötigt jede Augmentierung entlang eines Pfades mithilfe des Edmonds-Karp-Algorithmus eine Breitensuche, welche notwendigerweise alle Kanten der Levelgraphen $L_a(j)$ bzw. $L_b(j)$ durchlaufen muss, mit Ausnahme der Bottleneck-Kanten, die in der jeweiligen Phase bereits saturiert wurden. In jeder Phase ergibt sich damit ein Aufwand in $\Omega(mn) = \Omega(|E|)$ für jede der $mn$ Augmentierungen. An der Anzahl der Phase ändert sich natürlich nichts und es ergibt sich ein Gesamtaufwand von $\Omega(|V||E|^2)$.
 
 Beim Preflow-Push-Algorithmus von Karzanov reduziert sich der Aufwand pro Phase auf $\Omega(V^2)$. 
 Das liegt daran, dass über die inneren Knoten des Mittelelements, jeweils immer $n$ Einheiten gleichzeitig "'gepushed"' werden können, wie es im Algorithmus genannt wird. 
 Daher werden nur $m \in \Omega(|V|)$ Iterationen benötigt, die jeweils einen Aufwand von $m$ Schritten erfordern. 
 So ergibt sich der Aufwand in $\Omega(m^2) = \Omega(|V|^2)$ pro Phase und ein Gesamtaufwand in $\Omega(|V|^3)$.
 
-\begin{itemize}
-	\item Feststellen, dass die zeitliche Beschränkung vor allem durch das Augmentieren entlang von Pfaden bedingt wird.
-	\item Vorteil von DA über EK: Je mehr Augmentierungen der gleichen Länge umso besser
-	\item Vorteil von KA über DA: Je mehr Augmentierungspfade desto besser
-\end{itemize}
+Es wird festgestellt, dass der Vorteil von Karzanovs Algorithmus über dem Dinic-Algorithmus darin besteht, dass die Anzahl der Augmentierungen nicht durch die Anzahl der augmentierenden Pfade gegeben ist.
+Das suggeriert, dass Karzanovs Algorithmus besonders dann einen großen Vorteil über den Dinic-Algorithmus hat, wenn die Anzahl der Knoten signifikant kleiner ist als die Anzahl der augmentierenden Pfade.
+Dagegen besteht der Vorteil des Dinic-Algorithmus über dem Edmonds-Karp-Algorithmus darin, dass der Aufwand für jede einzelne Augmentierung von der Länge des Levelgraphens abhängig ist, statt der Anzahl Knoten, die im Levelgraphen enthalten sind.
+Es wird daher davon ausgegangen, dass der Dinic-Algorithmus in den Fällen signifikant besser ist als der Edmonds-Karp-Algorithmus, bei denen viele Augmentierungen auf dem gleichen Levelgraphen durchgeführt werden.
+Bislang sind das jedoch nur Vermutungen, die anhand einer theoretischen Betrachtung aufgestellt wurden, es stellt sich jedoch die Frage nach der Allgemeinheit und Anwendbarkeit dieser Hypothesen.
 
 \section{Beschreibung des Vorgehens}
 \label{sec:beschreibung_rechenstudie}
 
-Mit der Rechenstudie soll untersucht werden, wie stark sich die oben genannten entscheidenden Punkte der worst-case-Fälle in verschiedenen vereinfachten Anwendungsbeispielen ins Gewicht fallen. 
+Mit der Rechenstudie soll untersucht werden, wie stark sich die oben identifizierten Faktoren des Worst-Case-Szenarios in verschiedenen, vereinfachten Anwendungsbeispielen ins Gewicht fallen. 
 Insbesondere geht es darum zu entscheiden, wie die Effektivität der Algorithmen durch die Topologie eines Netzwerks beeinflusst wird.
 
 Dabei werden die beiden oben näher beschriebenen blocking-flow-Algorithmen mit dem Algorithmus von Dinits verglichen. 
@@ -125,13 +125,27 @@ Neben dem in Abschnitt~\ref{sec:worst-case} beschriebenen Worst-Case-Szenario, w
 \subsection*{Scheduling networks}
 \label{subsec:scheduling_networks}
 
-Der Sinn des scheduling networks ist, wie der Name bereits verrät, die Berechnung einer Terminplanung. 
+Das Ziel des scheduling networks ist, wie der Name bereits verrät, die Berechnung einer Terminplanung. 
 Es sollen dabei Veranstaltungen auf Räume und Zeitslots überlappungsfrei verteilt werden. 
 Konkret soll hierbei in einer sehr stark vereinfachten Version die Hörsaalbelegung für Vorlesungen der RWTH nachgespielt werden.
 Auf der einen Seite steht eine lange Liste von Vorlesungen, die jeweils mit einer bestimmten Anzahl Semesterwochenstunden, einer voraussichtlichen Anzahl an Teilnehmern versehen sind und einer Variable $b_{\text{sonders.}}$, die festhält, ob für die Vorlesungen Sonderwünsche bestehen.
 Auf der anderen Seite werden Hörsäle mit einer Maximalkapazität aufgelistet, sowie ebenfalls einem $b_{\text{sonders.}}$, mit dem festgehalten wird, ob in dem Hörsaal Sonderwünsche erfüllt werden können.
+
 Der Einfachheit halber wurde in dem Modell angenommen, dass alle möglichen Sonderwünsche, wie z.B. Aufbauten für Experimente oder Kreidetafeln, von einem bestimmten Hörsaal entweder alle erfüllt werden können oder gar nicht.
 Ebenfalls um die Komplexität im Griff zu behalten, werden im Modell die Termine nur auf feste überlappungsfreie Zeitslots verteilt, von denen es je nach Anzahl der Module zwischen 3 und 8 an jedem von 5 Wochentagen gibt.
+Die Parameter, unter denen diese Eigenschaften teil-randomisiert erstellt werden, sind in den angehängten Programmdateien näher beschrieben.
+
+Um einen Graphen mit etwa $n$ Knoten zu erstellen wurden $\frac{n}{6,5}$ Vorlesungen aus einer Liste von Modulen zufällig ausgesucht und etwa $\frac{n}{70}$ Hörsäle.
+Diese Werte sind dabei durch Herumexperimentieren gefunden worden und sollen gleichzeitig sicherstellen, dass es immer eine Lösung gibt, bei der alle Vorlesungen eingeteilt sind, diese aber nicht zu einfach zu finden ist\footnote{Letzteres ist jedoch zugegbenermaßen schwer zu quantifizieren}.
+Zur Übersichtlichkeit werden alle Vorlesungen und Übungen unter $M = (m_i)_{i \in \mathcal{I}}$, die Wochentage unter $H = (h_j)_{j \in \mathcal{J}}$, die Uhrzeiten der Zeitslots unter $Z = (z_k)_{k \in \mathcal{K}}$ und die Hörsäle unter $H = (H_\l)_{\l \in \mathcal{L}}$ zusammengefasst.
+
+Der Graph wird gemäß der nachfolgenden Regeln erstellt. Eine Ansicht, wie der Graph am Ende etwa aussieht, ist in Abbildung~\ref{fig:scheduling_network} gegeben.
+\begin{itemize}
+	\item Von dem Knoten $s$ führt für jedes Modul eine Kante zu einem Knoten $m_i$. Diese Kante besitzt als Kapazität die Anzahl an Termine, die für das Modul festgelegt werden sollen
+	\item Von jedem Knoten $m_i$ führt für jeden Wochentag $w_j$ eine Kante mit Kapazität 1 zu einem Knoten $(m_i | w_j)$
+	\item Falls das Modul $m_i$ im Hörsaal $h_\l$ stattfinden kann (bezüglich Teilnehmerzahl und Sonderwünsche), führt für jeden Wochentag $w_j$ und jeden Zeitslot $z_k$ eine Kante mit Kapazität 1 von $(m_i | w_j)$ zu $(w_j | z_k | h_\l)$
+	\item Von jedem Knoten $(w_j | z_k | h_\l)$ führt eine Kante mit Kapazität 1 zu $t$
+\end{itemize}
 
 \begin{figure}[h]
 	\centering    
@@ -141,113 +155,102 @@ Ebenfalls um die Komplexität im Griff zu behalten, werden im Modell die Termine
 	\label{fig:scheduling_network}
 \end{figure}
 
-Für eine Vorlesung werden abhängig von der SWS-Anzahl zwischen 1 und 4 Termine pro Woche vergeben.
-Unabhängig davon existiert zusätzlich mit einer 70\%-igen Wahrscheinlichkeit eine Globalübung zur Vorlesung mit der gleichen Teilnehmerzahl und Sonderwunsch-Bedingung. Diese wird unabhängig von der Vorlesung als eigenes Modul betrachtet
-Sollte für ein Modul keine Teilnehmerzahl gegeben, was etwa auf etwa 10\% der Daten zutrifft, wird diese zufällig zwischen 0 und 1045 gewählt, wobei die Zufallsverteilung etwa der Verteilung der Teilnehmerzahlen unter den anderen Vorlesungen entspricht.
-Die Wahrscheinlichkeit für einen Sonderwunsch bei einer Vorlesung liegt bei 20\%.
-Dagegen kann etwa die Hälfte der Hörsäle einen Sonderwunsch erfüllen.
+In dem beschriebenen Graphen kann nun aus einem ganzzahligen Fluss eine Festlegung von Terminen für Module abgelesen werden. 
+Wenn an einem Modulknoten $m_i$ Fluss gegeben ist, dann wird das so interpretiert, dass das Modul an dem Zeitpunkt und in dem Hörsaal (bzw. den Zeitpunkten und den Hörsälen) stattfinden soll, wo der von $m_i$ ausgehende Fluss ankommt.
+Dass dies auch eine sinnvolle Interpretation darstellt, wird in einem kurzen Lemma festgehalten.
 
-Um einen Graphen mit etwa $n$ Knoten zu erstellen wurden $\frac{n}{6,5}$ Vorlesungen zufällig ausgesucht und etwa $\frac{n}{70}$ Hörsäle. Diese Werte sind dabei durch Herumexperimentieren gefunden worden und sollen gleichzeitig sicherstellen, dass es immer eine Lösung gibt, bei der alle Vorlesungen eingeteilt sind, diese aber nicht in einem Durchlauf zu finden ist.
-
-Der Graph wird nun auf folgende Weise erstellt. Für die Übersichtlichkeit werden alle Vorlesungen und Übungen unter $M = (m_i)_{i \in \mathcal{I}}$, die Wochentage unter $H = (h_j)_{j \in \mathcal{J}}$, die Uhrzeiten der Zeitslots unter $Z = (z_k)_{k \in \mathcal{K}}$ und die Hörsäle unter $H = (H_\l)_{\l \in \mathcal{L}}$ zusammengefasst. 
-\begin{itemize}
-	\item Von dem Knoten $s$ führt für jedes Modul eine Kante zu einem Knoten $m_i$. Diese Kante besitzt als Kapazität die Anzahl an Termine, die für das Modul festgelegt werden sollen
-	\item Von jedem Knoten $m_i$ führt für jeden Wochentag $w_j$ eine Kante mit Kapazität 1 zu einem Knoten $(m_i | w_j)$
-	\item Falls das Modul $m_i$ im Hörsaal $h_\l$ stattfinden kann (bezüglich Teilnehmerzahl und Sonderwünsche), führt für jeden Wochentag $w_j$ und jeden Zeitslot $z_k$ eine Kante mit Kapazität 1 von $(m_i | w_j)$ zu $(w_j | z_k | h_\l)$
-	\item Von jedem Knoten $(w_j | z_k | h_\l)$ führt eine Kante mit Kapazität 1 zu $t$
-\end{itemize}
-
-In dem beschriebenen Graphen kann man nun aus einem ganzzahligen Fluss eine Festlegung von Terminen für Module lesen. 
-Betrachte dazu ein Modul $m_i$. . Dann ist das Modul für den Zeitslot in dem Hörsaal bzw. die Zeitslots und Hörsäle vorgesehen, bei dem von $m_i$ ausgehender Fluss ankommt.
-
-\begin{satz}
+\begin{lemma}
 Ein zulässiger (ganzzahliger) Fluss im oben beschriebenen Graphen entspricht einer Festlegung von Terminen für Module in Hörsäle, sodass es keine Überschneidung von zwei Modulen gibt und zwei Termine derselben Vorlesung nicht am gleichen Wochentag stattfinden.
-\end{satz}
+\end{lemma}
 
 \begin{proof}
-Dadurch, dass ein ganzzahliger Fluss gefordert wird und von jedem Zeitslot/Hörsaal-Knoten $(w_j | z_k | h_\l)$ nur eine Kante ausgeht (zu $t$), die Kapazität 1 besitzt, kann an keinem dieser Knoten mehr als eine Flusseinheit einfließen. Das bedeutet im Kontext, dass es keine zwei Module geben kann, die für den gleichen Zeitslot im gliechen Hösaal geplant werden können.
+Dadurch, dass ein ganzzahliger Fluss gefordert wird und von jedem Zeitslot/Hörsaal-Knoten $(w_j | z_k | h_\l)$ nur eine Kante ausgeht (zu $t$), die Kapazität 1 besitzt, kann an keinem dieser Knoten mehr als eine Flusseinheit einfließen. 
+Das bedeutet im Kontext, dass es keine zwei Module geben kann, die für den gleichen Zeitslot im gleichen Hörsaal geplant werden können.
 
-Analog gibt es für jeden Wochentag-Modulsknoten $(m_i | w_j)$ nur eine eingehende Kante, die über Kapazität 1 verfügt. Damit ist sichergestellt, dass im nächsten Schritt für festes $j$ unter allen $(w_j | z_k | h_\l)$ nur maximal eine Einheit von einem bestimmten Modul ankommt. Im Kontext bedeutet es also, dass jedes Modul an jedem Wochentag höchstens 1 Termin erhält.
+Analog dazu gibt es für jeden Wochentag-Modulsknoten $(m_i | w_j)$ nur eine eingehende Kante, die über Kapazität 1 verfügt. Damit ist sichergestellt, dass im nächsten Schritt für festes $j$ unter allen $(w_j | z_k | h_\l)$ nur maximal eine Einheit von einem bestimmten Modul ankommt. Im Kontext bedeutet es also, dass jedes Modul an jedem Wochentag höchstens 1 Termin erhält.
 \end{proof}
 
-Ein maximaler Fluss entspricht hierbei einer Terminbelegung, bei der so viele Termine wie nur möglich verteilt werden, denn da ein vergebener Termin den Wert des Fluss genau um 1 hebt, kann es in diesem Fall keine Konstellation geben, bei der mehr Termine vergeben werden.
+Es folgt daraus, dass ein maximaler Fluss genau einer Terminbelegung entspricht, bei der die Anzahl Termine maximal ist, denn da ein vergebener Termin den Wert des Fluss genau um 1 hebt, kann es in diesem Fall keine Konstellation geben, bei der mehr Termine vergeben werden.
 
-Dieses Modell stellt natürlich nur eine sehr krude Form der Terminplanung dar. Es gibt zahlreiche Punkte, wie man das Modell realistischer machen könnte:
-\begin{itemize}
-	\item In einem ersten Schritt müssten die Sonderwünsche genauer spezifiert werden, mehrere Kategorien sind denkbar, wie z.B. Barrierefreiheit und Ausstattung.
-	\item Es lassen sich hier ohne große Aufwand Einschränkungen bei der Verfügbarkeit von einzelnen Räumen umsetzen, wenn bspw. ein Hörsaal zu einem bestimmten Zeitslot für externe Veranstaltungen geblockt werden soll. Dazu müssen nur die zugehörigen Zeitslot/Hörsaal-Knoten $(w_j | z_k | h_\l)$ Knoten aus dem Graphen entfernt werden.
-	\item Wichtig ist auch, dass Überschneidungen vermieden werden von Module, die oft parallel belegt werden. Dazu könnte man den Graphen um eine weitere Ebene ergänzen.
-	\item Es ist sogar denkbar für Veranstaltungen spezifische Präferenzlisten bezüglich Zeitpunkte und Räume einzuarbeiten. Wenn der Graph über Adjazenzlisten organisiert ist, werden bei üblichen Implementierungen der Breiten- und Tiefensuche die erstgenannten Kanten eines Graphens zuerst geprüft. Auch wenn es schwer ist genau nachzuprüfen, wie gut die Präferenzen im Allgemeinen erfüllt werden, gibt das immerhin schon einen Ansatz.
-\end{itemize}
+Dieses Modell stellt natürlich nur eine sehr krude Form der Terminplanung dar.
+Es gibt zahlreiche Punkte, wie man das Modell realistischer machen könnte, von denen einige auch unter den angehängten Programmdateien aufgezählt werden.
 
 \subsection*{GraphCut}
 \label{subsec:GraphCut}
 
-Bei GraphCut handelt es sich um ein 2001 von Boykov und Jolly [\TODO] vorgestelltes Verfahren zur Bildsegmentierung mithilfe von (maximalen) Netzwerkflüssen. Ein Bild wird dabei so in ein Netzwerk übersetzt, dass ein minimaler Schnitt der Segmentierung des Bildes entspricht, wobei natürlich wie zuvor in Abschnitt~\ref{sec:fruheransatze} erwähnt die Berechnung von minimalem Schnitt und maximalem Fluss äquivalent sind.
+Bei GraphCut handelt es sich um ein 2001 von Boykov und Jolly vorgestelltes Verfahren zur Bildsegmentierung mithilfe von maximalen Netzwerkflüssen~\cite{Boykov.2001}.
+Ein Bild wird dabei so in ein Netzwerk übersetzt, dass ein minimaler Schnitt der Segmentierung des Bildes entspricht.
+In diesem Netzwerk wird ein maximaler Fluss berechnet, da, wie zuvor in Abschnitt~\ref{sec:fruheransatze} erwähnt, die Berechnung eines maximalem Flusses äquivalent zur Bestimmung eines minimalen Schnitts ist.
 
-Für das Problem ist ein Bild mit Pixelwerten $(v(p))_{p \in \mathcal{P}}$ gegeben, außerdem ist über das Objekt eine rechteckige Einschränkung bekannt, wodurch $\mathcal{B}$ definiert wird, als die Menge der Pixel, die definitiv nicht im Objekt sind, sowie ein Histogramm von Pixelwerten $H_{\text{Obj}}$, wie sie im Objekt erwartet werden. Das Ergebnis ist die Menge $\mathcal{O}\subset \mathcal{P}$, in der genau die Pixel des Objekts enthalten sind. 
+Für das Problem ist ein Bild mit Pixelwerten $(v(p))_{p \in \mathcal{P}}$ gegeben, außerdem ist über das Objekt eine rechteckige Einschränkung bekannt. 
+Damit wird $\mathcal{B}$ definiert wird, als die Menge der Pixel, die definitiv nicht im Objekt sind\footnote{$\mathcal{B}$ wie \emph{Background}}.
+Außerdem ist ein Histogramm von Pixelwerten $H_{\text{Obj}}$ gegeben, wie sie im Objekt erwartet werden.
+Dabei handelt es sich in gewisser Weise um das erwartete Farbspektrum des Objekts, wobei Farbbereichen Wahrscheinlichkeiten zugewiesen werden.
+Als Ergebnis wird die Menge $\mathcal{O}\subset \mathcal{P}$ erwartet, die genau die Pixel des Objekts umfasst. 
 
-In der Methode müssen zahlreiche Parameter noch festgelegt werden.
+In dieser Methode müssen zahlreiche Parameter noch festgelegt werden.
 \begin{itemize}
-	\item $\mathcal{N}\subset \mathcal{P}\times \mathcal{P}$ ist die Menge aller Pixelpaare, die als benachbart angesehen werden sollen
-	\item $H_{\text{Bgd}}$ ist ein Histogramm über die Pixelwerte, die im Hintergrund erwartet werden, üblicherweise wird dieses zu Beginn aus $\mathcal{B}$ berechnet
-	\item $\beta$ und $\gamma$ gewichten die Relevanz von Unterschieden in benachbarten Pixeln gegenüber den Werten aus den Histogrammen 
+	\item $\mathcal{N}\subset \mathcal{P}\times \mathcal{P}$ ist die Menge aller Pixelpaare, die als benachbart angesehen werden sollen. Meist geht man für jedes Pixel von den 8 direkten Nachbarn aus, es können aber auch mehr oder weniger als "'Umgebung"' betrachtet werden. Große Umgebungen sorgen in der Regel für gleichmäßigere Ränder im Ergebnisobjekt.
+	\item $H_{\text{Bgd}}$ ist ein Histogramm über die Pixelwerte, die im Hintergrund erwartet werden, analog zu $H_{\text{Obj}}$. $H_{\text{Bgd}}$  wird üblicherweise zu Beginn aus $\mathcal{B}$ berechnet, kann aber auch anders vorgegeben sein.
+	\item $\beta$ und $\gamma$ gewichten die Relevanz von Unterschieden in benachbarten Pixeln gegenüber den Werten aus den Histogrammen.
 \end{itemize}
 
-Das Flussnetzwerk wird nach den folgenden Regeln aufgestellt:
+Das Kapazitäten im Flussnetzwerk werden nach den folgenden Regeln aufgestellt:
 \begin{align*}
 	\forall (p,q) \in \mathcal{N}: & \quad c(p,q) = c(q,p) = E(p, q) = \frac{\gamma}{dist(p,q)} \cdot \exp(- \|v(p)-v(q)\| \cdot \beta)\\
 	\forall p \in \mathcal{P}: & \quad c(Obj,p) = -\ln (H_{\text{Obj}}[v(p)])	\\
 	\forall p \in \mathcal{P}\setminus \mathcal{B}: & \quad c(p,Bgd) = - \ln\left( H_{\text{Bgd}}[v(p)]\right)	\\
 	\forall p \in \mathcal{B}: & \quad c(p,Bgd) = K
 \end{align*}
-
 Dabei stellt $\|\cdot\|$ eine geeignete Norm dar, für RGB-Werte bietet sich z.B. die 2-Norm an, und $K$ muss so groß gewählt sein, dass $K > \max_{p \in \mathcal{B}}\sum_{(p,q)} E(p, q)$. 
+
+Zusammenfassend lässt sich über das Netzwerk $(G, c, Obj, Bgd)$ sagen, dass Kanten immer zwischen zwei benachbarten Pixeln existieren, sowie von jedem Pixel zu $Obj$ und zu $Bgd$ sofern das Pixel nicht eindeutig zum Hintergrund gehört.
+Die Kapazität einer Kante von einem Pixel zu $Obj$ (bzw. $Bgd$) ist davon abhängig, wie "'wahrscheinlich"' das Pixel zum Objekt (bzw. zum Hintergrund) gehört ausgehend von dem erwarteten Farbspektrum.
+Je wahrscheinlicher ein Pixel zum Objekt (Hintergrund) gehört, umso höher die Kapazität.
+Die Kapazität von Kanten zwischen benachbarten Pixeln, wird durch die Energiefunktion $E$ bestimmt, wobei der Wert umso höher ist, je mehr sich die enthaltenen Farbwerte ähneln.
 
 \begin{figure}[h]
 	\centering    
 	%\input{../figs/3_2_2_graphcut}
 	\includegraphics[width=0.9\textwidth]{../figs/3_2_2_graphcut}
-	\caption{Konzept GraphCut}
+	\caption{Erstellung des Flussnetzwerk bei GraphCut}
 	\label{fig:graphcut}
 \end{figure}
-Zusammenfassend lässt sich über das Netzwerk $(G, c, Obj, Bgd)$ sagen, dass Kanten immer zwischen zwei benachbarten Pixeln und von einem Pixel zu $Obj$ und zu $Bgd$ existieren, außer wenn der Pixel eindeutig zum Hintergrund gehört.
-Die Kapazität einer Kante von einem Pixel zu $Obj$ (bzw. $Bgd$) ist in der Regel davon abhängig, wie "'wahrscheinlich"' das Pixel ausgehend von der erwarteten Farbverteilung zum Objekt gehört (bzw. zum Hintergrund).
-Je wahrscheinlicher ein Pixel zum Objekt (Hintergrund) gehört, umso höher die Kapazität.
-Die Kapazität von Kanten zwischen benachbarten Pixeln, wird durch die Energiefunktion $E$ bestimmt, wobei der Wert umso höher ist, je mehr sich die enthaltenen Farbwerte ähneln.
 
 Ein minimaler $Obj$-$Bgd$-Schnitt $\mathcal{O}$ entspricht einer Segmentierung des Bildes. 
-Die Kanten, die aus $\mathcal{O}$ herausführen, werden der Definition nach so gesucht, dass sie möglichst geringe Werte besitzen. 
-Das heißt, tendenziell werden eher die benachbarten Pixel getrennt, die große Farbwertunterschiede aufweisen.
-Außerdem werden eher Pixel gewählt, deren Farbwerte mit großer Wahrscheinlichkeit zum Objekt gehören
-
-Bei der Rechenstudie wurde eine große Menge Aufnahmen von Drohnen im Flug analysiert, aus einem Datensatz für Machine Learning. Somit gab es für jedes Bild ein Rechteck, in dem sich das gesuchte Objekt (die Drohne) befindet, sowie eine Verteilung der Helligkeitsstufen, die für die Drohne erwartet werden, siehe Abbildung~\ref{fig:graphcut_data}. 
-Aus diesen Daten wird automatisch für $\mathcal{B}$ die Menge der Pixel außerhalb des Rechtecks gewählt, woraus auch direkt $H_{\text{Bgd}}$ berechnet wird. Als relevante Umgebung $\mathcal{N}$ werden alle Pixel festgelegt, die entweder direkt oder diagonal benachbart sind. Zuletzt wird nach einigen Versuchen $\beta = 20$ und $\gamma = 15$ gesetzt.
+Nach Definition wird somit $\mathcal{O}$ so bestimmt, dass die Kanten, die aus $\mathcal{O}$ herausführen in der Summe einen möglichst geringen Wert ergeben.
+Das heißt, tendenziell werden eher die benachbarten Pixel getrennt, die große Farbwertunterschiede aufweisen, da dort besonders niedrige Kapazitäten vorliegen.
+Andersherum sind eher Pixel in $\mathcal{O}$ enthaten, deren Farbwerte mit großer Wahrscheinlichkeit zum Objekt gehören, da dadurch die Kante zu $Obj$ eine sehr hohe Kapazität erhält.
 
 \begin{figure}[h]
 	\centering    
 	%\input{../figs/3_2_3_graphcut_data}
 	\includegraphics[width=0.9\textwidth]{../figs/3_2_3_graphcut_data}
-	\caption{Input für GraphCut}
+	\caption{Durchführung GraphCut}
 	\label{fig:graphcut_data}
 \end{figure}
+
+Bei der Rechenstudie wurde eine große Menge Aufnahmen von Drohnen im Flug analysiert, die basierend auf Videodaten mit Echtzeiterkennung von Flugobjekten~\cite{Svanstrm.2020} erstellt wurden und online zugänglich sind~\cite{air_object_data.link}.
+Wie und mit welchen Parametern die Daten letzendlich verarbeitet wurden, ist in den angehängten Programmdateien festgehalten.
+
+Ein interessanter, abschließender Gedanke zum Prinzip GraphCut ist, dass sich das Konzept nahtlos auch auf dreidimensionale Daten erweitern lässt. Obwohl nur schwer auf Papier darstellbar, könnte Objekterkennung auf diese Weise auch in Aufnahmen eines dreidimensionalen Raums durchgeführt werden, da analog mit benachbarten Datenwerten, gesicherten Hintergrundwerten und Histogrammen von erwarteten Werten gearbeitet werden kann.
 
 \subsection*{Flow-Balanced-Bipartition}
 \label{subsec:fbb}
 
 Flow-Balanced-Bipartition (FBB) ist das mit Abstand aufwändigste Anwendungsbeispiel der drei. 
 Es wird dabei ein minimaler Schnitt über einem Graphen gesucht, wobei die Anzahl der Knoten pro Partition einer gewissen Proportion entsprechen sollen. 
-Beim untersuchten Verfahren handelt sich wohlgemerkt um eine Heuristik, da das Problem \textsc{Minimum-Bisection} bzw. allgemeiner \textsc{$\alpha$-Balanced-Cut} NP-schwer ist.
-Konkret kann das Verfahren bei der Planung von Schaltkreisen genutzt werden, wo u.a. logische Gatter so zu Komponenten zusammengelegt werden sollen, dass möglichst wenige Verbindungen zwischen den Komponenten nötig sind.
+Beim untersuchten Verfahren handelt sich wohlgemerkt um eine Heuristik, da das Problem \textsc{Minimum-Bisection} bzw. allgemeiner \textsc{$\alpha$-Balanced-Cut} NP-volständig ist~\cite{Wong.2016}.
+Das Verfahren kann bei der Planung von Schaltkreisen genutzt werden, wo u.a. logische Gatter so zu Komponenten zusammengelegt werden sollen, dass möglichst wenige Verbindungen zwischen den Komponenten nötig sind.
 
-Objekt von FBB ist ein Schaltkreis, genauer gesagt handelt es sich in der Regel um Schaltkreisspezifikationen zusammengefasst im Schaltkreisgraphen $C$. 
+In diesem Fall operiert FBB auf einem Schaltkreis, genauer gesagt handelt es sich hier um Schaltkreisspezifikationen zusammengefasst im Schaltkreisgraphen $C$. 
 Der Schaltkreis besteht aus logischen Gattern mit Verbindungen untereinander und/oder zu globalen Eingabe- bzw. Ausgabesignalen. 
-Obwohl bei den Verbindungen von logischen Gatter typischerweise zwischen mehreren Inputs und einem Output unterschieden wird, ist dies hier nicht nötig. 
-Es ist deutlich intuitiver, wenn man $C$ als ungerichteten Hypergraphen versteht. 
-In einem solchen gibt es statt Kanten als Verbindung von 2 Knoten $u$ und $v$ Hyperkanten, die eine beliebige Anzahl Knoten $v_1, \dots, v_k$ verbinden. 
-Diese Darstellung entspricht der Realität von sogenannten Netzen, verzweigte Kupferverbindungen in welchen ein ausgehendes Signal eines logischen Gatters (oder ein globales Eingabesignal) $v_1$ an einem Ende ein eingehendes Signal für Gatter $v_2, \dots, v_k$ (oder globale Ausgabesignale) an den anderen Enden auslöst.
-Dabei spielt die Signalrichtung und damit die Reihenfolge der Aufzählung der Kante keine Rolle.
-In Abbildung\ref{fig:fbb_schaltkreis} ist ein solcher Hypergraph dargestellt.
+Obwohl bei den Verbindungen von logischen Gatter typischerweise zwischen den Inputs und dem Output unterschieden wird, ist dies hier nicht nötig. 
+Es ist deutlich intuitiver, $C$ als ungerichteten Hypergraphen zu verstehen. 
+In einem solchen gibt es statt Kanten als Verbindung von 2 Knoten $u$ und $v$ sogenannte Hyperkanten, die eine beliebige Anzahl Knoten $v_1, \dots, v_k$ verbinden. 
+Diese Darstellung entspricht der Realität von "'Netzen"', verzweigte Kupferverbindungen in welchen ein ausgehendes Signal eines logischen Gatters (oder ein globales Eingabesignal) $v_1$ an einem Ende ein eingehendes Signal für Gatter $v_2, \dots, v_k$ (oder globale Ausgabesignale) an den anderen Enden auslöst.
+Dabei spielt die Signalrichtung und damit die Reihenfolge der Aufzählung in der Hyperkante keine Rolle.
+In Abbildung~\ref{fig:fbb_schaltkreis} ist ein solcher Hypergraph dargestellt.
 
 \begin{figure}[h]
 	\centering    
@@ -262,7 +265,8 @@ Da in dieser Arbeit Flüsse nur über gerichteten Graphen mit "'gewöhnlichen"' 
 Dafür werden für jede Hyperkante $n_i = (v_1, \dots, v_k)$ zwei Hilfsknoten $n_i^{(1)}$ und $n_i^{(2)}$ definiert. 
 Es werden nun für alle $v_j \in n_i$ die Kanten $(v_j,n_i^{(1)})$ und $(n_i^{(2)},v_j)$ zu $G$ hinzugefügt, sowie die Kante $(n_i^{(1)}, n_i^{(2)})$.
 Letztere erhält dabei die Kapazität 1, während allen anderen Kanten Kapazität $K$ gegeben wird. 
-Dieses $K$ sollte dabei so groß sein, dass es unter keinen Umständen den Fluss einschränkt, um das zu garantieren kann man beispielsweise $K$ gleich der Anzahl an Hyperkanten in $C$ setzen, siehe Abbildung\ref{fig:fbb_hilfsgraph}.
+Dieses $K$ sollte dabei so groß sein, dass es unter keinen Umständen den Fluss einschränkt, um das zu garantieren kann man beispielsweise $K$ gleich der Anzahl an Hyperkanten in $C$ setzen. 
+In Abbildung\ref{fig:fbb_hilfsgraph} ist ein solches Beispiel dargestellt.
 
 \begin{figure}[h]
 	\centering    
@@ -272,9 +276,11 @@ Dieses $K$ sollte dabei so groß sein, dass es unter keinen Umständen den Fluss
 	\label{fig:fbb_hilfsgraph}
 \end{figure}
 
-Wenn nun für zwei beliebige Knoten in $G$, die auch in $C$ existieren (also sog. Komponentenknoten), ein minimaler $s$-$t$-Schnitt $X$ in $G$ bestimmt wird, dann entspricht der Wert des Schnitts\footnote{siehe Definition~\ref{def:Schnitt}} $c(X)$ genau der Anzahl der vom implizierten Schnitt $X_C = X \cap C$ ausgehenden Hyperkanten\cite{Wong.2016}.
-Der Wert des minimalen Schnitts entspricht dabei natürlich dem Wert des maximalen $s$-$t$-Flusses.
-Intuitiv wird der Fluss in $G$ in jeder Hyperkantenkomponente (Menge der Kanten, die eine bestimmte Hyperkante in $C$ ersetzen) über die Kante $(n_i^{(1)}, n_i^{(2)})$ beschränkt und in eine Richtung gezwungen.
+Es sei nun $X$ in $G$ ein minimaler $s$-$t$-Schnitt für zwei beliebige Knoten $s,t \in G$, die auch in $C$ existieren (also sog. Komponentenknoten).
+Dann entspricht der Wert des Schnitts\footnote{siehe Definition~\ref{def:Schnitt}} $c(X)$ genau der Anzahl der vom implizierten Schnitt $X_C = X \cap C$ ausgehenden Hyperkanten~\cite{Wong.2016}.
+Der Wert des minimalen $s$-$t$-Schnitts entspricht dabei natürlich dem Wert des maximalen $s$-$t$-Flusses.
+
+Intuitiv kann das so erklärt werden, dass der Fluss in $G$ in jeder Hyperkantenkomponente (Menge der Kanten, die eine bestimmte Hyperkante in $C$ ersetzen) über die Kante $(n_i^{(1)}, n_i^{(2)})$ beschränkt und in eine Richtung gezwungen wird.
 Dadurch wird der Fluss durch die Anzahl der "'parallel"' durchschrittenen Hyperkanten beschränkt.
 In Abbildung~\ref{fig:fbb_beispiel_mincut} wird zum Beispiel $s = v_3$ und $t = v_4$ gewählt und ein maximaler Fluss (blau) berechnet, mit rot hinterlegten saturierten Kanten und in grün den minimalen Schnitt $X$.
 Auf der rechten Seite ist das Flussnetzwerk in einer reduzierten Form dargestellt, in der jeweils die beiden Hilfsknoten einer Hyperkante zusammengefasst sind und die Richtung der Kanten vernachlässigt wird.
@@ -287,16 +293,21 @@ Auf der rechten Seite ist das Flussnetzwerk in einer reduzierten Form dargestell
 	\label{fig:fbb_beispiel_mincut}
 \end{figure}
 
-Wie oben erwähnt, ist das Ziel ein Schnitt des Graphen $X_C$, sodass die Anzahl der von $X_C$ ausgehenden Hyperkanten möglichst gering ist, während $X_C$ etwa einem gewissen Anteil aller Knoten von $C$ entspricht. 
-Für einen Anteil von $\omega$ bedeutet es eine Proportionsbedingung, die bei einer Fehlerzulässigkeit von $\varepsilon$ folgendermaßen aussieht:
+Wie oben erwähnt, ist das Ziel ein Schnitt $X_C$ des Graphen $C$ zu bestimmen, sodass die Anzahl der von $X_C$ ausgehenden Hyperkanten möglichst gering ist, während $X_C$ etwa einem gewissen Anteil aller Knoten in $C$ entspricht. 
+Ein Zielwert $\omega \in [0,1]$ wird in die Proportionsbedingung eingesetzt, die bei einer Fehlerzulässigkeit von $\varepsilon$ folgendermaßen aussieht:
 $$(1-\varepsilon)\cdot\omega\cdot |C| \leq |X_C| \leq (1+\varepsilon)\cdot\omega\cdot |C|$$
 
-Bei FBB werden zu Beginn zwei Komponentenknoten als $s$ und $t$ gewählt. Nun wird im Hilfsgraphen immer wieder ein minimaler Schnitt $X$ bestimmt. Falls der von $X$ induzierte Schnitt $X_C$ die Proportionsbedingung erfüllt, wird dieser Schnitt als Ergebnis ausgegeben. Ansonsten wird der Graph $G$ so kontrahiert, dass der nächste minimale Schnitt zwangsweise eine andere Aufteilung impliziert.
+Bei FBB werden zu Beginn zwei beliebige Komponentenknoten als $s$ und $t$ gewählt. Nun wird im Hilfsgraphen immer wieder ein minimaler Schnitt $X$ bestimmt. Falls der von $X$ induzierte Schnitt $X_C$ die Proportionsbedingung erfüllt, wird dieser Schnitt als Ergebnis ausgegeben. Ansonsten wird der Graph $G$ so kontrahiert, dass der nächste minimale Schnitt zwangsweise eine andere Aufteilung impliziert:
 Falls $X_C$ zu klein ist um die Proportionsbedingung zu erfüllen, werden alle Komponentenknoten in $X$ zum neuen $s$ kontrahiert, obendrauf wird ein weiterer (über eine Hyperkante) anliegender Komponentenknoten dazugezogen. Die Hilfsknoten für alle Hyperkanten, die komplett in $X$ liegen, können daraufhin entfernt werden.
-Falls $X_C$ stattdessen zu groß ist um die Proportionsbedingung zu erfüllen, wird analog zum vorherigen Fall die Komponentenknoten aus $G\setminus X$ und ein anliegender Knoten zum neuen $t$ kontrahiert.
+Falls $X_C$ stattdessen zu groß ist um die Proportionsbedingung zu erfüllen, werden analog zum vorherigen Fall alle Komponentenknoten aus $G \setminus X$ und ein anliegender Knoten zum neuen $t$ kontrahiert.
 
-Dabei bedeutet die Kontraktion von Komponentenknoten in $G$ natürlich, dass die Knoten für die gleiche Seite des Schnitts ins Gewicht fallen, obwohl die Knoten nicht mehr direkt im Graphen existieren.
-Daher wird die Definition von $X_C$ um alle Knoten erweitert, die zu $s$ kontrahiert wurden.
+Dabei bedeutet die Kontraktion von Komponentenknoten in $G$, dass sie für die gleiche Seite des Schnitts ins Gewicht fallen, selbst wenn die Knoten nicht mehr direkt im Graphen existieren.
+Daher bezeichnet im Folgenden $X_C$ nicht nur den Schnitt $X \cap C$, aber auch alle Knoten, die zu $s$ kontrahiert wurden.
+
+Zur Bestimmung der minimalen Schnitte werden die Flussalgorithmen genutzt.
+Da durch Kontraktion die Zulässigkeit des Flusses nicht gestört wird, ist immer der Maximalfluss aus dem vorherigen Schritt mindestens ein zulässiger Fluss.
+Es spart also einiges an Rechenaufwand, wenn dieser bereits als Grundlage genutzt wird um den nächsten maximalen Fluss zu bestimmen, der den gesuchten minimalen Schnitt liefert.
+
 
 \begin{figure}[h]
 	\centering    
@@ -306,104 +317,115 @@ Daher wird die Definition von $X_C$ um alle Knoten erweitert, die zu $s$ kontrah
 	\label{fig:fbb_beispiel_ablauf}
 \end{figure}
 
-In Abbildung~\ref{fig:fbb_beispiel_ablauf} ist der ganze Vorgang illustriert, mit der Zielproportion $\omega = 0.5$ und einer Genauigkeit von $\varepsilon = 0.1$. 
-Da in a) der einzige Komponentenknoten in $X$ $s$ selbst ist, wird nur der anliegende Knoten $v_3$ mit $s$ kontrahiert, siehe b). 
-In c) übertrifft $X_C$ die Proportionsbedingung und es werden zunächst $v_4$ und $t$ kontrahiert, sowie obendrauf $v_5$ als anliegender Knoten. 
-Im letzten Schritt wird schließlich ein minimaler Schnitt gefunden, sodass $X_C$ eine angenommene Lösung gibt.
-
+In Abbildung~\ref{fig:fbb_beispiel_ablauf} ist der ganze Vorgang illustriert, mit der Zielproportion $\omega = 0.5$ und einer Genauigkeit von $\varepsilon = 0.1$.
+Zunächst wird ein maximaler $s$-$t$-Fluss berechnet (grün hinterlegt) und ein daraus resultierender minimaler Schnitt $X$ (rot umkreist) bestimmt, siehe a).
+Da in $X$ der einzige Komponentenknoten $s$ ist, wird nur der anliegende Knoten $v_3$ mit $s$ kontrahiert, siehe b). 
+In c) ist der zuvor berechnete Fluss immernoch maximal und es wird wieder ein minimaler Schnitt $X_C$ bestimmt.
+Diesmal übertrifft $X_C$ die Proportionsbedingung und es werden zunächst $v_4$ und $t$ als Komponentenknoten in $G \setminus X$ kontrahiert, sowie obendrauf $v_5$ als anliegender Knoten. 
+Im letzten Schritt wird der vorige Fluss nach einer Augmentierung zum Maximalfluss, mithilfe dessen schließlich ein minimaler Schnitt gefunden, sodass $X_C$ eine annehmbare Lösung darstellt.
 
 Es sei an dieser Stelle angemerkt, dass die Wahl des zusätzlichen Knotens unter denen, die an $X$ anliegen, zufällig sein kann. 
 Falls es sich um $s$ oder $t$ handelt, muss der entsprechende Knoten unter den übrigen Knoten im Graphen neu gewählt werden, es kann aber auch passieren, dass durch die Kontraktion von $s$ und $t$ ein einzelner Knoten bereits so viel Gewicht hat, dass die Proportionsbedingung gar nicht mehr erfüllt werden kann. 
-In diesem Fall sollte von vorne begonnen werden.
+In diesem Fall muss von vorne begonnen werden.
 Wäre in Abbildung~\ref{fig:fbb_beispiel_ablauf} im letzten Schritt $v_6$ nicht im minimalen Schnitt enthalten ($X$ wäre dennoch ein minimaler Schnitt) und $(s,v_3)$ wäre mit $(t,v_4,v_5)$ kontrahiert worden, dann wäre keine annehmbare Lösung mehr möglich gewesen.
 
-Für die Rechenstudie wurden als Datensatz die Benchmark-Spezifikationen von ISCAS'85 und ISCAS'89, sowie ISCAS'99 genutzt[\TODO{}Zitat, quelle!]. Da bei der Anwendung der Heuristik auch ein gewisses Maß an Zufall eine Rolle spielt, wurde FBB für jeden der drei Algorithmen mehrfach durchgeführt, wobei nur Messungen gezählt wurden, die eine annehmbare Lösung ergaben.
+Für die Rechenstudie wurden als Datensatz die Benchmark-Spezifikationen von ISCAS'85~\ref{ISCAS85} und ISCAS'89~\ref{ISCAS89}, sowie ITC'99~\ref{ITC99} genutzt\footnote{Leider sind die ursprünglichen Webseiten, auf denen die Spezifikationen hochgeladen wurden, nicht mehr aktiv, stattdessen wurden die Dateien aus einem privaten Verzeichnis abgerufen~\cite{BENCH.link}}.
+Da bei der Anwendung der Heuristik auch ein gewisses Maß an Zufall eine Rolle spielt, wurde darauf geachtet, dass FBB für jeden der drei Algorithmen auf jedem Schaltkreis mehrfach durchgeführt wurde.
 
 \subsection*{Hypothese}
 \label{subsec:hypothese}
 
-Ausgehend von den Erenntnissen aus Abschnitt~\ref{sec:worst-case} können einige Vermutungen zur Laufzeit der Algorithmen in den verschiedenen Anwendunsfällen getroffen werden.
+Ausgehend von den Erkenntnissen aus Abschnitt~\ref{sec:worst-case} können einige Vermutungen zur Laufzeit der Algorithmen in den verschiedenen Anwendungsfällen getroffen werden.
 
-Offensichtlich werden für das Worst-Case-Szenario Laufzeiten in $\mathcal{O}(|V||E|^2)$ für Edmonds-Karp, in $\mathcal{O}(|V|^2|E|)$ für Dinic und $\mathcal{O}(|V|^3)$ für Karzanov erwartet.
+Offensichtlich werden für das Worst-Case-Szenario Laufzeiten in $\Omega(|V||E|^2)$ für Edmonds-Karp, $\Omega(|V|^2|E|)$ für Dinic und $\Omega(|V|^3)$ für Karzanov erwartet.
 
-Beim scheduling netork handelt es sich um ein sehr flaches Netzwerk, wobei im urspünglichen Graphen jeder $s$-$t$-Pfad konstant über Länge 4 verfügt (was bedeutet, dass auf diesen Pfaden jeweils positive Kapazität besteht). Daher wird davon ausgegangen, dass die Länge der augmentierenden Pfade stark eingeschränkt wird. 
-Da in jeder Phase augmentierende Pfade einer neue Länge genutzt werden, ist dadurch auch die Anzahl der Phasen eingeschränkt. Da Phasen im späteren Verlauf oft vor allem einer Umverteilung von Fluss ähnelt, ist jedoch schwer abzuschätzen, wie lang die augmentierenden Pfade in der Durchführung werden.
-Ausgehend davon, dass es mit mehr Kanten auch komplexere Optimierungen in Form von längeren augmentierenden Pfaden gibt, wird davon ausgegangen, dass die Anzahl der Phasen und die Länge der augmentierenden Pfade in $\mathcal{O}(\sqrt{|V|})$ liegt. 
+Beim scheduling network handelt es sich um ein sehr flaches Netzwerk, wobei im ursprünglichen Graphen jeder $s$-$t$-Pfad konstant über Länge 4 verfügt. Daher wird davon ausgegangen, dass die Länge der augmentierenden Pfade stark eingeschränkt wird. 
+Da in jeder Phase augmentierende Pfade einer neue Länge genutzt werden, wird dadurch auch die Anzahl der Phasen eingeschränkt. 
+Trotzdem ist es schwer abzuschätzen, wie lang die augmentierenden Pfade letzendlich werden, weil Augmentierungen im späteren Verlauf eher einer Umverteilung von Fluss ähneln.
+Ausgehend davon, dass es mit mehr Kanten auch komplexere Optimierungen in Form von längeren augmentierenden Pfaden gibt, wird vermutet, dass die Anzahl der Phasen und die Länge der augmentierenden Pfade in $\Omega(\sqrt{|V|})$ liegt. 
 
-In Abschnitt~\ref{sec:worst-case} ging die Anzahl der Phasen bei allen drei Abschätzungen direkt als Faktor $|V|$ ein. Zudem fließt beim Dinic-Algorithmus die Länge der augmentierenden Pfade mit einem Faktor $|V|$ in die Laufzeitabschätzung ein. Darüberhinaus werden keine weiteren Einschränkungen der Laufzeit erwartet, da bei Edmonds-Karp pro Phase $mathcal{O}(|E|)$ augmentierende Pfade jeweils mit einer Breitensuche in $\mathcal{O}(|V| + |E|)$ gefunden werden sollten und bei Karzanov pro Phase $\mathcal{O}(|V|)$ Änderungen in $\mathcal{O}(|V|)$ Knoten vorgenommen werden sollte. Damit sind die erwarteten Laufzeiten $\mathcal{O}(\sqrt{|V|}|E|^2)$ für Edmonds-Karp, in $\mathcal{O}(|V||E|)$ für Dinic und $\mathcal{O}(|V|^{2.5})$ für Karzanov.
+In Abschnitt~\ref{sec:worst-case} ging die Anzahl der Phasen bei allen drei Abschätzungen direkt als Faktor $|V|$ ein. Zudem fließt beim Dinic-Algorithmus die Länge der augmentierenden Pfade mit einem Faktor $|V|$ in die Laufzeitabschätzung ein. Darüberhinaus werden keine weiteren Einschränkungen der Laufzeit erwartet, da bei Edmonds-Karp pro Phase $Omega(|E|)$ augmentierende Pfade jeweils mit einer Breitensuche in $\Omega(|V| + |E|)$ gefunden werden sollten und bei Karzanov pro Phase $\Omega(|V|)$ Änderungen in $\Omega(|V|)$ Knoten vorgenommen werden sollte. Damit sind die erwarteten Laufzeiten $\Omega(\sqrt{|V|}|E|^2)$ für Edmonds-Karp, in $\Omega(|V||E|)$ für Dinic und $\Omega(|V|^{2.5})$ für Karzanov.
 
-Bei GraphCut liegt ebenfalls eine sehr flache Struktur vor, allerdings gibt es hier alleine im ursprünglichen Graphen sehr viel mehr potentiell augmentierende Pfade als bei den scheduling networks. Daher wird hier nicht davon ausgegangen, dass die Pfadlänge besonders eingeschränkt werden kann.
-Allerdings gibt es in diesem Graphen ein ganz anderes Kanten-Knoten-Verhältnis, da die Anzahl der Kanten proportional mit der Anzahl Knoten wächst. Mangels einschränkender Vermutungen, werden für GraphCut die Worst-Case-Laufzeiten erwartet ($\mathcal{O}(|V||E|^2)$ für Edmonds-Karp, in $\mathcal{O}(|V|^2|E|)$ für Dinic und $\mathcal{O}(|V|^3)$ für Karzanov).
+Bei GraphCut liegt ebenfalls eine sehr flache Struktur vor, allerdings gibt es hier alleine im ursprünglichen Graphen sehr viel mehr potentiell augmentierende Pfade als bei den scheduling networks. 
+Daher wird hier nicht davon ausgegangen, dass die Pfadlänge besonders eingeschränkt werden kann.
+Obendrauf gibt es in diesem Graphen ein ganz anderes Kanten-Knoten-Verhältnis, da die Anzahl der Kanten proportional mit der Anzahl Knoten wächst.
+Mangels einschränkender Vermutungen, werden für GraphCut die Worst-Case-Laufzeiten erwartet ($\Omega(|V||E|^2)$ für Edmonds-Karp, in $\Omega(|V|^2|E|)$ für Dinic und $\Omega(|V|^3)$ für Karzanov).
 
-In der letzten Versuchsreihe wird bei FBB eine ganz andere Situation erwartet. Die Netzwerk wird Stück für Stück 
+In der letzten Versuchsreihe wird bei FBB eine ganz andere Situation erwartet. 
+Zum einen wird das Netzwerk Stück für Stück kontrahiert, zum anderen wird in jedem Schritt ein maximaler Flusses aufbauend auf einem bestehenden Fluss gesucht.
+Es wird davon ausgegangen, dass in jedem Schritt der Heuristik nur ein relativ kleiner Fluss gefunden wird, bestehend aus konstant wenigen augmentierenden Pfaden.
+Daher wird vermutet, dass Edmonds-Karp dem Dinic-Algorithmus anders als im Worst-Case-Szenario bei dieser Anwendung in nichts nachsteht. 
+Wie am Ende des Abschnitts~\ref{sec:worst-case} festgehalten, ist es insbesondere die wiederholte Nutzung eines Levelgraphen, die den Vorteil des Dinic-Algorithmus ausmacht.
+Weiter wird vermutet, dass Karzanovs Algorithmus nicht besser abschneidet als der Dinic-Algorithmus, da der Nachteil von Dinic vor allem in der Anzahl der nötigen augmentierenden Pfaden bestand.
+In diesem Anwendungsfall wird trotz allem keine quantitative Vermutung aufgestellt, da die Anzahl der nötigen Schritte in der Heuristik nicht eingeschätzt werden kann.
 
-
-Ich gehe davon aus, dass dinic insbesondere beim Matching extrem viel Aufwand spart, aber beim GrabCut hoffnungslos hinter preflow-push bleibt. 
 
 \section{Zusammenfassung der Ergebnisse}
 \label{sec:ergebnisse}
 
 Wie zu Beginn von Abschnitt~\ref{sec:beschreibung_rechenstudie} beschrieben, besteht ein beachtlicher Teil der Daten der Rechenstudie aus den Kontrolldaten.
-Der Vorgang, wie die gestörten Daten aussortiert wurden, wird in den angehängten Programm-Dateien beschrieben.
+Wie diese in die Ergebnisse eingebunden werden, wird in den angehängten Programm-Dateien beschrieben.
 
-Die Ergebnisse der Rechenstudie bestehen zum einen für jeden Anwendungsfall aus einer Abschätzung über das Verhältnis von Knoten- zu Kantenzahl in Form von $|E| \approx a\cdot |V|^b)$, sowie dazu jeweils für die drei Algorithmen Abschätzungen der Laufzeiten in Form von $\mathcal{O}(|V|^k)$ mit einer reellen Zahl $k$.
-Die Daten sind dabei jeweils auf log-log-Graphen aufgetragen, was zur Folge hat, dass die Relationen jeweils Geraden mit Steigung $b$ bzw. $k$ entsprechen.
+Die Ergebnisse der Rechenstudie bestehen zum einen für jeden Anwendungsfall aus einer Abschätzung über das Verhältnis von Knoten- zu Kantenzahl in Form von $|E| \approx a\cdot |V|^b)$, sowie dazu jeweils für die drei Algorithmen Abschätzungen der Laufzeiten in Form von $\Omega(|V|^k)$ mit einer reellen Zahl $k$\footnote{Man beachte hierbei den Unterschied zwischen $\mathcal{O}(|V|^k)$ und $\Omega(|V|^k)$, da Letzteres nicht nur eine Abschätzung von oben darstellt, sondern auch eine Abschtzung von unten.}.
+Die Daten sind dabei jeweils auf log-log-Graphen aufgetragen, was zur Folge hat, dass die Relationen im Graphen jeweils wie Geraden mit Steigung $b$ bzw. $k$ aussehen.
 Neben den einzelnen Datenpunkten und den berechneten approximierenden Geraden ist für jeden Algorithmus jeweils der Interquantilsabstand für $p = 10$ aufgetragen, da die Approximation auf die inneren $80\%$ der Daten optimiert wird.
-
-Als erstes wird festgestellt, dass die Graph-Kategorien jeweils ziemlich passend durch $|E| \approx a\cdot |V|^b)$ beschrieben werden können, siehe Abbildung~\ref{fig:data_edge_ratio}. 
-Da beim Worst-Case-Szenario $|V| \geq 120$ und $|V| \leq |E| \leq |V|^2$ quasi beliebig festgelegt werden können, wurde dem Programm $|E| \approx |V|^{1.5}$ vorgegeben, was durch mehrere Abrundungsschritte schließlich in $|E| \approx 0.75\cdot |V|^{1.43})$ resultiert.
-Beim scheduling network steigt die Anzahl Kanten mit $|E| \approx 0.06\cdot |V|^{1.96})$ fast quadratisch an, während in den Graphen für GraphCut und FBB die Entwicklung der Kantenzahl mit $|E| \approx 8.18\cdot |V|^{1.02})$  und $|E| \approx 1.93\cdot |V|^{1.02})$ quasi linear ist.
 
 \begin{figure}[h]
 	\centering    
-	\includegraphics[width=\textwidth]{../figs/3_2_8_data_edge_ratio}
+	\includegraphics[width=\textwidth]{../figs/3_3_1_data_edge_ratio}
 	\caption{Verhältnis von Knoten- zu Kantenzahl nach Anwendungsbeispiel}
 	\label{fig:data_edge_ratio}
 \end{figure}
 
-Im Worst-Case-Szenario erhält man sowohl für Edmonds-Karp, als auch Dinic eine Laufzeit ungefähr in $\mathcal{O}(|V|^{3.5})$, während Karzanov etwa in $\mathcal{O}(|V|^{2.8})$ rangiert.
-Für die scheduling networks liegen die Laufzeiten nahe beieinander mit $\mathcal{O}(|V|^{2.33})$ für Edmonds-Karp, $\mathcal{O}(|V|^{1.98})$ für Dinic und $\mathcal{O}(|V|^{2.07})$ für Karzanov.
+Als erstes wird festgestellt, dass die Graph-Kategorien jeweils ziemlich passend durch $|E| \approx a\cdot |V|^b$ beschrieben werden können, siehe Abbildung~\ref{fig:data_edge_ratio}. 
+Da beim Worst-Case-Szenario $|V|$ und $|E|$ quasi beliebig festgelegt werden können, wurde in der Versuchsreihe $|E| \approx |V|^{1.5}$ vorgegeben, was nach mehreren Abrundungsschritte schließlich in $|E| \approx 0.75\cdot |V|^{1.43})$ resultiert.
+Beim scheduling network steigt die Anzahl Kanten mit $|E| \approx 0.06\cdot |V|^{1.96})$ fast quadratisch an, während in den Graphen für GraphCut und FBB die Entwicklung der Kantenzahl mit $|E| \approx 8.18\cdot |V|^{1.02})$  und $|E| \approx 1.93\cdot |V|^{1.02})$ quasi linear ist.
+
+Die Messungen der Laufzeit in den verschiedenen Anwendungsfällen sind in Abbildung~\ref{fig:three graphs} dargestellt.
+Im Worst-Case-Szenario erhält man sowohl für Edmonds-Karp, als auch Dinic eine Laufzeit ungefähr in $\Omega(|V|^{3.5})$, während Karzanov etwa in $\Omega(|V|^{2.8})$ rangiert.
+Für die scheduling networks liegen die Laufzeiten nahe beieinander mit $\Omega(|V|^{2.33})$ für Edmonds-Karp, $\Omega(|V|^{1.98})$ für Dinic und $\Omega(|V|^{2.07})$ für Karzanov.
 Sowohl im Worst-Case-Szenario als auch im scheduling network ist die Streuung der Ergebnisse pro Algorithmus sehr gering.
 
 \begin{figure}[h]
 	\begin{subfigure}[b]{0.5\textwidth}
 		\centering    
-		\includegraphics[width=\textwidth]{../figs/3_2_9_data_worst_case}
+		\includegraphics[width=\textwidth]{../figs/3_3_2_data_worst_case}
 		\caption{Worst-Case-Szenario}
 		\label{fig:data_worst_case}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.5\textwidth}
 		\centering    
-		\includegraphics[width=\textwidth]{../figs/3_2_10_data_scheduling_network}
+		\includegraphics[width=\textwidth]{../figs/3_3_3_data_scheduling_network}
 		\caption{Scheduling network}
 		\label{fig:data_scheduling_network}
 	\end{subfigure}
 	\begin{subfigure}[b]{0.5\textwidth}
 		\centering    
-		\includegraphics[width=\textwidth]{../figs/3_2_11_data_graphcut}
+		\includegraphics[width=\textwidth]{../figs/3_3_4_data_graphcut}
 		\caption{GraphCut}
 		\label{fig:data_graphcut}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.5\textwidth}
-		\centering    
-		\includegraphics[width=\textwidth]{../figs/3_2_12_data_fbb}
+		\centering
+		\includegraphics[width=\textwidth]{../figs/3_3_5_data_fbb}
 		\caption{Flow-Balanced-Bipartition}
 		\label{fig:data_fbb}
 	\end{subfigure}
-    \caption{Ergebnisse Rechenstudie}
+    \caption{Hauptergebnisse Rechenstudie}
     \label{fig:three graphs}
 \end{figure}
-Beim Anwendungsbeispiel GraphCut liegt die Laufzeit von Edmonds-Karp in $\mathcal{O}(|V|^{2.06})$, Dinic rangiert in $\mathcal{O}(|V|^{1.16})$ während Karzanov mit $\mathcal{O}(|V|^{1.74})$ approximiert wird. Dabei sind die Ergebnisse von Edmonds-Karp wenig, von Dinic etwas und Karzanov stark gestreut.
 
-Die Ergebnisse der FBB-Berechnungen sind jeweils sehr stark gestreut. Während Edmonds-Karp und Dinic mit $\mathcal{O}(|V|^{1.66})$ und $\mathcal{O}(|V|^{1.74})$ ähnliche Laufzeiten aufweisen, liegt die Laufzeit von Karzanov in $\mathcal{O}(|V|^{2.45})$.
+Beim Anwendungsbeispiel GraphCut liegt die Laufzeit von Edmonds-Karp in $\Omega(|V|^{2.06})$, Dinic rangiert in $\Omega(|V|^{1.16})$ während Karzanov mit $\Omega(|V|^{1.74})$ approximiert wird. Dabei sind die Ergebnisse von Edmonds-Karp wenig, von Dinic etwas und Karzanov stark gestreut.
+
+Die Ergebnisse der FBB-Berechnungen sind jeweils sehr stark gestreut. Während Edmonds-Karp und Dinic mit $\Omega(|V|^{1.66})$ und $\Omega(|V|^{1.74})$ ähnliche Laufzeiten aufweisen, liegt die Laufzeit von Karzanov in $\Omega(|V|^{2.45})$.
 
 
 \subsection*{Einordnen der Ergebnisse}
 \label{subsec:einordnen}
 
-Zunächst sei einmal erwähnt, dass die jeweilige Knoten-Kantenverhältnisse in den erwarteten Ordnungen liegen. 
+Es wird zunächst festgestellt, dass die jeweiligen Knoten-Kantenverhältnisse in den erwarteten Ordnungen liegen. 
 Die Graphen für das Worst-Case-Szenario werden explizit mit $|E| \approx |V|^{1.5}$ erstellt. 
 Bei den scheduling networks handelt es sich um einen multipartiten Graphen, mit extrem viele Verbindungen zwischen der zweiten Ebene (Wochentag-Modulsknoten $(m_i | w_j)$) und der dritten (Zeitslot/Hörsaal-Knoten $(w_j | z_k | h_\l)$). 
 Dagegen ist bei GraphCut jeder Pixel-Knoten lediglich mit den 8 direkten Nachbarn, $Obj$ und $Bgd$ verbunden, was einen linearen Anstieg von Kanten mit mehr Knoten bedingt. 
@@ -411,39 +433,86 @@ Dagegen ist bei GraphCut jeder Pixel-Knoten lediglich mit den 8 direkten Nachbar
 Die Graphen bei FBB sind etwas schwerer zu verstehen. 
 Beim Durchgehen der Schaltkreisspezifikationen fällt jedoch auf, dass die meisten Variablen, die jeweils ein Netz im Schaltkreis und damit eine Hyperkante im Schaltkreisgraphen darstellen, nur zwei oder dreimal vorkommen. 
 Der Graph bei FBB konstituiert sich daher hauptsächlich aus Hyperkanten-Komponenten mit zwei Hilfsknoten, die mit je einer Kante mit zwei oder drei Komponentenknoten verbunden sind, siehe Abbildung~\ref{fig:fbb_hilfsgraph}.
-Da die größeren Schaltkreise diesbezüglich nicht komplexer werden, entwickelt sich die Kantenanzahl ebenfalls nahezu linear.
+Da die größeren Schaltkreise in dieser Hinsicht nicht komplexer werden, entwickelt sich die Kantenanzahl ebenfalls nahezu linear.
 
-Die Ergebnisse ergeben teilweise keinen Sinn. :(
+Die erste Überraschung stellen die Laufzeitergebnisse im Worst-Case-Szenario dar.
+Mit $|E| \in \Omega(|V|^{1.5})$ wurde erwartet, dass sich die Laufzeiten für Edmonds-Karp und Dinic in der Ordnung um $\frac{|E|}{|V|} \in \Omega(|V|^{0.5})$ unterscheiden. 
+Stattdessen liegen die Laufzeiten etwa in der gleichen Ordnung und unterscheiden sich lediglich um einen (beachtlichen) konstanten Faktor.
+Die Analyse spezifischerer Daten ergibt, dass anders als in Abschnitt~\ref{sec:worst-case} angenommen, die Anzahl der Phasen in $\Omega(|V|^{0.88})$ liegt statt in $\Omega(|V|)$, siehe Abbildung~\ref{fig:data_worst_case_phases}, wobei dies auch durch eine Verzerrung im Bereich für kleine $|V|$ verursacht werden könnte.
+Es wird daher vermutet, dass die Schätzwerte für die Entwicklung bei diesem Anwendungsfall durch Messwerte auf kleinen Graphen eher nach unten verfälscht werden.
+Das liegt wahrscheinlich daran, dass für die Schätzung der Ordnung der Ergebnisse eine lineare Regression der Werte im Logarithmus vorgenommen wurde, wobei in Kauf genommen wurde, dass die kleineren Werte überproportional gewichtet werden~\cite{Fahrmeir.2009}.
 
-\begin{itemize}
-	\item Worst-Case-Szenario: 
+Immerhin stimmt die Anzahl der Phasen unter allen drei Algorithmen überein, sowie die Anzahl der Iterationen bei Edmonds-Karp und Dinic, was dem bisherigen Verständnis der Algorithmen entspricht.
+Der einzige Algorithmus, dessen Laufzeit in etwa den Voraussagen entspricht, ist der Dinic-Algorithmus mit $\Omega(|V|^{3.5}) \approx \Omega(|V|^2|E|)$.
+Karzanov läuft deutlich besser als erwartet, unter der Annahme, dass die Anzahl Phasen in $\Omega(|V|^{0.88})$ liegt, müssen die Push-Balance-Durchläufe einen Aufwand darstellen, der etwa in $\Omega(|V|^{1.5})$ liegt.
+Das ist geringer als die Schätzung von $\Omega(|V|^2)$, die von Galil geliefert wurde~\cite{Galil.1981}.
+Daraus folgt, dass entweder die Anzahl der Knoten, in denen eine Balance-Operation nötig ist, oder die jeweils durchgeführten Push-Operationen anders als angenommen nicht in $\Omega(|V|)$ liegen.
+Da die Anzahl der Iterationen bei Dinic und Edmonds-Karp übereinstimmen, folgt, dass die Laufzeitabschätzung der Pfadsuche bei Edmonds-Karp auch überschätzt wurde.
+Eine mögliche Erklärung wäre dafür, dass in Python durch geschickte Nutzung des Arbeitsspeicher, wie z.B. Residualkapazitäten, der Aufwand von Breitensuchen (zumindest im untersuchten, eingeschränkten Ausmaß) zeittechnisch irrelevant im Vergleich zu den Augmentierungen ist.
+
+Ein wichtiges Resultat der ersten Versuchsreihe ist, dass die Berechnung des maximalen Flusses mithilfe des Algorithmus von Karzanov und Edmonds-Karp trotz genauester Definition des Graphen schneller als erwartet durchgeführt werden kann, wobei sich das Wort "'schneller"' auf die Ordnung in der Entwicklung der Laufzeit bezieht.
+
+
+Im zweiten Anwendungsbeispiel gibt es kaum Ausreißer in den Ergebnissen, aber auch zwischen den Algorithmen entsprechen die Unterschiede nahezu einem konstanten Faktor.
+Dieser Umstand wird damit erklärt, dass bei scheduling networks die gesamte Durchführung ausschließlich in zwei, drei oder vier Phasen abgeschlossen wird, siehe Abbildung~\ref{fig:data_scheduling_network_phases}\footnote{Bei der Anzahl Phasen handelt es sich natürlich um ganze Zahlen, es wurde jedoch ein minimales Rauschen eingeführt um die Verteilung der Datenpunkte erkennen zu können}
+Damit war zwar die Idee von einer eingeschränkten Anzahl Phasen in der Hypothese richtig, jedoch die Vermutung falsch, dass die Anzahl der Phasen in $\Omega(\sqrt{|V|})$ liege.
+Das ist damit zu erklären, dass wie in der Hypothese erwähnt, der Graph sehr flach ist, aber darüber hinaus explizit so konzipiert ist, dass ein minimaler Schnitt fast immer bereits durch $\{s\}$ gegeben ist. 
+Im Anwendungskontext bedeutet das nämlich, dass es immer mindestens eine Möglichkeit gibt für alle Veranstaltungen Zeitslots und Hörsäle zu finden.
+\TODO{} Noch was sagen zu Unterschied Edmonds-Karp--Dinic?
 	\begin{itemize}
-		\item Wenn zum Vergleich der Plot mit Phasen dazugezogen wird, wird klar, dass noch einiges an Abweichung durch zu (viele) kleine Daten bei der Anzahl an Phasen entsteht, sollte eigentlich in $O(\l) = O(V)$ sein. 
-		\item Das könnte so auch Karzanov mit $V^{2.37} = V^{0.8 \times 3}$ erklären.
-		\item Was aber nicht ganz klar ist, ist, wieso von dinic nach Edmonds-Karp nicht der berechnete Unterschied besteht. Anzahl der Iterationen stimmt auf jeden Fall überein, eigentlich sollte der Aufwand einer Iteration bei Edmonds-Karp deutlich höher sein!
-	\end{itemize}
-	\item scheduling network: 
-	\begin{itemize}
-		\item Die sehr ähnliche Laufzeit wird dadurch erklärt, dass Graph meist bereits nach 1 oder 2 Phasen fertig ist. 
-		\item Dazu kommt die Struktur des Graphen, der so aufgebaut ist, dass ein minimaler Schnitt bereits durch $\{s\}$ gegeben ist (Das Beispiel ist so konstruiert, dass es immer eine Möglichkeit geben soll für alle Vorlesungen verteilt zu werden). 
-		\item Dabei ist die Anzahl der augment. Pfade linear mit ansteigenden Anzahl der Module (die ungefähr ein konstanten Anteil aller Knoten ausmachen). 
 		\item Vorteil von Dinic über Edmonds-Karp ist minimal, da jeder augmentierende Pfad eine Kante zwischen der ersten und zweiten Ebene blockiert, wodurch fast jedes mal in $s$ oder der ersten Ebene wieder gestartet werden muss.
-		\item Karzanov wird hier immer in einer Phase fertig, hat aber dabei immer einen Aufwand von $V^2$ <- Interessant!
+		\item Karzanov wird hier quasi immer in zwei Phasen fertig, hat aber dabei immer einen Aufwand von $V^2$ <- Interessant!
 	\end{itemize}
-	\item GraphCut
+
+\begin{figure}[h]
+	\begin{subfigure}[b]{0.5\textwidth}
+		\centering    
+		\includegraphics[width=\textwidth]{../figs/3_3_6_data_worst_case_phases}
+		\caption{Anzahl Phasen im Worst-Case-Szenario}
+		\label{fig:data_worst_case_phases}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.5\textwidth}
+		\centering    
+		\includegraphics[width=\textwidth]{../figs/3_3_7_data_scheduling_network_phases}
+		\caption{Scheduling network}
+		\label{fig:data_scheduling_network_phases}
+	\end{subfigure}
+    \caption{Zusätzliche Interpretationsgrundlage}
+    \label{fig:three graphs}
+\end{figure}
+
+
+Da in diesem Anwendungsbeispiel $|E| \in \Omega(|V|)$, entsprechen die Ergebnisse ansonsten in etwa der angepassten Hypothese, mit Ausnahme der Ergebnisse von Edmonds-Karp, die etwas stärker ansteigen als erwartet.
+
+Bei GraphCut sind die Laufzeitabschätzung nicht so sauber abschätzbar wie bei den anderen beiden Anwendungsfällen. 
+Die Anzahl der Phasen steigt zwar mit wachsender Knotenzahl, jedoch extrem langsam \TODO.
+Es fällt bei Karzanov eine extrem hohe Varianz in den Ergebnissen auf.
+Dies könnte daher rühren, dass bei dieser Anwendung zum ersten mal im Graphen nicht nur ganzzahlige Kapazitäten zugelassen werden und dass es durch die zahlreichen Push- und Balance-Operationen zu Auslöschungsfehlern kommt.
+Es ist hier sehr überraschend, wie schnell Dinic ist mit einer Laufzeit etwa in $\Omega(|V|^{1.16})$ wird nahezu eine lineare Laufzeit erreicht, wobei beachtet werden sollte, dass einige Ausreißer weit davon abweichen (außerhalb der inneren $80\%$ der Ergebnisse).
+\TODO
 	\begin{itemize}
 		\item Anzahl der Phasen sehr stark gestreut, aber bei allen dreien übereinstimmend $V^{0.38}$
 		\item These: Augmentierung mit Dinic sehr effektiv beim Verhindern von \emph{hin und her} Verschieben von Fluss
 		\item Karzanov überraschenderweise schlechter als Dinic und trotz großer Streuung bei großen $V$ konsistent deutlich schlechter
-		\item hier sollte auch beachtet werden, dass es das einzige Beispiel mit nichtganzzahligen Werten ist! Auslöschungsfehler spielen hier wahrscheinlich eine große Rolle -> Nachmessen wie sich der Fluss über die Iterationen verändert?
 	\end{itemize}
-	\item FBB
+
+
+Leider sind die Messungen über die Laufzeiten bei Anwendung auf FBB nicht aussagekräftig.
+Vor allem ist das bedingt durch den Aufbau der Heuristik, bei welcher der Graphen auf teils zufällige Weise kontrahiert wird, bevor erneut ein maximaler Fluss berechnet wird.
+Es bestätigt sich zwar die Hypothese, dass in den meisten Heuristik-Schritten der Fluss nur wenig verändert wird, siehe Abbildung~\TODO{ref}, allerdings ist kein eindeutiger Zusammenhang zwischen der Größe des Schaltkreisgraphen und der Anzahl der Heuristik-Schritten zu erkennen, siehe Abbildung.
+Leider ist es auch nicht möglich für einzelne Heuristik-Schritte einen Trend des Zeitaufwands in Abhängigkeit der Anzahl enthaltener Knoten zu erkennen.
+Es ist möglich, wenn auch unwahrscheinlich, dass sich bei einer größeren Zahl von Durchläufen klarere Trends herauskristallisieren.
+In diesem Anwendungsfall sollte auch beachtet werden, dass die Anwendung (das Finden einer günstigen Schaltkreispartition) auf die sehr häufige Anwendung auf einige wenige Fälle abzielt, als auf eine Anwendung auf eine breit gefächerte Auswahl von Fällen.
+
+Interessanterweise scheinen Dinic und Edmonds-Karp bei den größeren Anwendungen tendenziell weniger Zeit als Karzanov zu beanspruchen.
+Eine Theorie, die das erklären könnte, wäre, dass durch Karzanov vor allem minimale Schnitte gefunden werden, die sehr nah am Quellknoten $s$ liegen, was im Kontext der Heuristik bedeuten könnte, dass oftmals Knoten derart kontrahiert werden, dass kein neuer Fluss möglich ist.
+Diese Theorie lässt sich jedoch durch die gegebenen Daten nicht nachweisen.
+
 	\begin{itemize}
 		\item Sehr chaotisch, da Heuristik, wobei im Verlauf die Anzahl der Knoten runtergeht. Zufall bestimmt obendrauf unterschiedliche Verläufe der Knoten-zahl
-		\item Idee: Neu berechnen, aber Zeit messen für einzelne Durchläufe?
-		\item Daten wahrscheinlich nicht sehr aussagekräftig
+		\item Daten nicht sehr aussagekräftig
 	\end{itemize}
-\end{itemize}
 
 
 \end{document}

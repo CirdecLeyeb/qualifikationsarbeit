@@ -9,55 +9,52 @@
 
 \label{sec:thema_einleitung}
 
-Der 1969 von Yefim Dinitz in der UdSSR präsentierte Algorithmus zur Bestimmung eines maximalen Flusses in Flussnetzwerken war der erste stark polynomielle Algorithmus, der für dieses Problem gefunden wurde. Dennoch wurde er wegen des eisernen Vorhangs erst 1974 von Shimon Even und Alon Itai entdeckt und in der westlichen Hemisphäre popularisiert. Dass es bei der Übersetzung zu einem Fehler kam und der Algorithmus fortan als "'Dinic's Algorithmus"' bekannt wurde, tat der Popularität keinen Abbruch.
+Das \emph{Max-Flow-Problem} ist ein typisches Problem, durch welches die Herangehensweise an komplexere Aufgaben mit Algorithmen beigebracht wird. 
+So wurde es auch vom Autor in drei Grundveranstaltungen in den Bereichen Datenstrukturen, Berechenbarkeit und Optimierung bearbeitet\footnote{Konkret "Datenstrukturen und Algorithmen" und "Berechenbarkeit und Komplexität" bei Prof. Rossmanith, sowie "Optimierung B" bei Prof. Büsing, wobei letzteres einen besonders großen Einfluss auf die Arbeit hatte}.
+Dadurch, dass sich das Konzept eines beschränkten Flusses sehr anschaulich mit einem Netzwerk aus Rohren visualisieren lässt, ist die Problemstellung schnell erklärt und auch die Ansätze simpler Algorithmen ergeben sich intuitiv.
 
-\subsubsection*{Das Problem und der Algorithmus}
-\label{subsec:einleitung_problem}
+Trotz der Einfachheit kann dieses Konzept von Kapazitäten und der Frage nach der optimalen Nutzung dieser in den verschiedensten Bereichen genutzt werden. 
+Die Einsatzmöglichkeiten reichen von anschaulichen Anwendungen in der Infrastruktur über eher abstrakte Konzepte wie maximale Matchings in bipartiten Graphen (welches für sich wiederum viele Anwendungen besitzt) bis hin zu unerwarteten Bereichen wie der Bildbearbeitung.
+Zudem können auch einige kompliziertere Flussnetzwerkprobleme wie das Berechnen von \emph{b-Flows} auf das Lösen eines oder mehrerer Max-Flow-Instanzen reduziert werden.
+Klar ist daher, dass das effiziente Finden maximaler Flüsse enorm bedeutend ist.
 
-Das Max-Flow-Problem ist ein typisches Problem, mit welchem die Herangehensweise an komplexere Aufgaben mit Algorithmen präsentiert wird. So war es bei mir auch in drei Grundveranstaltungen in den Bereichen Datenstrukturen, Berechenbarkeit und Optimierung besprochen. Dadurch, dass das Konzept eines beschränkten Fluss sehr anschaulich mit einem Vergleich mit einem Netzwerk aus Rohren visualisiert werden kann, ist die Problemstellung schnell erklärt und auch die Ansätze simpler Algorithmen ergeben sich intuitiv.
+\subsubsection*{Historie des Problems}
 
-Darüberhinaus ist das Konzept von Kapazitäten und der Frage nach dem optimalen Nutzen dieser Kapazitäten so allgemein, dass es auch in den verschiedensten Bereichen genutzt wird, von anschaulichen Anwendungen in der Infrastruktur bis hin zum eher abstrakten Berechnen von maximalen Matchings in bipartiten Graphen (welches für sich sehr viele Anwendungen besitzt).
-Außerdem können auch kompliziertere Flussnetzwerkprobleme wie das Berechnen von b-Flows auf das Lösen eines oder mehrerer Max-Flow-Instanzen reduziert werden.
-Klar ist, dass daher das effiziente Finden maximaler Flüsse enorm bedeutend ist.
+Bereits im Jahr 1962 veröffentlichten Ford und Fulkerson einen Ansatz um einen maximalen Fluss mit augmentierenden Pfaden zu finden und lieferten insbesondere Beweise für dessen Korrektheit, mithilfe des Max-Flow-Min-Cut-Theorems~\cite{Ford.1962}.
+
+1969 erfand Yefim Dinitz den ersten Algorithmus, der zum ersten mal eine stark polynomielle Lösung für das Max-Flow-Problem bot, sprich eine Laufzeit ermöglichte, die einzig von der Größe des Netzwerks abhängig war und nicht mehr von anderen Eingaben. 
+Aufgrund des eisernen Vorhangs blieb dieser Fund bei der Veröffentlichung 1970 jedoch im Westen lange unbekannt und so veröffentlichten 1972 Edmonds und Karp unabhängig von den Erkenntnissen von Dinitz einen weiteren stark polynomiellen Algorithmus, bei dem es sich eher um eine Konkretisierung des Ansatzes von Ford-Fulkerson handelt.
+
+Erst 1974 wurden die Veröffentlichungen von Yefim Dinitz, sowie von Alexander Karkanov, von Shimon Even und Alon Itai "'entdeckt"'. 
+Von ihnen wurde der Algorithmus von Dinitz nicht nur neu ausformuliert und nach einem Übersetzungsfehler zum "'Dinic-Algorithmus"' umgetauft, sondern er wurde so der breiten westlichen, akademischen Welt zugänglich gemacht. 
+Dabei sollte erwähnt werden, dass die Veröffentlichung auf die Even und Itai stießen nur eine stark gekürzte und zusammengefasste Version des Algorithmus enthielt und, wie Dinitz im Nachhinein berichtet "'ein Großteil der Schönheit der bekannten Version -- das Kombinieren von Breiten- und Tiefensuche -- dem Beitrag von Even und Itai geschuldet ist"'~\cite{Dinitz.2006}.
+
+1975 wurde schließlich eine Sammlung der Arbeit zu Flussalgorithmen in einem Buch von Adel'son-Vel'ski (einem von Dinitz' ehemalige Professoren), Dinitz und Karzanov veröffentlicht, welches wiederum 15 Jahre brauchte um auch in der westlichen Welt (auf Russisch) veröffentlicht zu werden, wobei erst 1991 eine Zusammenfassung des Werks auf Englisch erstellt wurde~\cite{Goldberg.1991}.
+
+1979 veröffentlicht Even erstmals seine Version des Algorithmus in seinem Lehrbuch zu Graphenalgorithmen~\cite{Even.2012}\footnote{Die hier zitierte 2. Ausgabe wurde posthum mit Anpassungen von seinem Sohn Guy Even 2012 veröffentlicht}.
+
+\subsubsection*{Das Vorhaben dieser Arbeit}
 
 Der Dinic-Algorithmus nutzt zur Reduktion der Laufzeit die übliche Waffe von schnellen Algorithmen: Das Erstellen und Instandhalten einer geeigneten Datenstruktur.
-In diesem Fall handelt es sich neben dem Residualgraphen um einen Levelgraphen, der zwar mehrfach aufs Neue erstellt, aber geschickt auf das Nötigste reduziert wird.
-So kann ein sogenannter blockierender Fluss anders als in Vorgänger-Algorithmen in jedem Iterationsschritt den existierenden Fluss nicht nur um \emph{einen} kürzesten Pfad erhöhen, sondern gewissermaßen um \emph{so viele kürzeste Pfade wie nur möglich}.
+Der Nachteil des Erstellens und Instandhaltens von aufwändigeren Datenstrukturen ist, dass diese zwar in der Regel Iterationsschritte sparen, aber dafür mehr und/oder kompliziertere Berechnungen pro Schritt erfordern.
+Nachweislich erspart der Ansatz des Dinic-Algorithmus insgesamt eine Menge Operationen und besitzt eine deutlich bessere worst-case-Laufzeit als z.B. der Edmonds-Karp-Algorithmus.
+Jedoch ist es eine Sache rechnerisch im schlimmsten Fall eine kurze Laufzeit zu besitzen, am Ende ist das Ziel aller Algorithmen auf bestimmte Problemstellungen angewendet zu werden.
+Üblicherweise werde die Algorithmen dann nur auf bestimmte Arten von Instanzen angewendet, die selten dem Worst-Case-Szenario entsprechen.
+Somit sollte zusätzlich zur theoretischen Analyse der allgemeinen Laufzeit auch verglichen werden, ob sich der erhöhte Rechenaufwand in bestimmten Anwendungen tatsächlich lohnt.
+Daher umfasst umfasst diese Arbeit zwei große Teile.
 
-Der Nachteil des Erstellens und Instandhalten von aufwändigeren Datenstrukturen ist, dass diese zwar in der Regel Iterationsschritte sparen, aber dafür mehr und kompliziertere Berechnungen pro Schritt erfordern [Zitat?].
-Nachweislich erspart der Levelgraph des Dinic-Algorithmus insgesamt eine Menge Aufwand und besitzt eine deutlich bessere worst-case-Laufzeit als z.B. der Edmonds-Karp-Algorithmus.
-Jedoch ist es eine Sache rechnerisch im allgemeinen Fall eine kurze Laufzeit zu besitzen, aber am Ende ist das Ziel aller Algorithmen auf bestimmte Problemstellungen angewendet zu werden, bei denen jeweils nur bestimmte Arten von Instanzen vorkommen.
-Daher muss zusätzlich zur theoretischen Analyse der allgemeinen Laufzeit auch verglichen werden, ob sich der erhöhte Rechenaufwand in bestimmten Anwendungen tatsächlich lohnt.
-
-\subsubsection*{Entstehung und Verbreitung des Dinic-Algorithmus}
-\label{subsec:historie}
-
-Bereits im Jahr 1962 veröffentlichten Ford und Fulkerson den Ansatz mit augmentierenden Pfaden und lieferten insbesondere Beweise für dessen Korrektheit, mithilfe des Max-Flow-Min-Cut-Theorems\footnote{\cite{Ford.1962}}.
-
-1969 erfand Yefim Dinitz den ersten Algorithmus, der zum ersten mal eine stark polynomielle Lösung für das Max-Flow-Problem bot, sprich eine Laufzeit ermöglichte, die nur noch abhängig von der Größe des Netzwerks war und nicht mehr von den angegebenen Kantenkapazitäten. Wegen des eisernen Vorhangs blieb dieser Fund bei der Veröffentlichung 1970 jedoch im Westen lange unbekannt und so veröffentlichten 1972 Edmonds und Karp unabhängig von den Erkenntnissen von Dinitz einen eigenen Algorithmus, bei dem es sich eher um eine konkretere Umsetzung der Ford-Fulkerson-Methode handelt, die auch stark polynomiell ist.
-
-Erst 1974 wurden die Veröffentlichungen von Yefim Dinitz, sowie von Alexander Karkanov, der im selben Jahr den als Preflow-Push-Algorithmus bekannten Ansatz vorstellte, von Shimon Even und Alon Itai "'entdeckt"'. Von ihnen wurde der Algorithmus von Dinitz nicht nur neu ausformuliert und nach einem Übersetzungsfehler zum "'Dinic's Algoritmus"' umgetauft, sondern er wurde so der breiten westlichen akademischen Welt zugänglich gemacht. Dabei sollte erwähnt werden, dass die Veröffentlichung auf die Even und Itai stießen nur eine stark gekürzte und zusammengefasste Version des Algorithmus enthielt und, wie Dinitz im Nachhinein berichtet "'ein Großteil der Schönheit der bekannten Version -- das Kombinieren von Breiten- und Tiefensuche -- dem Beitrag von Even und Itai geschuldet ist"'\cite{Dinitz.2006}.
-
-1975 wurde schließlich eine Sammlung der Arbeit zu Flussalgorithmen in einem Buch von Adel'son-Vel'ski (einem von Dinits' ehemalige Professoren), Dinits und Karzanov veröffentlicht, welches wiederum 15 Jahre brauchte um auch in der westlichen Welt (auf Russisch) veröffentlicht zu werden, wobei erst 1991 eine Zusammenfassung des Werks auf Englisch erstellt wurde\cite{Goldberg.1991}.
-
-1979 veröffentlicht Even erstmals seine Version des Algorithmus in seinem Lehrbuch zu Graphenalgorithmen\footnote{Die hier zitierte 2. Ausgabe wurde posthum mit Anpassungen von seinem Sohn Guy Even 2012 veröffentlicht \cite{Even.2012}}.
-
-
-Über die 1990er und 2000er Jahre wurden von Goldberg, Orlin, King, Rao, Tarjan zahlreiche Laufzeitverbesserung geliefert, wobei insbesondere die hinter dem Algorithmus liegende Datenstruktur immer komplexer wurde und letzten Endes mit dem anschaulichen Ansatz eines blockierenden Fluss nichts mehr zu tun hat.
-
-
-\subsubsection*{Der Plan}
-
-\TODO{} (No ich!) So komme ich zu meinem Vorhaben für diese Arbeit:
-In einem großen ersten Teil soll der Dinic-Algorithmus von allen Seiten durchleuchtet werden, zunächst in der originalen Version von Yefim Dinitz und schließlich in der Version von Shimon Even und Alon Itai, die Weltberühmtheit erlangte.
+Im ersten Teil soll der Dinic-Algorithmus von allen Seiten durchleuchtet werden, zunächst in der originalen Version von Yefim Dinitz und schließlich in der Version von Shimon Even und Alon Itai, die Weltberühmtheit erlangte.
 Beginnend mit der Beschreibung der Umsetzung, werden Residualgraph und das Erstellen und "'Zurechtschneiden"' des Levelgraphens erklärt, sowie das Finden von blockierenden Flüssen in einem Zusammenspiel von Breiten- und Tiefensuche.
-Daraufhin muss noch der Beweis über die Korrektheit des Algorithmus erfolgen, wobei die grobe Idee des Satzes von Ford-Fulkerson aufgegriffen wird.
-Es folgt ein Beweis der Laufzeit, indem die zwei Schleifenebenen des Algorithmus jeweils untersucht und gezeigt wird, wie effektiv der Algorithmus arbeitet.
+Daraufhin wird die Korrektheit des Algorithmus in beiden Versionen bewiesen, wobei auch die grobe Idee des Satzes von Ford-Fulkerson aufgegriffen wird, gefolgt von dem Beweis der Laufzeit.
+Es wird anschließend die Implementierung und deren Auswirkungen auf die Laufzeit diskutiert, insbesondere soll dabei klar werden, welche Teile des Algorithmus zwar für einen eleganten, theoretischen Beweis sorgen, aber in der Praxis weggelassen werden können.
+Zuletzt wird der Fortschritt bei Max-Flow-Algorithmen beschrieben, die auf die Veröffentlichung des Dinic-Algorithmus folgte, wobei konkret der Algorithmus von Karzanov genauer beleuchtet wird.
 
-Dann wird der Fokus auf die Implementierung und deren Auswirkungen auf Laufzeit gerichtet, insbesondere soll dabei klar werden, welche Teile des Algorithmus zwar für einen schönen theoretischen Beweis sorgen, aber in der Praxis nicht weggelassen werden können.
-Zuletzt kommen dann noch Überlegungen über die möglichen Schwachstellen des Algorithmus, die schließlich überleiten zur Rechenstudie, in welche die herausgearbeiteten Schwachstellen untersucht werden sollen.
-
-In der Rechenstudie wird also der Algorithmus von Dinitz mit anderen Algorithmen verglichen, mindestens mit einer selbstgeschriebenen Implementierung des Edmonds-Karp-Algorithmus, sowie einer möglichst simplen Umsetzung der Ford-Fulkerson-Methode. Um vollständig nachvollziehen zu können, wie, wann und warum ein Algorithmus schneller ist als ein anderer, wird die Rechenstudie jeweils an einer statistisch relevanten Anzahl an Graphen einer gewissen Kategorie durchgeführt. Dabei sind die verschiedenen Kategorien auf drei verschiedene Anwendungsfälle zugeschnitten: Terminplanung, Bilderkennung und Flow-Balanced-Bipartition. Dabei soll die Performance insbesondere über bei steigender Graphgröße verglichen werden. Mithilfe der großen Zahl an Durchführungen soll dann für die verschiedene Graph-Kategorien entschieden werden, wie groß der Nutzen ist und ob es sich in den Fällen lohnt.
+Bevor es im zweiten Teil zur Rechenstudie kommt, wird ein Worst-Case-Szenario aufgezeichnet und erklärt.
+In der Rechenstudie wird der Dinic-Algorithmus mit zwei ähnlichen Algorithmen verglichen, dem Edmonds-Karp-Algorithmus und Karzanovs Algorithmus. 
+Um nachzuvollziehen, wie, wann und warum ein Algorithmus schneller ist als ein anderer, wird die Rechenstudie jeweils an einer statistisch relevanten Anzahl an Graphen gewisser Kategorien durchgeführt. 
+Dabei sind die verschiedenen Kategorien neben dem zuvor beschriebenen Worst-Case-Szenario auf drei verschiedene Anwendungsfälle zugeschnitten: Terminplanung, Bilderkennung und Min-Cut-Bipartition.
+Dabei soll die Entwicklung der Laufzeit bei steigender Größe des Graphen untersucht werden.
+Es soll bei den Anwendungsfällen jeweils entschieden werden, ob sich die Anwendung eines bestimmten Algorithmus besonders lohnt.
 
 
 \end{document}

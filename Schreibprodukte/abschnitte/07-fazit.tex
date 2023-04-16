@@ -1,0 +1,33 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Fazit}
+\label{ch:fazit}
+
+In dieser Arbeit wurde der Dinic-Algorithmus, sowohl in der originalen Version von Yefim Dinitz, als auch in der populären Version von Even und Itai präsentiert und durchleuchtet.
+Dabei wurde zum einen das Prinzip von augmentierenden Pfaden, die einen blockierenden Fluss bilden, eingehend untersucht, zum anderen aber auch wie diese mithilfe eines reduzierten oder einfachen Levelgraphen mithilfe von backtracking schnell gefunden werden können. 
+Dabei ist aufgefallen, dass die Originalversion mathematisch eleganter zu beweisen ist, wohingegen die Umsetzung der Version von Even und Itai simpler und einfacher nachzuvollziehen ist.
+
+Im zweiten Teil der Arbeit wurde der Dinic-Algorithmus (nach Even und Itai) mit zwei ähnlichen Algorithmen verglichen, die jeweils auch blockierende Flüsse konstruieren, den Edmonds-Karp-Algorithmus und den Algorithmus von Karzanov.
+Dabei wurde versucht für verschiedene Anwendungsbeispiele Laufzeitvorhersagen zu treffen über die Entwicklung der Laufzeit bei steigender Größe der Graphen.
+Diese Laufzeitvorhersagen weichen zum größten Teil stark von den Messungen ab.
+
+Die Abweichung war insbesondere überraschend beim eigens dafür konstruierten Worst-Case-Szenario, für welches die projizierten Laufzeiten jeweils den Worst-Case der drei Algorithmen darstellen sollte.
+Trotzdem waren sowohl Edmonds-Karp als auch Karzanov auf diesen Graphen deutlich besser als vorgesehen (jeweils etwa um einen Faktor $|V|^{}.5$).
+Es zeigt sich dadurch, wie schwer es ist Beispiele zu finden oder zu konstruieren, deren Laufzeiten tatsächlich den mathematisch nachgewiesen schlimmstmöglichen Grenzen entsprechen. 
+Im zweiten Anwendungsbeispiel, welches ein \emph{Scheduling}-Problem modellieren sollte (Zuteilung von Veranstaltungen auf Orte und Zeitslots), war der Trend unter den gemessenen Laufzeiten klar erkennbar.
+Wie zu erwarten, fiel der Aufwand weit hinter der Worst-Case-Abschätzung zurück, zeigte jedoch nur geringe Unterschiede zwischen den drei Algorithmen. 
+Dort und im dritten Anwendungsbeispiel, bei dem es sich um eine Anwendung aus der Bildsegmentierung handelt namens GraphCut, stellte sich Dinic als schnellste Option heraus.
+Das widerspricht der Erwartung, dass nur in kleinen Beispielen ein Mehraufwand bei der Initiierung dem komplizierteren Algorithmus von Karzanov einen Nachteil gegenüber Dinic verschafft.
+Darüberhinaus ist aufgefallen, dass beim Algorithmus von Karzanov wahrscheinlich mit größeren Problemen durch Auslöschungsfehlern zu rechnen ist, als bei Edmonds-Karp oder Dinic.
+Im letzten Beispiel, bei dem eine Hauristik zur Lösung des Min-Cut-Bipartition-Problems genutzt wurde (Flow-Balanced-Bipartition, kurz FBB), ließ sich kein Trend erkennen.
+Als Grundlage wurden dabei Schaltkreisspezifikationen genutzt, auf Basis welcher Bipartitionen mit möglichst wenig Querverbindungen gefunden werden sollten.
+
+Es wird daher vermutet, dass nur in sehr kontrollierten Anwendungen, bei der sich die Struktur der Graphen fundamental ähnelt, konkrete Vorhersagen über die Laufzeit der untersuchten Flussalgorithmen getroffen werden können.
+In dieser Arbeit wurden jedoch nur drei der zahlreichen Flussalgorithmen untersucht, ein vielversprechender nächster Schritt wäre in einer ähnlichen Studie anhand von konkreten Anwendungsbeispielen mehrere Push-Relabel-Algorithmen zu vergleichen, die mit unterschiedlichen Heuristiken arbeiten.
+Dazu sei gesagt, dass dies keine neue Idee ist, was wenig überraschend angesichts des Alters der Algorithmen ist.
+Neu dagegen ist der Algorithmus in fast linearer Zeit aus dem Jahre 2022~\cite{chen2022maximum}, für den sich möglicherweise trotz des numerisch geprägten Ansatzes bestimmte Verhaltensweisen abhängig von der Graphstruktur erkennen oder sogar nachweisen lassen.
+
+
+\end{document}

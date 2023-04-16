@@ -1,0 +1,41 @@
+\begin{tikzpicture}
+	\node [dot] (q_strich) at (0,0) {$q'$};
+	\node [dot] (p) at (0,4) {$p$};
+	\node [dot] (q) at (6,0) {$q$};
+	\node [dot] (p_strich) at (6,4) {$p'$};
+	\node [point] (1) at (2,1){};	
+	\node [point] (2) at (2,1.5){};	
+	\node [point] (3) at (2,2){};	
+	\node [point] (4) at (2,2.5){};
+	\node [point] (5) at (2,3){};	
+	\node [point] (_1) at (4,1){};	
+	\node [point] (_2) at (4,1.5){};	
+	\node [point] (_3) at (4,2){};	
+	\node [point] (_4) at (4,2.5){};
+	\node [point] (_5) at (4,3){};	
+	\foreach \v in {1,2,3,4,5}{
+       \path[edges] (p) edge (\v);
+  	}	
+	\foreach \v in {_1,_2,_3,_4,_5}{
+       \path[edges] (\v) edge (q);
+  	}
+  	\path [edges, red]
+  		(1) edge (_1)
+  		(1) edge (_2)
+  		(2) edge (_1)
+  		(2) edge (_4)
+  		(3) edge (_2)
+  		(3) edge (_5)
+  		(4) edge (_3)
+  		(4) edge (_5)
+  		(5) edge (_3)
+  		(5) edge (_4);
+
+	\path[edges] (p) edge node foreach \p in {0.25,0.5,0.75} [point, pos=\p] {} (p_strich);
+	\path[edges] (q_strich) edge node foreach \p in {0.25,0.5,0.75} [point, pos=\p] {} (q);
+
+	\node (blub) at (3,3.3) {\color{red}$c = 1$};
+	\node (blub) at (3,-.5) {$c = (\l + 1) \cdot m \cdot n$};
+
+
+\end{tikzpicture}	

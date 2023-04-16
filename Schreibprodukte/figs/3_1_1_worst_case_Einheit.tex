@@ -1,0 +1,31 @@
+\begin{tikzpicture}
+	\node [dot] (u) at (0,-1) {$u$};
+	\node [dot] (v) at (3,-1) {$v$};
+	\node (x1) at (.9,-.6) {};
+	\node (x2) at (.9,-1.4) {};
+	\node (x3) at (2.1,-.6) {};
+	\node (x4) at (2.1,-1.4) {};
+	\path[edges]
+		(u) edge[-, shorten >=1pt] (x1)
+		(u) edge[-, red, shorten >=1pt] (x2)
+		(x3) edge[shorten <=1pt] (v)
+		(x4) edge[shorten <=1pt, red] (v);
+	\draw (.75,-1.5) rectangle (2.25,-0.5);
+	\node (h) at (1.5,-1) {\large{$H(i)$}};
+
+	\node [dot] (new_u) at (-1,-4) {$u$};
+	\node [dot] (new_v) at (4,-4) {$v$};
+	\path (new_u) arc [x radius=2.5, y radius=1, start angle=180, end angle=0]
+		node foreach \p in {0.1428,0.2142,...,0.9} [point, pos=\p] {};
+	\draw [thick, -{Stealth[length=1.5mm]}, shorten <=3mm, shorten >=3mm] (new_u) arc [x radius=2.6, y radius=1.4, start angle=165, end angle=15] ;
+	\node (blub) at (1.25,-2.7) {$c = (\l + 1) \cdot m \cdot n$};
+	\node [point] (u_1) at (0.5,-4.5) {};
+	\node [point] (u_2) at (2.5,-4.5) {};
+	\path[edges]
+		(new_u) edge[red] (u_1)
+		(u_1) edge[red] node [below] {\color{red}$c = i \cdot m \cdot n$} (u_2)
+		(u_2) edge[red] (new_v);
+	\
+	
+
+\end{tikzpicture}

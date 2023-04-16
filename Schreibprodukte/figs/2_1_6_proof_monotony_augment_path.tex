@@ -1,0 +1,67 @@
+
+\begin{tikzpicture}
+	\node [dot] (s) at (0,0) {$s$};
+	\node [dot] (1) at (1.5,1) {1};
+	\node [dot] (2) at (1.5,-1) {2};
+	\node [dot] (3) at (3,1) {3};
+	\node [dot] (4) at (3,-1) {4};
+	\node [dot] (t) at (4.5,1) {$t$};
+	\node [dot] (5) at (4.5,-1) {5};
+	\node [dot] (6) at (6,0) {6};
+	\node (.) at (0,-0.75) {$\underbrace{}_{V_0}$};
+	\node (.) at (1.5,-1.75) {$\underbrace{}_{V_1}$};
+	\node (.) at (3,-1.75) {$\underbrace{}_{V_2}$};
+	\node (.) at (4.5,-1.75) {$\underbrace{}_{V_3}$};
+	\node (.) at (6,-0.75) {$\underbrace{}_{V_4}$};
+	\path[edges]
+		(s) edge 				(1)
+		(s) edge[bend right=10, red]	(2)
+		(1) edge[bend right=10] 	(3)
+		(2) edge[bend right=10]	(s)
+		(2) edge[red] 			(3)
+		(2) edge[bend right=10]	(4)
+		(3) edge[bend right=10]	(1)
+		(3) edge[bend right=10]	(4)
+		(3) edge	[red]			(t)
+		(4) edge[bend right=10]	(2)
+		(4) edge	[bend right=10]	(3)
+		(4) edge					(t)
+		(4) edge					(5)
+		(5) edge					(t)
+		(5) edge					(6)
+		(t) edge	[bend right=10]	(6)
+		(6)	edge	[bend right=10]	(t);
+	\node [dot] (s) at (8,0) {$s$};
+	\node [dot] (1) at (9.5,1) {1};
+	\node [dot] (2) at (9.5,-1) {2};
+	\node [dot] (3) at (11,1) {3};
+	\node [dot] (4) at (11,-1) {4};
+	\node [dot] (t) at (12.5,1) {$t$};
+	\node [dot] (5) at (12.5,-1) {5};
+	\node [dot] (6) at (14,0) {6};
+	\node (.) at (8,-0.75) {$\underbrace{}_{V_0}$};
+	\node (.) at (9.5,-1.75) {$\underbrace{}_{V_1}$};
+	\node (.) at (11,-1.75) {$\underbrace{}_{V_2}$};
+	\node (.) at (12.5,-1.75) {$\underbrace{}_{V_3}$};
+	\node (.) at (14,-0.75) {$\underbrace{}_{V_4}$};
+	\path[edges]
+		(s) edge[red]			(1)
+		(s) edge[bend right=10]	(2)
+		(1) edge[bend right=10, red]	(3)
+		(2) edge[bend right=10]	(s)
+		(2) edge[bend right=10] 	(3)
+		(2) edge[bend right=10, red]	(4)
+		(3) edge[bend right=10]	(1)
+		(3) edge[bend right=10, line width=0.8mm, red] (2)
+		(3) edge[bend right=10]	(4)
+		(4) edge[bend right=10]	(2)
+		(4) edge[bend right=10]	(3)
+		(4) edge[red]			(t)
+		(4) edge					(5)
+		(5) edge					(t)
+		(5) edge					(6)
+		(t) edge[line width=0.8mm](3)
+		(t) edge	[bend right=10]	(6)
+		(6)	edge	[bend right=10]	(t);
+\end{tikzpicture}
+

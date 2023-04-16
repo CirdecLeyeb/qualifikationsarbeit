@@ -10,7 +10,7 @@
 \subsection*{Definition von Netzwerk, Fluss und Residualkapazität}
 
 In diesem Kapitel werden die theoretischen Grundlagen rund um den Dinic-Algorithmus diskutiert. 
-Das Zentrum der Arbeit bilden dabei die Netzwerke und Flüsse, die im Folgenden untersucht werden.
+Im Zentrum der Arbeit stehen dabei die Netzwerke und Flüsse, die im Folgenden untersucht werden.
 Um Eindeutigkeit und Klarheit zu garantieren, werden zunächst die beiden grundlegenden Begriffe definiert.
 
 \begin{definition}
@@ -280,8 +280,8 @@ Jeder $s$-$t$-Pfad $P'$ in $G_\new{f}$, der keine neue Kante $(v,u)$ mit $c_\old
 
 \begin{figure}[h]
 	\centering
-	%\input{../figs/2_1_6_proof_monotony_augment_path}
-	\includegraphics[width=0.8\textwidth]{../figs/2_1_6_proof_monotony_augment_path}
+	\input{../figs/2_1_6_proof_monotony_augment_path}
+	%\includegraphics[width=0.8\textwidth]{../figs/2_1_6_proof_monotony_augment_path}
 	\caption{Veranschaulichung der Unterteilung eines Residualgraphens in $V_i$}
 	\label{fig:Beweis_monotonie_augment_pfad}
 \end{figure}
@@ -355,7 +355,7 @@ Aus dem gleichen Grund gilt für $\l < \text{dist}(s,t)$, dass $\reduct{V}(\l) =
 Andererseits gilt für $\l' \geq \text{dist}(s,t)$, dass es mindestens einen $s$-$t$-Pfad gibt, auf dem alle Knoten $v$ erfüllen, dass $\text{dist}(s,v) + \text{dist}(v,t) \leq \l$. Damit ist $\reduct{V}(\l) \not = \emptyset$
 \end{proof}
 
-Der reduzierte Levelgraph wird durch eine gewöhnliche Breitensuche von $s$ aus und eine inverse Breitensuche von $t$ aus aufgebaut. Die erste Breitensuche dient zur Bestimmung der Werte $\text{dist}(s,v)$. Bei der inversen Breitensuche werden statt der ausgehenden nur die jeweils in einen Knoten eingehenden Kanten untersucht. Dabei werden die Knoten und Kanten in $\reduct{G}$ aufgenommen, die die Anforderungen erfüllen, also von einem Level zum nächsten führen.
+Der reduzierte Levelgraph wird durch eine gewöhnliche Breitensuche von $s$ aus und eine inverse Breitensuche von $t$ aus aufgebaut. Der Vorgang wird in Algorithmus~\ref{alg:redLevelG} formalisiert und in Abbildung~\ref{fig:Beispiel_reduz_levGraph} wird die Durchführung an einem Beispiel dargestellt. Die erste Breitensuche dient zur Bestimmung der Werte $\text{dist}(s,v)$. Im Beispiel sind die Kanten rot markiert, die zu einer Levelmarkierung führen, siehe Zeile~\ref{alg:line:level_mark} im Algorithmus. Bei der inversen Breitensuche werden statt der ausgehenden nur die jeweils in einen Knoten eingehenden Kanten betrachtet. Dabei werden die Knoten und Kanten in $\reduct{G}$ aufgenommen, die die Anforderungen erfüllen, also von einem Level zum nächsten führen. Diese Kanten sind im Beispiel blau markiert und bilden am Ende den reduzierten Levelgraphen.
 
 \begin{algorithm}
 \caption{Reduzierten Levelgraph erstellen (CREATE\textunderscore{}LEVELGRAPH)}
@@ -370,7 +370,7 @@ $\reduct{E} \gets \emptyset$\;
 dist$(s,s) \gets 0$\;
 \For{$(u,v)$ in BFS on $E_f$ from $s$}{
 	\If{dist$(s,v) =  \infty$}{
-		dist$(s,v) = \text{dist}(s,u) + 1$\;
+		dist$(s,v) \gets \text{dist}(s,u) + 1$ \label{alg:line:level_mark}\;
 	}
 }
 \If{dist$(t) \not = \infty$}{
@@ -385,13 +385,23 @@ dist$(s,s) \gets 0$\;
 
 \begin{figure}[h]
 	\centering
-	%\input{../figs/2_2_2_red_levGraph_creation}
-	\includegraphics[width=0.8\textwidth]{../figs/2_2_2_red_levGraph_creation}
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering    
+		\input{../figs/2_2_2a_red_levGraph_creation}
+		\caption{Residualgraph}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering    
+		\input{../figs/2_2_2b_red_levGraph_creation}
+		\caption{Residualgraph nach Abstand sortiert}
+	\end{subfigure}
 	\caption{Erstellung eines reduzierten Levelgraphen}
 	\label{fig:creation_reduz_levGraph}
 \end{figure}
 
-\begin{lemma} Mit der Funktion CREATE\textunderscore{}LEVELGRAPH wird ein Graph erstellt, der dem in Definition~\ref{def:reduzLevelGraph} definierten reduzierten Levelgraph entspricht.
+
+\begin{lemma} Mit Algorithmus~\ref{alg:redLevelG} wird ein Graph erstellt, der einem in Definition~\ref{def:reduzLevelGraph} definierten reduzierten Levelgraph entspricht.
 \end{lemma}
 
 \begin{proof}
@@ -428,9 +438,8 @@ $P \gets \emptyset$\;
 }
 \For{$(u,v) \in P$}{
 	$c_f(u,v) \gets c_f(u,v) - \gamma$\;
-	$c_f(v,u) \gets c_f(v,u) + \gamma$\;
+	$c_f(v,u) \gets c_f(v,u) + \gamma$ \tcc*[r]{Der Fluss wird am Ende aus $c_f$ berechnet}
 }
-\tcc*[r]{Der Fluss wird am Ende aus $c_f$ berechnet}
 \end{algorithm}
 
 Wenn lediglich die saturierten Kanten aus dem gespeicherten Graphen entnommen würden, würden einige Sackgassen entstehen und vor der Augmentierung müsste die Pfadsuche wieder aufwändiger gestaltet werden oder der Levelgraph müsste neu erstellt werden. Um das zu verhindern, wird nach dem Augmentieren aufgeräumt, sodass der gespeicherte Graph auch unter dem augmentierten Fluss dem reduzierten Levelgraphen entspricht. 
@@ -475,14 +484,14 @@ $\reduct{V} \gets \reduct{V} \setminus V_{\text{obsolet}}$\;
 	\label{fig:reduz_levGraph_trimming}
 \end{figure}
 
-\begin{lemma} Wenn ein Fluss $f$ mit der Funktion AUGMENT augmentiert wird und dann mit den resultierenden saturierten Kanten die Funktion TRIMM aufgerufen wird, entspricht der gespeicherte Graph genau $\reduct{G}(\l)$, wobei $\l = \text{dist}(s,t)$ vor der Augmentierung.
+\begin{lemma} Wenn ein Fluss $f$ Algorithmus~\ref{alg:augmentLevelG} entsprechend augmentiert wird und dann mit den resultierenden saturierten Kanten Algorithmus~\ref{alg:trimLevelG} aufgerufen wird, entspricht der gespeicherte Graph genau $\reduct{G}(\l)$, wobei $\l = \text{dist}(s,t)$ vor der Augmentierung.
 \label{th:augment_levelG_correct}
 \end{lemma}
 
 \begin{proof} Wie in Satz~\ref{th:redLevelGraph_union} bewiesen, besteht der reduzierte Levelgraph nach Konstruktion aus der Vereinigung aller kürzesten Pfade im Residualgraphen. Bereits in Satz~\ref{th:augment_makes_longer_path} wurde bewiesen, dass beim Augmentieren entlang eines kürzesten Pfades der Länge $\l$ kein neuer augmentierender Pfad mit Länge kleiner oder gleich $\l$ entstehen kann.
 
 Im Residualgraphen verschwinden durch das Augmentieren alle saturierten Kanten, weshalb für den reduzierten Levelgraphen alle $s$-$t$-Pfade, die diese Kanten enthalten, keine mehr eine Rolle spielen. Anders herum bedeutet es, dass in $\reduct{G}$ genau die Kanten bleiben, die auf einem $s$-$t$-Pfad liegen, in dem keine saturierte Kante ist.
-Beide Wartschlangen werden mit $Sat$ initiiert. Anschließend werden nur Kanten hinzugefügt, die von einem Endpunkt einer entfernten Kante ausgehen, oder zu einem Startpunkt einer entfernten Kante hinführen.
+Beide Warteschlangen werden mit $Sat$ initiiert. Anschließend werden nur Kanten hinzugefügt, die von einem Endpunkt einer entfernten Kante ausgehen, oder zu einem Startpunkt einer entfernten Kante hinführen.
 Es können also nur Kanten entfernt werden, von denen es einen Pfad im veralteten Levelgraphen zu einer saturierte Kante gibt, oder umgekehrt zu denen es einen Pfad von einer solchen gibt.
 Eine Kante $(u,v)$, die auf einem $s$-$t$-Pfad liegt, in dem keine saturierte Kante ist, wird nicht entfernt, da es zu jedem Zeitpunkt der Schleife an beiden Endpunkten noch die ein-/ausgehenden Kanten des Pfades liegen. Dadurch werden von $u$ und $v$ die Bedingungen in Zeilen 7 und 17 nie erfüllt und die Kante kann nicht entfernt werden.
 \TODO{} Nicht glücklich mit der Formulierung, vllt was zu s und t sagen?
@@ -557,11 +566,11 @@ Während Yefim Dinitz mit dem reduzierten Levelgraphen eine möglichst reine Dat
 	\label{def:einfachLevelGraph}
 	Für ein Residualgraphen $G_f$ und $\l \in \N$ erfüllt ein einfacher Levelgraph der Länge $\l$ folgende Eigenschaften, wobei $\level{G}(\l) = (\level{V}(\l), \level{E}(\l))$ :
 	\begin{itemize}
-		\item $\reduct{G}(\l) \subset \level{G}(\l) \subset G_f$
+		\item $\reduct{G}(\l) \subseteq \level{G}(\l) \subseteq G_f$
 		\item $\forall (u,v)$ von $s$ in $\level{G}(\l)$ erreichbar$: \text{dist}(s,u) + 1 = \text{dist}(s,v)$ (Abstandsbedingung)
 		\item $\forall P$ als $s$-$v$-Pfad in $\level{G}(\l): |P| \leq \l$ (Pfadbeschränkung)
 	\end{itemize}
-	Der Einfachheit halber ist $\level{G} = \level{G}(\l)$ für $\l = \text{dist}(s,t)$
+	Der Einfachheit halber ist $\level{G} = \level{G}(\text{dist}(s,t))$
 \end{definition}
 
 Wie in Abbildung~\ref{fig:Beispiel_einfach_levGraph} zu sehen ist, sind die Anforderungen an den einfachen Levelgraphen nicht besonders hoch. Relevant ist nur der von $s$ erreichbare Teil, weshalb zum Beispiel die von Knoten $3$ ausgehenden Kanten die Abstandsbedingung verletzen können. Inbesondere gibt es nicht, wie beim reduzierten Residualgraphen $\reduct{G}$ zu jedem Residualnetzwerk einen eindeutigen Graphen.
@@ -574,11 +583,11 @@ Wie in Abbildung~\ref{fig:Beispiel_einfach_levGraph} zu sehen ist, sind die Anfo
 	\label{fig:Beispiel_einfach_levGraph}
 \end{figure}
 
-\begin{lemma}Wenn in einem einfachen Levelgraphen $\level{G}(\l)$, $s$ keine ausgehenden Kanten besitzt, so gibt es im dahinteriegendem Residualgraphen $G_f$ keinen augmentierenden Pfad mit einer Länge von $\l$ oder weniger.
+\begin{lemma}Wenn in einem einfachen Levelgraphen $\level{G}(\l)$, $s$ keine ausgehenden Kanten besitzt, so gibt es im Residualgraphen $G_f$ keinen augmentierenden Pfad mit einer Länge von $\l$ oder weniger.
 \end{lemma}
 
 \begin{proof}
-Da $\reduct{G}(\l) \subset \level{G}(\l)$ folgt daraus, dass $s$ keine ausgehenden Kanten in $\reduct{G}(\l)$ besitzt. Daraus folgt notwendigerweise, dass es keinen $s$-$t$-Pfad mit einer Länge von $\l$ oder weniger in $G_f$ geben kann, da dieser sonst inklusive der von $s$ ausgehenden Kante in $\reduct{G}(\l)$ enthalten wäre.
+Da $\reduct{G}(\l) \subseteq \level{G}(\l)$ folgt daraus, dass $s$ keine ausgehenden Kanten in $\reduct{G}(\l)$ besitzt. Daraus folgt notwendigerweise, dass es keinen $s$-$t$-Pfad mit einer Länge von $\l$ oder weniger in $G_f$ geben kann, da dieser sonst inklusive der von $s$ ausgehenden Kante in $\reduct{G}(\l)$ enthalten wäre.
 \end{proof}
 
 Der einfache Levelgraph kann durch eine Breitensuche von $s$ aus aufgebaut werden. Es werden alle neuentdeckten Knoten mit dem Abstand zu $s$ versehen und, falls der Knoten bereits bekannt ist, wird die Kante hinzugefügt, wenn sie, wie im Levelgraph erwünscht, von einem Level zum nächsten führt. Die Breitensuche wird abgebrochen, sobald keine relevanten Kanten mehr gefunden werden können. Das ist der Fall, wenn der aktuelle Knoten auf einer Höhe mit $t$ liegt. Das Vorgehen wird in Algorithmus~\ref{alg:einfachLevelG} beschrieben. Es wird hier also die inverse Breitensuche weggelassen, die in der Originalversion den Levelgraphen reduzierte.
@@ -612,19 +621,34 @@ dist$(s,s) \gets 0$\;
 \end{lemma}
 
 \begin{proof}
-Da $\level{G}$ von $s$ aus per Breitensuche erstellt wird, sind alle Kanten in $\level{E}$ von $s$ aus erreichbar.
-Durch die Klauseln in Zeile 11 und 14 wird jedoch sichergestellt, dass nur Kanten $(u,v)$ aufgenommen werden, die $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ erfüllen.
-Da obendrauf die Breitensuche durch die Bedingungsklausel in Zeile 8 gestoppt wird, sobald ein Kante gefunden wird, die von einem Knoten ausgeht, der genauso weit von $s$ ist wie $t$, ist es unmöglich, dass ein Pfad $P$ entsteht wird mit $|P| > \text{dist}(s,t)$. 
+Da der erstellte Graph $\level{G}$ von $s$ aus per Breitensuche erstellt wird, sind alle Kanten in $\level{E}$ von $s$ aus erreichbar.
+Durch die Bedingungen in Zeile 11 und 14 wird jedoch sichergestellt, dass nur Kanten $(u,v)$ aufgenommen werden, die $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ erfüllen.
+Da obendrein die Breitensuche durch die Bedingung in Zeile 8 gestoppt wird, sobald ein Kante gefunden wird, die von einem Knoten ausgeht, der genauso weit von $s$ ist wie $t$, ist es unmöglich, dass ein Pfad $P$ entsteht mit $|P| > \text{dist}(s,t)$. 
 
-Während $\level{G} \subset G_f$ trivial ist, so ergibt sich $\reduct{G} \subset \level{G}$ im Vergleich mit Algorithmus~\ref{alg:redLevelG}. Dort werden von den in der ersten Breitensuche erreichbaren Kanten $(u,v)$ nur jene in $\reduct{G}$ aufgenommen, die in der inversen Breitensuche gefunden werden und $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ erfüllen.
-In $\level{E}$ hingegen werden alle Kanten aufgenommen, die in der ersten Breitensuche erreichbar sind und die Abstandsbedingung erfüllen. Das bedeutet, dass jede Kante, die in $\reduct{G}$ aufgenommen wird, auch in $\level{G}$ aufgenommen wird.
+Während $\level{G} \subseteq G_f$ trivial ist, so ergibt sich $\reduct{G} \subseteq \level{G}$ aus der Definition von reduzierten Levelgraphen (Def~\ref{def:reduzLevelGraph}). Alle Knoten $v \in \reduct{V}$ müssen die Bedingung $\text{dist}(s,v) \leq \text{dist}(s,t)$ erfüllen und alle Kanten $(u,v) \in \reduct{E}$ erfüllen $\text{dist}(s,u) + 1 = \text{dist}(s,v)$. Daraus folgt 
+$$\forall (u,v) \in \reduct{E} : \text{dist}(s,u) + 1 = \text{dist}(s,v) \leq \text{dist}(s,t)$$
+Bei der Breitensuche in Algorithmus~\ref{alg:einfachLevelG} werden, wie zuvor implizit festgestellt alle Kanten hinzugefügt, die diese Aussage erfüllen. 
+Also ist $\reduct{G}$ im erstellten Graphen $\level{G}$ enthalten und es handelt sich tatsächlich um einen einfachen Levelgraphen. 
 \end{proof}
 
-Der Hauptnutzen des Aufräumen in der Originalversion des Dinic Algorithmus war, dass das Augmentieren besonders simpel gestaltet werden konnte und immer nach $\l$ Schritten zu einem augmentierenden Pfad geführt hat.
-Beim Augmentieren im einfachen Levelgraphen muss hingegen mit Sackgassen gerechnet werden. Dazu kommt, dass der ganze Prozess etwas kompakter gestaltet wird, als zuvor: 
-Statt nach jeder Augmentierung oder Sackgasse von vorne bei $s$ zu beginnen, werden nur so viele Schritte rückwärts gemacht wie nötig um den nächstmöglichen Pfad zu prüfen. 
+In Abbildung~\ref{fig:Beispiel_reduz_vs_einfach_levGraph} wird der Unterschied zwischen $\level{G}$ und $\reduct{G}$ veranschaulicht. 
+Bei der Erstellung von beiden wird mit einer Breitensuche gestartet um den Graphen nach Abstand zu sortieren. 
+Während im einfachen Levelgraphen alle Kanten aufgenommen werden, die die Abstandsbedingung erfüllen, werden in $\reduct{G}$ nur die Kanten aufgenommen, die auch bei der inversen Breitensuche von $t$ aus gefunden werden.
+So kommt es, dass $\reduct{G}$ (in blau) ausschließlich aus den kürzesten $s$-$t$-Pfaden besteht, und die Kante $(2,5)$ obwohl während der Breitensuche gefunden, nicht in $\reduct{G}$ aufgenommen.
 
-Dafür wird der temporäre Pfad als Liste $P$ gespeichert, wobei Kanten hinten angehängt werden können ("'add"') und das letzte Element in einem Schritt gleichzeitig zurückgegeben und aus der Liste entfernt werden kann ("'pop"'). Sobald kein Nachfolger mehr zu finden ist, wird geprüft, ob der gefundene Pfad zu $t$ oder in eine Sackgasse führt. 
+\begin{figure}[h]
+	\centering
+	\input{../figs/2_3_2_reduz_vs_einfach_levGraph_example}
+%	\includegraphics[width=0.8\textwidth]{../figs/2_3_2_reduz_vs_einfach_levGraph_example}
+	\caption{Vergleich reduzierter und einfacher Levelgraph}
+	\label{fig:Beispiel_reduz_vs_einfach_levGraph}
+\end{figure}
+
+Der Hauptnutzen des Aufräumen in der Originalversion des Dinic-Algorithmus war, dass das Augmentieren besonders simpel gestaltet werden konnte und immer nach $\l$ Schritten zu einem augmentierenden Pfad geführt hat.
+Beim Augmentieren im einfachen Levelgraphen muss hingegen mit Sackgassen gerechnet werden. Dazu kommt, dass der ganze Prozess etwas kompakter gestaltet wird, als zuvor: 
+Statt nach jeder Augmentierung oder Sackgasse von vorne bei $s$ zu beginnen, werden nur so viele Schritte rückwärts gemacht wie nötig um den nächstmöglichen Pfad zu prüfen (\emph{backtracking}). 
+
+Dafür wird der temporäre Pfad als Liste $P$ gespeichert, wobei Kanten hinten angehängt werden können ($add$) und das letzte Element in einem Schritt gleichzeitig zurückgegeben und aus der Liste entfernt werden kann ($pop$). Sobald kein Nachfolger mehr zu finden ist, wird geprüft, ob der gefundene Pfad zu $t$ oder in eine Sackgasse führt. 
 Falls $P$ zu $t$ führt, handelt es sich um einen zulässigen Pfad und der Fluss wird (indirekt über die Residualkapazitäten) augmentiert und alle saturierten Kanten werden daraufhin entfernt. Andernfalls handelt es sich um eine Sackgasse und nur die letzte Kante wird entfernt.
 Die Pfad wird soweit gekürzt, bis alle aufgelisteten Kanten wieder im Graphen enthalten sind. 
 Algorithmus~\ref{alg:augmenteinfachLevelG} zusammengetragen.
@@ -665,21 +689,21 @@ $u \gets s$\;
 }
 \end{algorithm}
 
-\begin{lemma} Nach jeder Iteration der äußeren Schleife in AUGMENT\textunderscore{}COMPACT entspricht der gespeicherte Graph weiterhin einem einfachen Levelgraphen.
+\begin{lemma} Nach jeder Iteration der äußeren Schleife in Algorithmus~\ref{alg:augmenteinfachLevelG} entspricht der gespeicherte Graph weiterhin einem einfachen Levelgraphen.
 \end{lemma}
 
 \begin{proof}
 Zunächst einmal wird festgehalten, dass bei jedem Schleifendurchlauf die einzige Änderungen am gespeicherten Graphen aus dem Entfernen der Kanten $E_{\text{obsolet}}$ besteht. Daher kann die Pfadbeschränkung nicht verletzt werden. 
 Außerdem kann die Abstandsbedingung nicht verletzt werden, da für einen Knoten $v$, für alle eingehende Kante $(u,v)$, zwei Möglichkeiten gibt. Entweder erfüllt $(u,v)$ die Abstandsbedingung oder $u$ ist von $s$ nicht erreichbar. Durch Entfernen von Kanten ändert sich $\text{dist}(s,v)$ daher nur, wenn $v$ keine eingehenden Kanten mehr besitzt, die von $s$ erreichbar sind.
 
-Wenn am Ende der Pfadsuche der gefundene Pfad $P$ nicht in $t$ endet und die letzte Kante $e$ entfernt wird, kann es sich bei $e$ nur um eine Sackgasse in $\level{G}$ handeln. Daher kann $e$ auch nicht in $\reduct{G}(\l)$ enthalten sein, da es sonst Teil eines $s$-$t$-Pfades wäre. Also wird $\reduct{G}(\l) \subset \level{G}(\l)$ erhalten. Da in diesem Fall der Residualgraph nicht geändert wird gilt auch weiterhin $\level{G}(\l) \subset G_f$.
+Wenn am Ende der Pfadsuche der gefundene Pfad $P$ nicht in $t$ endet und die letzte Kante $e$ entfernt wird, kann es sich bei $e$ nur um eine Sackgasse in $\level{G}$ handeln. Daher kann $e$ auch nicht in $\reduct{G}(\l)$ enthalten sein, da es sonst Teil eines $s$-$t$-Pfades wäre. Also wird $\reduct{G}(\l) \subseteq \level{G}(\l)$ erhalten. Da in diesem Fall der Residualgraph nicht geändert wird gilt auch weiterhin $\level{G}(\l) \subseteq G_f$.
 
-Wenn stattdessen durch die Pfadsuche ein augmentierender Pfad gefunden wird, verschwinden durch die Augmentierung alle saturierte Kanten in $G_f$. Diese werden dann auch als $E_{\text{obsolet}}$ entfernt, weshalb weiterhin $\level{G}(\l) \subset G_f$. Da $\reduct{G}(\l)$ keine saturierten Kanten enthalten kann, wird $\reduct{G}(\l) \subset \level{G}(\l)$ durch das Entfernen weiter eingehalten.
+Wenn stattdessen durch die Pfadsuche ein augmentierender Pfad gefunden wird, verschwinden durch die Augmentierung alle saturierte Kanten in $G_f$. Diese werden dann auch als $E_{\text{obsolet}}$ entfernt, weshalb weiterhin $\level{G}(\l) \subseteq G_f$. Da $\reduct{G}(\l)$ keine saturierten Kanten enthalten kann, wird $\reduct{G}(\l) \subseteq \level{G}(\l)$ durch das Entfernen weiter eingehalten.
 
 Das Entfernen von $E_{\text{obsolet}}$ verletzt somit keine der drei Eigenschaft, die den einfachen Graphen definieren.
 \end{proof}
 
-\begin{korollar} Nach einem Aufruf von AUGMENT\textunderscore{}COMPACT auf einen einfachen Levelgraphen $\level{G}$ der Länge $\l$ gibt es keinen augmentierenden Pfad der Länge $\l$ mehr.
+\begin{korollar} Nach einem Aufruf von Algorithmus~\ref{alg:augmenteinfachLevelG} auf einen einfachen Levelgraphen $\level{G}$ der Länge $\l$ gibt es keinen augmentierenden Pfad der Länge $\l$ mehr.
 \end{korollar}
 
 \begin{proof}
