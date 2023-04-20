@@ -224,7 +224,7 @@ Nach Definition wird $\mathcal{O}$ so bestimmt, dass die Kanten, die aus $\mathc
 Das heißt, tendenziell werden eher die benachbarten Pixel getrennt, die große Farbwertunterschiede aufweisen, da dort besonders niedrige Kapazitäten vorliegen.
 Andersherum sind eher Pixel in $\mathcal{O}$ enthaten, deren Farbwerte mit großer Wahrscheinlichkeit zum Objekt gehören, da dadurch die Kante zu $Obj$ eine sehr hohe Kapazität erhält.
 
-Bei der Rechenstudie wurde eine große Menge Aufnahmen von Drohnen im Flug analysiert, die basierend auf Videodaten mit Echtzeiterkennung von Flugobjekten~\cite{Svanstrm.2020} erstellt wurden und online zugänglich sind~\cite{air_object_data.link}.
+Bei der Rechenstudie wurde eine große Menge Aufnahmen von Drohnen im Flug analysiert, die basierend auf Videodaten mit Echtzeiterkennung von Flugobjekten~\cite{Svanstrm.2020} erstellt wurden und online zugänglich sind~\cite{img_database.link}.
 Wie und mit welchen Parametern die Daten letzendlich verarbeitet wurden, ist in den angehängten Programmdateien festgehalten.
 
 Ein interessanter, abschließender Gedanke zum Prinzip GraphCut ist, dass sich das Konzept nahtlos auch auf dreidimensionale Daten erweitern lässt. Obwohl nur schwer auf Papier darstellbar, könnte Objekterkennung auf diese Weise auch in Aufnahmen eines dreidimensionalen Raums durchgeführt werden, da analog mit benachbarten Datenwerten, gesicherten Hintergrundwerten und Histogrammen von erwarteten Werten gearbeitet werden kann.
@@ -324,7 +324,7 @@ Falls es sich um $s$ oder $t$ handelt, muss der entsprechende Knoten unter den �
 In diesem Fall muss von vorne begonnen werden.
 Wäre in Abbildung~\ref{fig:fbb_beispiel_ablauf} im letzten Schritt $v_6$ nicht im minimalen Schnitt enthalten ($X$ wäre dennoch ein minimaler Schnitt) und $(s,v_3)$ wäre mit $(t,v_4,v_5)$ kontrahiert worden, dann wäre keine annehmbare Lösung mehr möglich gewesen.
 
-Für die Rechenstudie wurden als Datensatz die Benchmark-Spezifikationen von ISCAS'85~\ref{ISCAS85} und ISCAS'89~\ref{ISCAS89}, sowie ITC'99~\ref{ITC99} genutzt\footnote{Leider sind die ursprünglichen Webseiten, auf denen die Spezifikationen hochgeladen wurden, nicht mehr aktiv, stattdessen wurden die Dateien aus einem privaten Verzeichnis abgerufen~\cite{BENCH.link}}.
+Für die Rechenstudie wurden als Datensatz die Benchmark-Spezifikationen von ISCAS'85~\cite{ISCAS.85} und ISCAS'89~\cite{ISCAS.89}, sowie ITC'99~\cite{ITC.99} genutzt\footnote{Leider sind die ursprünglichen Webseiten, auf denen die Spezifikationen hochgeladen wurden, nicht mehr aktiv, stattdessen wurden die Dateien aus einem privaten Verzeichnis abgerufen~\cite{benchmarks.link}}.
 Da bei der Anwendung der Heuristik auch ein gewisses Maß an Zufall eine Rolle spielt, wurde darauf geachtet, dass FBB für jeden der drei Algorithmen auf jedem Schaltkreis mehrfach durchgeführt wurde.
 
 \subsection*{Hypothese}
@@ -359,7 +359,7 @@ In diesem Anwendungsfall wird trotz allem keine quantitative Vermutung aufgestel
 \label{sec:ergebnisse}
 
 Wie zu Beginn von Abschnitt~\ref{sec:beschreibung_rechenstudie} beschrieben, besteht ein beachtlicher Teil der Daten der Rechenstudie aus den Kontrolldaten.
-Wie diese in die Ergebnisse eingebunden werden, wird in den angehängten Programm-Dateien beschrieben.
+Leider waren diese nicht so einsetzbar, wie erhofft, Genaueres wird in den angehängten Programm-Dateien beschrieben.
 
 Die Ergebnisse der Rechenstudie bestehen zum einen für jeden Anwendungsfall aus einer Abschätzung über das Verhältnis von Knoten- zu Kantenzahl in Form von $|E| \approx a\cdot |V|^b)$, sowie dazu jeweils für die drei Algorithmen Abschätzungen der Laufzeiten in Form von $\Omega(|V|^k)$ mit einer reellen Zahl $k$\footnote{Man beachte hierbei den Unterschied zwischen $\mathcal{O}(|V|^k)$ und $\Omega(|V|^k)$, da Letzteres nicht nur eine Abschätzung von oben darstellt, sondern auch eine Abschtzung von unten.}.
 Die Daten sind dabei jeweils auf log-log-Graphen aufgetragen, was zur Folge hat, dass die Relationen im Graphen jeweils wie Geraden mit Steigung $b$ bzw. $k$ aussehen.

@@ -92,6 +92,10 @@
 %\bibliographystyle{apalike}
 \usepackage{chngcntr}
 
+\def\btxurldatecomment#1{%
+\protect\foreignlanguage{ngerman}{, visited on #1}%
+}
+
 % ================= Kopf- und Fußzeile =================
 \pagestyle{fancy}
 \renewcommand{\chaptermark}[1]{ \markboth{#1}{} }
