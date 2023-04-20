@@ -1,0 +1,14 @@
+\begin{tikzpicture}[xscale=2,yscale=2]
+	\node [dot] (s) at (0,0) {$s$};
+	\node [dot] (1) at (2.5,1.2) {1};
+	\node [dot] (2) at (2.5,-1.2) {2};
+	\node [dot] (t) at (5,0) {$t$};
+	\path[edges]
+		(s) edge		 	node[pos=0.5, above, sloped] {$N$} (1)
+		(s) edge 		node[pos=0.5, below,sloped] {$N$} (2)
+		(1) edge		 	node[pos=0.5, right] {1} (2)
+		(1) edge			node[pos=0.5, above,sloped] {$N$} (t)
+		(2) edge			node[pos=0.5, below,sloped] {$N$} (t);
+	
+\end{tikzpicture}	
+

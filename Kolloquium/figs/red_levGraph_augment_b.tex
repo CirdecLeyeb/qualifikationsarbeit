@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+[scale=2]
+	\node [dot] (s) at (3.5,0) {$s$};
+	\node [dot] (1) at (5,1.5) {1};
+	\node [dot] (2) at (5,0) {2};
+	\node [dot] (3) at (5,-1.3) {3};
+	\node [dot] (4) at (6.5,0) {4};
+	\node [dot] (5) at (6.5,-1.3) {5};
+	\node [dot] (t) at (8,0) {$t$};
+	\path[edges]
+		(s) edge node[pos=0.5, above,sloped] {1} (1)
+		(s) edge[red] node[pos=0.5, below,sloped] {2} (2)
+		(s) edge node[pos=0.5, below,sloped] {3} (3)
+		(1) edge node[pos=0.5, above,sloped] {3} (4)
+		(2) edge node[pos=0.5, above,sloped] {1} (4)
+		(2) edge[red] node[pos=0.5, below,sloped] {5} (5)
+		(3) edge node[pos=0.5, below,sloped] {1} (5)
+		(4) edge node[pos=0.5, above,sloped] {4} (t)
+		(5) edge[red] node[pos=0.5, below,sloped] {2} (t);
+	\node (none) at (5.75,-2.3) {$Sat = \{(s,2), (5,t)\}$};
+\end{tikzpicture}	
+

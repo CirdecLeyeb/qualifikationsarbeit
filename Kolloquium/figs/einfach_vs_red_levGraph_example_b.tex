@@ -1,0 +1,35 @@
+\begin{tikzpicture}
+	\node 		    at (-3,0) 		{$\color{white} \reduct{G} \subseteq \level{G} \subseteq G_f:$};
+	\node [dot] (s) at (-0.5,0) {$s$};
+	\node [dot] (1) at (1,1.5) {1};
+	\node [dot] (2) at (1,-1.5) {2};
+	\node [dot] (3) at (3,1.5) {3};
+	\node [dot] (4) at (3,0) {4};
+	\node [dot] (5) at (3,-1.5) {5};
+	\node [dot] (6) at (5,1.5) {6};
+	\node [dot] (t) at (5,0) {$t$};
+	\node [dot] (7) at (5,-1.5) {7};
+	\node [dot] (8) at (7,0) {8};
+	\path[edges]
+		(s) edge[bend right=5,red] (1)
+		(s) edge[red] 	(2)
+		(1) edge[bend right=5] (s)
+		(1) edge[red] 	(3)
+		(1) edge[red] 	(4)
+		(2) edge 		(1)
+		(2) edge[bend right=5, red] (4)
+		(2) edge[red] 	(5)
+		(3) edge			(2)
+		(3) edge[red] 	(6)
+		(3) edge[red] 	(t)
+		(4) edge[bend right=5] (2)
+		(4) edge[red] 	(6)
+		(4) edge[red] 	(t)
+		(5) edge[red] 	(7)
+		(6) edge 		(t)
+		(6) edge 		(8)
+		(t) edge 		(2)
+		(t) edge 		(7)
+		(t) edge 		(8)
+		(8) edge 		(7);
+\end{tikzpicture}

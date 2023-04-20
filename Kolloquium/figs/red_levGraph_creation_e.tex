@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=2]
+	\node [dot] (s) at (6,0) {$s$};
+	\node [dot] (1) at (7.5,1) {1};
+	\node [dot] (5) at (7.5,-1) {5};
+	\node [dot] (3) at (9,0) {3};
+	\node [dot] (t) at (11,0) {$t$};
+	\path[edges]
+		(s) edge (1)
+		(s) edge (5)
+		(1) edge (3)
+		(3) edge (t)
+		(5) edge (3);
+\end{tikzpicture}	
+

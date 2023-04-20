@@ -1,0 +1,16 @@
+
+		\begin{tikzpicture}[domain=0:3, scale=2]
+			\node[inner sep=0pt] (pixel_img) at (-2,0.5)
+    				{\includegraphics[width=.3\textwidth]{../figs/3_2_2_graphcut_pixel_example}};
+    			\coordinate[right=-.3 of pixel_img] (ellipse_pos){};
+    			\draw (ellipse_pos) circle [x radius=0.35, y radius=0.8] node[below left=.6 and 0.2] {$\mathcal{B}$};
+    			
+    			\draw[very thin,color=gray] (0,-0.1) grid (3,2);
+
+  			\draw[-] (0,0) -- (3,0);
+  			\draw[->] (0,0) -- (0,2.2);
+
+  			\draw[color=blue]    plot (\x,{2*exp(-0.9*(\x*\x)})             node[above right=0.1 and -1] {$H_{\text{Obj}}$};
+  			\draw[color=brown]   plot (\x,{2*exp(-0.2*((\x-3)*(\x-3))})    node[below right=0.2 and -1] {$H_{\text{Bgd}}$};
+			\shadedraw [shading=axis,shading angle=90] (0,0) rectangle (3,-0.5);
+		\end{tikzpicture}

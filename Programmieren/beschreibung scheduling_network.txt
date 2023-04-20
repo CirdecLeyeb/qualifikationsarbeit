@@ -1,0 +1,22 @@
+
+
+Für eine Vorlesung werden abhängig von der SWS-Anzahl zwischen 1 und 4 Termine pro Woche vergeben.
+Unabhängig davon existiert zusätzlich mit einer 70\%-igen Wahrscheinlichkeit eine Globalübung zur Vorlesung mit der gleichen Teilnehmerzahl und Sonderwunsch-Bedingung. Diese wird unabhängig von der Vorlesung als eigenes Modul betrachtet
+Sollte für ein Modul keine Teilnehmerzahl gegeben, was etwa auf etwa 10\% der Daten zutrifft, wird diese zufällig zwischen 0 und 1045 gewählt, wobei die Zufallsverteilung etwa der Verteilung der Teilnehmerzahlen unter den anderen Vorlesungen entspricht.
+Die Wahrscheinlichkeit für einen Sonderwunsch bei einer Vorlesung liegt bei 20\%.
+Dagegen kann etwa die Hälfte der Hörsäle einen Sonderwunsch erfüllen.
+
+Wege wie scheduling network realistischer gemacht werden können:
+\begin{itemize}
+	\item In einem ersten Schritt müssten die Sonderwünsche genauer spezifiert werden, mehrere Kategorien sind denkbar, wie z.B. Barrierefreiheit und Ausstattung.
+	\item Es lassen sich hier ohne große Aufwand Einschränkungen bei der Verfügbarkeit von einzelnen Räumen umsetzen, wenn bspw. ein Hörsaal zu einem bestimmten Zeitslot für externe Veranstaltungen geblockt werden soll. Dazu müssen nur die zugehörigen Zeitslot/Hörsaal-Knoten $(w_j | z_k | h_\l)$ Knoten aus dem Graphen entfernt werden.
+	\item Wichtig ist auch, dass Überschneidungen vermieden werden von Module, die oft parallel belegt werden. Dazu könnte man den Graphen um eine weitere Ebene ergänzen.
+	\item Es ist sogar denkbar für Veranstaltungen spezifische Präferenzlisten bezüglich Zeitpunkte und Räume einzuarbeiten. Wenn der Graph über Adjazenzlisten organisiert ist, werden bei üblichen Implementierungen der Breiten- und Tiefensuche die erstgenannten Kanten eines Graphens zuerst geprüft. Auch wenn es schwer ist genau nachzuprüfen, wie gut die Präferenzen im Allgemeinen erfüllt werden, gibt das immerhin schon einen Ansatz.
+\end{itemize}
+
+
+Somit gibt es für jedes Bild ein Rechteck, in dem sich das gesuchte Objekt (die Drohne) befindet.
+Darüberhinaus wurden durch händisches Auswählen von Objektpixeln in einer relevanten Anzahl Bilder Verteilungen von Helligkeitsstufen bestimmt, welche als Objekthistogramme genutzt werden\footnote{Dass das Farbspektrum lediglich über die Helligkeitsstufen betrachtet wird, gefährdet zwar die Korrektheit des Ergebnisses, ist aber ein gängiges Vorgehen bei der Betrachtung von solchen Histogrammen~\cite{Boykov.2001}}.
+Aus diesen Daten wird automatisch für $\mathcal{B}$ die Menge der Pixel außerhalb des Rechtecks gewählt, woraus auch direkt $H_{\text{Bgd}}$ berechnet wird.
+Als relevante Umgebung $\mathcal{N}$ werden in dieser Untersuchung alle Pixel festgelegt, die entweder direkt oder diagonal benachbart sind.
+Zuletzt wird nach einigen Versuchen $\beta = 20$ und $\gamma = 15$ gesetzt.

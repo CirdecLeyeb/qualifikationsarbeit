@@ -235,7 +235,7 @@ Für die Bestimmung von maximalen Flüssen ergibt sich also durch iteratives Aug
 
 Leider gibt es für die allgemeine Formulierung zwei Beispiele, die ausnutzen, wie unkonkret die Ford-Fulkerson-Methode ist. Immerhin gilt für die Methode von Ford und Fulkerson, dass bei ganzzahligen Kapazitätswerten alle sinnvollen augmentierenden Pfade auch ganzzahlig sind (es ist z.B. nicht sinnvoll um einen Wert $\gamma$ zu augmentieren, der nicht möglichst hoch ist). Dadurch, dass alle augmentierenden Pfade ganzzahlig sind und mit jeder Augmentierung der Wert des Flusses daher um einen ganzzahligen Wert steigt, ist in diesem Fall die Anzahl der Augmentierungen durch den Wert des maximalen Fluss beschränkt.
 \begin{enumerate}
-	\item Im Anhang auf Seite \pageref{sec:negativ-beispiel_ford-fulkerson} ist ein Beispiel von einem reellwertigen Netzwerk gezeigt, in dem unendlich viele, sinnvolle Augmentierungen durchgeführt werden können, ohne dass das Maximum erreicht wird.
+	\item Ein Beispiel von einem reellwertigen Netzwerk, in dem unendlich viele, sinnvolle Augmentierungen durchgeführt werden können, ohne dass das Maximum erreicht wird, wird in einer Arbeit von Uri Zwick vorgestellt, basierend auf dem Kehrwert des goldenen Schnitts~\cite{Zwick.1993}.
 	\item In Abbildung~\ref{fig:Beispiel_schlechte_laufzeit} müssen im schlimmsten Fall die beiden gezeigten Augmentierungen insgesamt $2N$-mal durchgeführt werden, um den Netzwerkfluss von $0$ zum Maximum von $2N$ zu führen.
 \end{enumerate}
 
@@ -339,9 +339,9 @@ Für den Levelgraphen $\reduct{G}$ werden die Knoten im Residualgraphen $G_f$ in
 \end{satz}
 
 \begin{proof}
-Es sei $\l$ die Länge des kürzesten Pfades in $G_f$. Für alle Knoten $s$, die auf einem kürzesten $s$-$t$-Pfad liegen, gilt $\text{dist}(s,v) + \text{dist}(v,t) = \text{dist}(s,t\}$. Die Abstände sind in dem Pfad erfüllt und $v$ kann nicht "'näher"' an $s$ oder $t$ liegen, da sonst daraus ein Pfad resultieren würden, der kürzer als $\l$ ist, im Widerspruch zur Annahme. Umgekehrt sind auch nur genau die Knoten in $\reduct{V}$, die aus dem gleichen Grund auf einem kürzesten Pfad liegen.
+Es sei $\l$ die Länge des kürzesten Pfades in $G_f$. 
+Für alle Knoten $v$, die auf einem kürzesten $s$-$t$-Pfad liegen, gilt $\text{dist}(s,v) + \text{dist}(v,t) = \text{dist}(s,t\}$. Die Abstände sind in dem Pfad erfüllt und $v$ kann nicht "'näher"' an $s$ oder $t$ liegen, da sonst daraus ein Pfad resultieren würden, der kürzer als $\l$ ist, im Widerspruch zur Annahme. Umgekehrt sind auch nur genau die Knoten in $\reduct{V}$, die aus dem gleichen Grund auf einem kürzesten Pfad liegen.
 Eine Kante $(u,v)$ liegt wiederum auf einem kürzesten  $s$-$t$-Pfad gdw. $\text{dist}(s,u) + 1 = \text{dist}(s,v) \land u,v \in \reduct{V}$. 
-\TODO{} prüfe, ob Argument stichfest ist?
 \end{proof}
 
 \begin{korollar} Wenn $\l = \text{dist}(s,t)$, dann stimmen $\reduct{G}$ und $\reduct{G}(\l)$ überein. Für $\l \in \N$ gilt $\reduct{G}(\l') = (\emptyset, \emptyset)$ genau dann, wenn $\l < \text{dist}(s,t)$.
@@ -764,7 +764,7 @@ Das Entfernen einer Kante lässt sich auch mithilfe einer $\text{blocked}$-Marki
 \section{Weitere Entwicklung}
 \label{sec:weitere_entwicklung}
 
-Bei der oben nachgewiesenen maximalen Laufzeit von $\mathcal{O}(|V|^{2}\cdot |E|)$ handelt es sich um eine harte Grenze, wie in Abschnitt~\ref{sec:worst_case} nachgewiesen wird. 
+Bei der oben nachgewiesenen maximalen Laufzeit von $\mathcal{O}(|V|^{2}\cdot |E|)$ handelt es sich um eine harte Grenze, wie in Abschnitt~\ref{sec:worst-case} nachgewiesen wird. 
 Trotzdem kann nachgewiesen werden, dass die Laufzeit in Spezialfällen deutlich niedriger liegt, zum Beispiel liegt der Aufwand für die Berechnung eines bipartiten Matchings in $\mathcal{O}(|V|^{5/2})$ und wenn die Kapazitäten nur die Werte 0 und 1 annehmen können, liegt die Anzahl der Operation pro Phase sogar nur $\mathcal{O}(|E|)$. Im letzten Fall ergibt sich also eine Gesamtlaufzeit in $\mathcal{O}(|V|\cdot|E|)$ \cite{Dinitz.2006}.
 
 A. Karzanov stellte 1974 einen neuen Ansatz vor, der auf \emph{preflows} basiert statt auf augmentierenden Pfaden, dargestellt in Algorithmus~\ref{alg:karzanov}. Bei preflows handelt es sich um Flüsse, in denen ein Überschuss $\ex_f(v)$ auch an Knoten $v \not = t$ zugelassen wird.

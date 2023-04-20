@@ -1,0 +1,510 @@
+% This file provides an example Beamer presentation using the RWTH theme
+% showcasing some of the more common options, similar to the Powerpoint version
+% 12.11.2014: Revision 1 (Harold Bruintjes, Tim Lange)
+
+% For RWTH, beamer should be loaded with class option t (top)
+\documentclass[t]{beamer}
+%show notes made with the note{ } command
+%\setbeameroption{show notes}
+%hide all notes
+\setbeameroption{hide notes}
+
+\input{my_preamble.tex}
+
+% Load the actual RWTH theme. Suggested is to load the full theme,
+% as it requires some specific dimensions
+\usetheme{rwth}
+
+% Setup presentation information
+\title{Dinic-Algorithmus}
+\subtitle{Mathematische Grundlagen und Anwendbarkeit}
+\date[RWTH]{Bachelorarbeitsvortrag}
+\author[Cedric Beyel]{Cedric Beyel Djaga Minlam - cedric.beyel@rwth-aachen.de}
+\institute{Lehr- und Forschungsgebiet Diskrete Optimierung}
+
+% Set the logo to the file `logo`
+% It will be scaled automatically
+%use the normal IGPM logo
+\logo{\includegraphics{logo}}
+%use the IGPM logo in RWTH-50 instead of red
+%\logo{\includegraphics{logo_blue}}
+
+% Uncomment this if you want a TOC at every section start
+\AtBeginSection{\frame{
+    \frametitle{Inhalt}
+    \tableofcontents[currentsection]
+}}
+
+% Use this to control some aspects of the footer
+%\setbeamertemplate{footertextextra}{Extra text in the footer\enskip|\enskip{}Extra text in the footer}
+%\setbeamertemplate{footertext}{Example of an overridden footer}
+
+\begin{document}
+
+% Title page
+\setbeamercolor{title page bar}{fg=white}
+\setbeamertemplate{title page}[rwth][title_small]{}
+\begin{frame}[plain]
+\titlepage{Vortrag zur Bachelorarbeit von Cedric Beyel}
+\end{frame}
+
+
+\section{Einstieg}
+
+%\begin{frame}{Übersicht}
+%\vspace{1cm}
+%  \begin{enumerate}[label=(\arabic*)]
+%  	\item Voraussetzungen
+%  	\item Konzept
+%  	\item Implementierung und Laufzeit
+%  	\item Konvergenzverhalten
+%  	\item Variationen
+%  \end{enumerate}
+%\end{frame}
+
+\begin{frame}{Historischer Zusammenhang}
+	\begin{itemize}
+		\item 1962 Ford und Fulkerson stellen Methode vor
+		\item 1969 Yefim Dinitz erfindet Algorithmus, veröffentlicht 1970
+		\item 1971 Edmonds und Karp veröffentlichen Arbeit 
+		\item 1974 Even und Itai "entdecken" Dinitz' Veröffentlichung
+		\item 1979 Veröffentlichung des "Dinic-Algorithmus" im Westen
+	\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Flussnetzwerk}
+	
+	\begin{itemize}
+		\item Einfacher, gerichteter Graph $G = (V,E)$
+		\item Kapazitäten $c : E \mapsto \R_0^+$
+		\item Quelle $s$, Senke $t$
+	\end{itemize}
+		
+	\textbf{Gesucht ist maximaler, zulässiger Fluss $f : E \mapsto \R_0^+$}
+	
+	\vspace{1cm}
+	
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.6\textwidth}{!}{
+			\input{figs/network_example}
+		}
+	\end{figure}	
+\end{frame}
+
+\section{Grundlagen}
+
+\begin{frame}{Residualnetzwerk}
+	
+	$$c_f(u,v):= c(u,v) - f(u,v) + f(v,u)$$	
+	
+	\vspace{0.5cm}
+		
+	"Wie viele Einheiten passen noch auf die Kante?"
+		
+	Fluss lässt sich rekonstruieren: $f(u,v) = \max(0, c(u,v) - c_f(u,v))$
+	
+	\vspace{1cm}
+	
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.8\textwidth}{!}{
+			\input{figs/resid_example}
+		}
+	\end{figure}	
+\end{frame}
+
+
+\begin{frame}{Augmentierende Pfade und Ford-Fulkerson-Methode}
+	
+	\begin{itemize}
+	
+		\item $s$-$t$-Pfad $P$ mit: $c_f(e) > 0 \quad \forall e \in P$
+	
+		\item Erhöhe Fluss entlang des Pfades
+	
+		\item \emph{Augmentiere} um $\gamma = \min(c_f(e) | e \in P)$
+	\end{itemize}
+
+	\vspace{1cm}
+	\alt<2->{
+	\begin{itemize}
+		\item \textbf{Ford-Fulkerson:} Augmentiere, solange es geht \\
+		\emph{Min-Cut-Theorem}
+		
+		\item<3> \textbf{Edmonds-Karp:} Augmentiere immer entlang des kürzesten Pfads \\
+		\emph{Monotonität kürzester augment. Pfade}
+	\end{itemize}	
+	}{
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.8\textwidth}{!}{
+			\input{figs/augment_example}
+		}
+	\end{figure}	
+	}
+\end{frame}
+
+
+
+\section{Dinitz' Originalversion}
+
+\begin{frame}{Der reduzierte Levelgraph}
+
+	\begin{itemize}
+		\item Ziel: Finde augment. Pfad so effizient wie möglich
+	
+		\item $\Rightarrow$ Entferne alles aus dem Residualgraphen, was nicht nötig ist
+	
+		\item<2-> $\Rightarrow$ Behalte nur alle kürzesten Pfade aus dem Residualgraphen
+	\end{itemize}
+	\vfill
+	\visible<2->{
+		$$\reduct{G}$$
+	}
+	\vfill
+	\alt<3>{
+	\begin{itemize}
+		\item[+] Augment. Pfad muss nicht mehr gesucht werden
+		
+		\item[-] Eigenschaft nach jeder Augmentierung wiederherstellen
+	\end{itemize}	
+	}{
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.9\textwidth}{!}{
+			\alt<1>{
+				\input{figs/red_levGraph_example_a}
+			}{
+				\input{figs/red_levGraph_example_b}
+			}
+		}
+	\end{figure}	
+	}
+\end{frame}
+
+
+\begin{frame}{Erstellung $\reduct{G}$}
+
+	\begin{itemize}
+		\item[(1)] Breitensuche von $s$ aus um $\text{dist}(s,v)$ zu bestimmen
+	
+		\item[(2)]<3-> \emph{inverse} Breitensuche von $t$ aus für die Kantenwahl
+		\item[(3)]<5> reduzierter Levelgraph!
+	\end{itemize}
+
+	\vspace{1cm}
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.6\textwidth}{!}{
+			\only<1>{\input{figs/red_levGraph_creation_a}}
+			\only<2>{\input{figs/red_levGraph_creation_b}}
+			\only<3>{\input{figs/red_levGraph_creation_c}}
+			\only<4>{\input{figs/red_levGraph_creation_d}}
+			\only<5>{\input{figs/red_levGraph_creation_e}}
+		}
+	\end{figure}	
+
+\end{frame}
+
+
+\begin{frame}{Augmentieren und Aufräumen}
+
+	\begin{itemize}
+		\item Augmentieren = Starte bei $s$, wähle beliebige Nachfolger
+		\only<3> {
+            \item Problem: Saturierte Kanten verschwinden im Levelgraphen
+         }
+		\item<4-> rekursives Entfernen! (nach links und nach rechts)
+	\end{itemize}
+
+	\vspace{1cm}
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.5\textwidth}{!}{
+			\only<1>{\input{figs/red_levGraph_augment_a}}
+			\only<2>{\input{figs/red_levGraph_augment_b}}
+			\only<3>{\input{figs/red_levGraph_augment_c}}
+			\only<4>{\input{figs/red_levGraph_augment_d}}
+			\only<5>{\input{figs/red_levGraph_augment_e}}
+			\only<6>{\input{figs/red_levGraph_augment_f}}
+			\only<7>{\input{figs/red_levGraph_augment_g}}
+			\only<8>{\input{figs/red_levGraph_augment_h}}
+		}
+	\end{figure}	
+
+\end{frame}
+
+\begin{frame}{Laufzeit}
+
+	\begin{itemize}
+		\item Maximal $|V|$ Levelgraphen (Phasen)
+		\begin{itemize}
+			\item 2 Breitensuchen für Levelgrapherstellung ($\mathcal{O}(|V|+|E|)$)
+			\item maximal $|E|$ verschiedene augment. Pfade jeweils mit Aufwand in $\mathcal{O}(|V|)$		
+		\end{itemize}
+	\end{itemize}
+
+	\vspace{1cm}
+	\pause	
+	$$\mathcal{O}(|V|^2 \cdot |E|)$$
+
+\end{frame}
+
+
+\section{Dinic-Algorithmus nach Even und Itai}
+
+\begin{frame}{Der einfache Levelgraph}
+
+	\begin{itemize}
+		\item Ziel: Finde augment. Pfad schnell, aber Aufrechterhaltung simpler
+	
+		\item $\Rightarrow$ Relaxiere die strengen Regeln von vorher
+	
+		\item<2-> $\Rightarrow$ Behalte alle "Vorwärtskanten", sofern nicht weiter als $t$
+	\end{itemize}
+	\visible<2->{
+		$$\level{G}$$
+	}
+	\vspace{1cm}
+	\alt<3>{
+	\begin{itemize}
+		\item[+] Wenn Kanten entfallen, muss nicht mehr alles gesäubert werden
+		\item[+] Erstellung mit einer Breitensuche
+		
+		\item[-] Man landet bei $s$-$t$-Pfadsuche ggf. in Sackgassen
+	\end{itemize}	
+	}{
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.8\textwidth}{!}{
+			\alt<1>{
+				\input{figs/einfach_levGraph_example_a}
+			}{
+				\input{figs/einfach_levGraph_example_b}
+			}
+		}
+	\end{figure}	
+	}
+\end{frame}
+
+
+\begin{frame}{Vergleich $\reduct{G}$ und $\level{G}$}
+
+	\begin{itemize}
+		\item Breitensuche von $s$ aus um $\text{dist}(s,v)$ zu bestimmen
+	
+		\item<2-> Alle Kanten mit $\text{dist}(s,u) + 1 = \text{dist}(s,v)$ werden hinzugefügt
+	\end{itemize}
+
+	\vspace{1cm}
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.75\textwidth}{!}{
+			\only<1>{\input{figs/einfach_vs_red_levGraph_example_a}}
+			\only<2>{\input{figs/einfach_vs_red_levGraph_example_b}}
+			\only<3>{\input{figs/einfach_vs_red_levGraph_example_c}}
+		}
+	\end{figure}	
+\end{frame}
+
+
+\begin{frame}{Augmentieren mit Backtracking}
+
+	\begin{itemize}
+		\item Führe angepasste Tiefensuche aus um augment. Pfade nach $t$ zu finden
+		\item Bei Sackgasse oder nach erfolgreicher Augmentierung; Zurück zum nächstmöglichen Pfad
+	\end{itemize}
+
+	\vspace{1cm}
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.5\textwidth}{!}{
+			\only<1>{\input{figs/einfach_levGraph_augment_a}}
+			\only<2>{\input{figs/einfach_levGraph_augment_b}}
+			\only<3>{\input{figs/einfach_levGraph_augment_c}}
+			\only<4>{\input{figs/einfach_levGraph_augment_d}}
+			\only<5>{\input{figs/einfach_levGraph_augment_e}}
+			\only<6>{\input{figs/einfach_levGraph_augment_f}}
+		}
+	\end{figure}	
+
+\end{frame}
+
+\begin{frame}{Laufzeit}
+
+	\begin{itemize}
+		\item Maximal $|V|$ Levelgraphen (Phasen)
+		\begin{itemize}
+			\item 1 Breitensuche pro Phase $\mathcal{O}(|V| +|E|)$	
+			\item Nach maximal $|V|$ Schritten wird definitiv eine Kante aus dem Levelgraphen entfernt (maximal $|E|$-mal)
+		\end{itemize}
+	\end{itemize}
+
+	\vspace{1cm}
+	$$\mathcal{O}(|V|^2 \cdot |E|)$$
+
+\end{frame}
+
+\section{Weiterführendes}
+
+\begin{frame}{Implementierung}
+	\begin{itemize}
+		\item Wegen Breiten- und Tiefensuchen: Adjazenzlisten
+		\item Residual- und Levelgraphen nicht als eigene Graphen definieren, sondern über Eigenschaften/Markierungen im alten Graphen
+		\item Rechne mit Residualkapazität und am Ende Fluss folgern
+	\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Karzanovs Algorithmus}
+	\begin{itemize}
+		\item Kommilitone von Dinitz
+		\item Hat auf Basis von Dinitz' Algorithmus weitere Abstraktion geschaffen: \emph{preflows}
+		\item Relaxiert: Es muss nicht mehr durchgehend korrekter Fluss bestehen!
+		\item Ziel: Möglichst schnell \emph{blocking flow} berechnen
+		\item Laufzeit: $\mathcal{O}(|V|^3)$
+	\end{itemize}
+	\vfill
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.4\textwidth}{!}{
+			\input{figs/red_levGraph_augment_a}
+		}
+	\end{figure}	
+
+\end{frame}
+
+
+\section{Rechenstudie}
+
+\begin{frame}{Worst-Case-Szenario}
+	
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.3\textwidth}{!}{
+			\input{figs/3_1_1_worst_case_Einheit}
+		}
+		\resizebox{0.4\textwidth}{!}{
+			\input{figs/3_1_2_worst_case_Mittelelement}
+		}
+	\end{figure}	
+	\vfill
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.7\textwidth}{!}{
+			\input{figs/3_1_3_worst_case_ganz}
+		}
+	\end{figure}	
+\end{frame}
+
+\begin{frame}{Worst-Case-Szenario II}
+	
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.9\textwidth}{!}{
+			\input{figs/3_1_4_worst_case_levelgraph_a}
+		}
+	\end{figure}	
+	\vfill
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.9\textwidth}{!}{
+			\input{figs/3_1_5_worst_case_levelgraph_b}
+		}
+	\end{figure}	
+\end{frame}
+
+\begin{frame}{Worst-Case-Szenario Ergebnisse}
+	\centering
+	$|E| \approx 0.75\cdot |V|^{1.43})$
+	\includegraphics[width=0.9\textwidth]{figs/data_worst_case}
+\end{frame}
+
+\begin{frame}{Scheduling network}
+	
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.8\textwidth}{!}{
+			\input{figs/3_2_1_scheduling_network}
+		}
+	\end{figure}	
+\end{frame}
+
+\begin{frame}{Scheduling network Ergebnisse}
+	\centering
+	$|E| \approx 0.06\cdot |V|^{1.96})$
+	\includegraphics[width=0.9\textwidth]{figs/data_scheduling_network}
+\end{frame}
+
+\begin{frame}{GraphCut}
+	
+	\begin{multicols*}{2}
+	\vfill
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.5\textwidth}{!}{
+			\input{figs/3_2_2_graphcut_input}
+		}
+	\end{figure}	
+	\vfill
+	\columnbreak
+	\vfill
+	\begin{figure}[h]
+		\centering
+		\resizebox{0.5\textwidth}{!}{
+			\alt<2>{
+				\input{figs/3_2_2_graphcut_b}
+			}{
+				\input{figs/3_2_2_graphcut}
+			}
+		}
+	\end{figure}	
+	\vfill
+	\end{multicols*}
+\end{frame}
+
+\begin{frame}{Scheduling network Ergebnisse}
+	\centering
+	$|E| \approx 8.18\cdot |V|^{1.96})$
+	\includegraphics[width=0.9\textwidth]{figs/data_graphcut}
+\end{frame}
+
+\begin{frame}{Flow-Based-Bipartition}
+	
+	\begin{figure}[h]
+		\centering
+		\input{figs/3_2_7_fbb_beispiel_ablauf}
+	\end{figure}	
+\end{frame}
+
+\begin{frame}{Flow-Based-Bipartition Ergebnisse}
+	\centering
+	$|E| \approx 1.93\cdot |V|^{1.02})$
+	\includegraphics[width=0.9\textwidth]{figs/data_fbb}
+\end{frame}
+
+\section{Zusammenfassung}
+
+\begin{frame}{Dinic-Algorithmus}
+	\begin{itemize}
+		\item Effektiver und simpler Algorithmus für Max-Flow-Probleme
+		\item Allgemeine Aussagen über Effektivität sind schwer
+		\item Aufwand im Worst-Case-Szenario wurde für Edmonds-Karp und Karzanov überschätzt
+		\item Oft wird vor allem die Anzahl Phasen nicht annähernd ausgereizt \\
+		$\rightarrow$ Schneller als vermutet
+	\end{itemize}
+	
+	\vfill
+	
+	\begin{center}
+		\textbf{Vielen Dank für die Aufmerksamkeit} \\
+		\vspace{0.5cm}
+		\textbf{Fragen?}
+	\end{center}
+\end{frame}
+
+
+
+\end{document}

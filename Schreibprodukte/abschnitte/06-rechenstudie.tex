@@ -376,7 +376,7 @@ Als erstes wird festgestellt, dass die Graph-Kategorien jeweils ziemlich passend
 Da beim Worst-Case-Szenario $|V|$ und $|E|$ quasi beliebig festgelegt werden können, wurde in der Versuchsreihe $|E| \approx |V|^{1.5}$ vorgegeben, was nach mehreren Abrundungsschritte schließlich in $|E| \approx 0.75\cdot |V|^{1.43})$ resultiert.
 Beim scheduling network steigt die Anzahl Kanten mit $|E| \approx 0.06\cdot |V|^{1.96})$ fast quadratisch an, während in den Graphen für GraphCut und FBB die Entwicklung der Kantenzahl mit $|E| \approx 8.18\cdot |V|^{1.02})$  und $|E| \approx 1.93\cdot |V|^{1.02})$ quasi linear ist.
 
-Die Messungen der Laufzeit in den verschiedenen Anwendungsfällen sind in Abbildung~\ref{fig:three graphs} dargestellt.
+Die Messungen der Laufzeit in den verschiedenen Anwendungsfällen sind in Abbildung~\ref{fig:time_graphs} dargestellt.
 Im Worst-Case-Szenario erhält man sowohl für Edmonds-Karp, als auch Dinic eine Laufzeit ungefähr in $\Omega(|V|^{3.5})$, während Karzanov etwa in $\Omega(|V|^{2.8})$ rangiert.
 Für die scheduling networks liegen die Laufzeiten nahe beieinander mit $\Omega(|V|^{2.33})$ für Edmonds-Karp, $\Omega(|V|^{1.98})$ für Dinic und $\Omega(|V|^{2.07})$ für Karzanov.
 Sowohl im Worst-Case-Szenario als auch im scheduling network ist die Streuung der Ergebnisse pro Algorithmus sehr gering.
@@ -409,7 +409,7 @@ Sowohl im Worst-Case-Szenario als auch im scheduling network ist die Streuung de
 		\label{fig:data_fbb}
 	\end{subfigure}
     \caption{Hauptergebnisse Rechenstudie}
-    \label{fig:three graphs}
+    \label{fig:time_graphs}
 \end{figure}
 
 Beim Anwendungsbeispiel GraphCut liegt die Laufzeit von Edmonds-Karp in $\Omega(|V|^{2.06})$, Dinic rangiert in $\Omega(|V|^{1.16})$ während Karzanov mit $\Omega(|V|^{1.74})$ approximiert wird. Dabei sind die Ergebnisse von Edmonds-Karp wenig, von Dinic etwas und Karzanov stark gestreut.
@@ -437,6 +437,32 @@ Die Analyse spezifischerer Daten ergibt, dass anders als in Abschnitt~\ref{sec:w
 Es wird daher vermutet, dass die Schätzwerte für die Entwicklung bei diesem Anwendungsfall durch Messwerte auf kleinen Graphen eher nach unten verfälscht werden.
 Das liegt wahrscheinlich daran, dass für die Schätzung der Ordnung der Ergebnisse eine lineare Regression der Werte im Logarithmus vorgenommen wurde, wobei in Kauf genommen wurde, dass die kleineren Werte überproportional gewichtet werden~\cite{Fahrmeir.2009}.
 
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering    
+		\includegraphics[width=\textwidth]{../figs/3_3_6_data_worst_case_phases}
+		\caption{Worst-Case-Szenario}
+		\label{fig:data_worst_case_phases}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering    
+		\includegraphics[width=\textwidth]{../figs/3_3_7_data_scheduling_network_phases}
+		\caption{Scheduling network}
+		\label{fig:data_scheduling_network_phases}
+	\end{subfigure}
+
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering    
+		\includegraphics[width=\textwidth]{../figs/3_3_8_data_graphcut_phases}
+		\caption{GraphCut}
+		\label{fig:data_graphcut_phases}
+	\end{subfigure}
+    \caption{Anzahl durchlaufene Phasen}
+    \label{fig:phases_graphs}
+\end{figure}
+
 Immerhin stimmt die Anzahl der Phasen unter allen drei Algorithmen überein, sowie die Anzahl der Iterationen bei Edmonds-Karp und Dinic, was dem bisherigen Verständnis der Algorithmen entspricht.
 Der einzige Algorithmus, dessen Laufzeit in etwa den Voraussagen entspricht, ist der Dinic-Algorithmus mit $\Omega(|V|^{3.5}) \approx \Omega(|V|^2|E|)$.
 Karzanov läuft deutlich besser als erwartet, unter der Annahme, dass die Anzahl Phasen in $\Omega(|V|^{0.88})$ liegt, müssen die Push-Balance-Durchläufe einen Aufwand darstellen, der etwa in $\Omega(|V|^{1.5})$ liegt.
@@ -454,35 +480,8 @@ Damit war zwar die Idee von einer eingeschränkten Anzahl Phasen in der Hypothes
 Das ist damit zu erklären, dass wie in der Hypothese erwähnt, der Graph sehr flach ist, aber darüber hinaus explizit so konzipiert ist, dass ein minimaler Schnitt fast immer bereits durch $\{s\}$ gegeben ist. 
 Im Anwendungskontext bedeutet das nämlich, dass es immer mindestens eine Möglichkeit gibt für alle Veranstaltungen Zeitslots und Hörsäle zu finden.
 
-\begin{figure}[h]
-	\begin{subfigure}[b]{0.3\textwidth}
-		\centering    
-		\includegraphics[width=\textwidth]{../figs/3_3_6_data_worst_case_phases}
-		\caption{Worst-Case-Szenario}
-		\label{fig:data_worst_case_phases}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.3\textwidth}
-		\centering    
-		\includegraphics[width=\textwidth]{../figs/3_3_7_data_scheduling_network_phases}
-		\caption{Scheduling network}
-		\label{fig:data_scheduling_network_phases}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.3\textwidth}
-		\centering    
-		\includegraphics[width=\textwidth]{../figs/3_3_7_data_scheduling_network_phases}
-		\caption{GraphCut}
-		\label{fig:data_scheduling_network_phases}
-	\end{subfigure}
-    \caption{Anzahl durchlaufene Phasen}
-    \label{fig:three graphs}
-\end{figure}
-
-
-
 Bei GraphCut sind die Laufzeitabschätzung nicht so sauber abschätzbar wie bei den ersten beiden Anwendungsfällen. 
-Die Anzahl der Phasen steigt zwar mit wachsender Knotenzahl, jedoch extrem langsam, und ist stark gestreut.
+Die Anzahl der Phasen steigt zwar mit wachsender Knotenzahl, jedoch extrem langsam, und ist stark gestreut, siehe Abbildung~\ref{fig:data_graphcut_phases}.
 Es fällt zudem die extrem hohe Varianz in den Ergebnissen bei Karzanov auf.
 Diese könnte daher rühren, dass hier erstmals nicht nur ganzzahlige Kapazitäten vorliegen und es durch die zahlreichen Push- und Balance-Operationen zu Auslöschungsfehlern kommt.
 Außerdem ist hier sehr überraschend, wie schnell Dinic ist. 
@@ -493,9 +492,35 @@ Es wird daher vermutet, dass bei den meisten Durchläufen in jeder Phase viele d
 Leider sind die Messungen über die Laufzeiten der Algorithmen bei FBB nicht aussagekräftig.
 Wahrscheinlich ist das bedingt durch den Aufbau der Heuristik, bei welcher der Graph auf teils zufällige Weise kontrahiert wird, bevor erneut ein maximaler Fluss berechnet wird.
 Interessanterweise liegt die Anzahl der benötigten Heuristikschritte meistens unterhalb von 70, unabhängig von der Größe des ursprünglichen Graphen.
-Dazu sind die Verläufe der Anzahl Knoten im Graphen in Abbildung~\TODO{ref}  abgebildet.
-Es bestätigt sich zwar die Hypothese, dass in den meisten Heuristik-Schritten der Fluss nur wenig verändert wird, dazu ist in Abbildung~\TODO{ref} ein Histogramm über die Anzahl der benötigten Phasen pro Heuristikschritt aufgezeichnet. 0 Phasen bedeutet in diesem Zusammenhang insbesondere, dass kein zusätzlicher Fluss mehr möglich war.
-Leider ist es sehr schwer konkrete Aussagen über den Zeitaufwand für einzelne Heuristik-Schritte in Abhängigkeit der jeweils enthaltenen Knoten zu erkennen, siehe Abbildung~\TODO{ref}. 
+Dazu sind die Verläufe der Anzahl Knoten im Graphen in Abbildung~\ref{fig:data_fbb_nodes}  abgebildet.
+Es bestätigt sich zwar die Hypothese, dass in den meisten Heuristik-Schritten der Fluss nur wenig verändert wird, dazu ist in Abbildung~\ref{fig:data_fbb_phases_hist} ein Histogramm über die Anzahl der benötigten Phasen pro Heuristikschritt aufgezeichnet. 0 Phasen bedeutet in diesem Zusammenhang insbesondere, dass kein zusätzlicher Fluss mehr möglich war.
+Leider ist es sehr schwer konkrete Aussagen über den Zeitaufwand für einzelne Heuristik-Schritte in Abhängigkeit der jeweils enthaltenen Knoten zu erkennen, siehe Abbildung~\ref{fig:data_fbb_specific_time}. 
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering    
+		\includegraphics[width=\textwidth]{../figs/3_3_9_data_fbb_nodes}
+		\caption{Entwicklung der Netzwerke}
+		\label{fig:data_fbb_nodes}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering    
+		\includegraphics[width=\textwidth]{../figs/3_3_10_data_fbb_phases_hist}
+		\caption{Anzahl Phasen pro Heuristikschritt}
+		\label{fig:data_fbb_phases_hist}
+	\end{subfigure}
+
+	\begin{subfigure}[b]{0.49\textwidth}
+		\centering    
+		\includegraphics[width=\textwidth]{../figs/3_3_11_data_fbb_specific_time}
+		\caption{Zeitaufwand pro Heuristikschritt}
+		\label{fig:data_fbb_specific_time}
+	\end{subfigure}
+    \caption{Zusätzliche Daten FBB}
+    \label{fig:fbb_data}
+\end{figure}
 
 Insgesamt wäre es möglich, wenn auch unwahrscheinlich, dass sich bei einer größeren Anzahl von Durchläufen klarere Trends herauskristallisieren.
 Zuletzt sollte bedacht werden, dass die Vorgehensweise bei dieser Anwendung (dem Finden einer günstigen Schaltkreispartition) anders ist als bei den anderen Beispielen.

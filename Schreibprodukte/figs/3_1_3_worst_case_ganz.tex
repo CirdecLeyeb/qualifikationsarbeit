@@ -54,7 +54,7 @@
 	\node [point] (_2) [below=0.2 of _3]{};
 	\node [point] (_5) [below=0.2 of _2]{};
 	%\node [dot,text height=4pt] (q_strich) [below left=1 of 5] {\small{$q'$}};
-	\node [dot] (q)  [below right=1 of _5] {$q$};
+	\node [dot] (q)  [right=3.5 of q_strich] {$q$};
 	\node [dot,text height=4pt] (p_strich)  [above right=1 of _1] {\small{$p'$}};
 	\foreach \v in {1,2,5}{
        \path[edges] (p) edge (\v);

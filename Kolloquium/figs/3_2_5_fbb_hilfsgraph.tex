@@ -1,0 +1,69 @@
+
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\resizebox{0.9\textwidth}{!}{%
+		\begin{tikzpicture}
+			\node[dot] (v1) at (0,0) {$v_1$};
+			\node[dot] (v2) [right= of v1] {$v_2$};
+			\node[dot] (v3) [below= of v2] {$v_3$};
+			\node[dot] (v4) [below= of v1] {$v_4$};
+			
+			
+			\coordinate(center) at ($(v1)!0.5!(v3)!0.5!(v2)$);
+			\path
+				(v1) edge node[left]{$n_3$} (v4)
+				(v1) edge node[below]{$n_1$} (center)
+				(v2) edge (center)
+				(v3) edge (center)
+				(v3) edge node[below]{$n_2$} (v4);
+				
+		\end{tikzpicture}
+		}
+		\caption{Schaltkreisgraph}
+		\label{fig:fbb_schaltkreis_spez}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.59\textwidth}
+		\centering
+		\resizebox{0.9\textwidth}{!}{%
+		\begin{tikzpicture}
+			\node[dot] (v1) at (0,0) {$v_1$};
+			\node[dot] (v2) [right=4 of v1] {$v_2$};
+			\node[dot] (v3) [below=4 of v2] {$v_3$};
+			\node[dot] (v4) [below=4 of v1] {$v_4$};
+			
+			\coordinate(center1_3) at ($(v1)!0.5!(v3)$);
+			\coordinate(center1_4) at ($(v1)!0.5!(v4)$);
+			\coordinate(center3_4) at ($(v3)!0.5!(v4)$);
+			
+			\node[dot] (n_1_1) [inner sep=1pt, above=0.2 of center1_3] {\footnotesize{$n_1^{(1)}$}};
+			\node[dot] (n_1_2) [inner sep=1pt, below=0.2 of center1_3] {\footnotesize{$n_1^{(2)}$}};
+			\node[dot] (n_2_1) [inner sep=1pt, below=0.2 of center3_4] {\footnotesize{$n_2^{(1)}$}};
+			\node[dot] (n_2_2) [inner sep=1pt, above=0.2 of center3_4] {\footnotesize{$n_2^{(2)}$}};
+			\node[dot] (n_3_1) [inner sep=1pt, left=0.2 of center1_4] {\footnotesize{$n_3^{(1)}$}};
+			\node[dot] (n_3_2) [inner sep=1pt, right=0.2 of center1_4] {\footnotesize{$n_3^{(2)}$}};
+			
+			\path[edges]
+				(v1) edge (n_1_1)
+				(v1) edge (n_3_1)
+				(v2) edge (n_1_1)
+				(v3) edge[bend right=10] (n_1_1)
+				(v3) edge (n_2_1)
+				(v4) edge (n_2_1)
+				(v4) edge (n_3_1)
+				(n_1_1) edge[red] (n_1_2)
+				(n_2_1) edge[red] (n_2_2)
+				(n_3_1) edge[red] (n_3_2)
+				(n_1_2) edge[bend left=10] (v1)
+				(n_3_2) edge (v1)
+				(n_1_2) edge (v2)
+				(n_1_2) edge (v3)
+				(n_2_2) edge (v3)
+				(n_2_2) edge (v4)
+				(n_3_2) edge (v4);
+			\draw[orange, semithick] (center3_4) circle [x radius=2.8, y radius=1];
+		\end{tikzpicture}		
+		}
+		\caption{Hilfsgraph}
+		\label{fig:fbb_schaltkreis_graph}
+	\end{subfigure}

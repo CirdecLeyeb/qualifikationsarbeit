@@ -1,0 +1,46 @@
+
+		\begin{tikzpicture}[scale=2]
+			\definecolor{first_blue}{rgb}{0.102,0.306,0.58}
+			\definecolor{second_blue}{rgb}{0.247, 0.282, 0.8}
+			\definecolor{first_yel}{rgb}{1, 0.788, 0.055}
+			\definecolor{second_yel}{rgb}{0.929, 0.831, 0.549}
+			\definecolor{third_yel}{rgb}{1, 0.89, 0.592}
+			\node[rectangle, fill=first_blue] (a) at (0,0){};
+			\node[rectangle, fill=first_blue] (b) [below= of a]{};
+			\node[rectangle, fill=second_blue] (c) [right= of a]{};
+			\node[rectangle, fill=first_yel] (d) [below= of c]{};
+			\node[rectangle, fill=second_yel] (e) [right= of c]{};
+			\node[rectangle, fill=third_yel] (f) [below= of e]{};
+			\node[rectangle, fill=third_yel] (g) [right= of e]{};
+			\node[rectangle, fill=second_yel] (h) [below= of g]{};
+			\node[dot, rectangle, rounded corners] (Obj) [above right=2 of a] {$Obj$};
+			\node[dot, rectangle, rounded corners] (Bgd) [below right=2 of b] {$Bgd$};
+			
+			\path[edges]
+				(Obj) edge[bend right=10, ultra thick] (a)
+				(Obj) edge[bend right=70, ultra thick] (b)
+				(Obj) edge[ultra thick] (c)
+				(Obj) edge[bend right=40, very thin] (d)
+				(Obj) edge[very thin] (e)
+				(Obj) edge[bend left=40, very thin] (f);
+			\path[edges]
+				(a) edge[bend right=70, semithick] (Bgd)
+				(b) edge[bend right=10, semithick] (Bgd)
+				(c) edge[semithick, bend left = 10] (Bgd)
+				(d) edge[very thick] (Bgd)
+				(e) edge[very thick, bend right = 10] (Bgd)
+				(f) edge[ultra thick] (Bgd)
+				(h) edge[bend left=10, line width=2] (Bgd)
+				(g) edge[bend left=70, line width=2] (Bgd);
+			\path[shorten <=2pt, shorten >=2pt]
+				(a) edge[ultra thick] (b)
+				(a) edge[very thick] (c)
+				(b) edge[very thin] (d)
+				(c) edge[very thin] (d)
+				(c) edge[very thin] (e)
+				(d) edge[thick] (f)
+				(e) edge[very thick] (f)
+				(e) edge[very thick] (g)
+				(f) edge[very thick] (h)
+				(g) edge[very thick] (h);	
+		\end{tikzpicture}

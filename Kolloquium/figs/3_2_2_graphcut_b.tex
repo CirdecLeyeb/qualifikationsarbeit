@@ -1,0 +1,47 @@
+
+		\begin{tikzpicture}[scale=2]
+			\definecolor{first_blue}{rgb}{0.102,0.306,0.58}
+			\definecolor{second_blue}{rgb}{0.247, 0.282, 0.8}
+			\definecolor{first_yel}{rgb}{1, 0.788, 0.055}
+			\definecolor{second_yel}{rgb}{0.929, 0.831, 0.549}
+			\definecolor{third_yel}{rgb}{1, 0.89, 0.592}
+			\node[rectangle, fill=first_blue] (a) at (0,0){};
+			\node[rectangle, fill=first_blue] (b) [below= of a]{};
+			\node[rectangle, fill=second_blue] (c) [right= of a]{};
+			\node[rectangle, fill=first_yel] (d) [below= of c]{};
+			\node[rectangle, fill=second_yel] (e) [right= of c]{};
+			\node[rectangle, fill=third_yel] (f) [below= of e]{};
+			\node[rectangle, fill=third_yel] (g) [right= of e]{};
+			\node[rectangle, fill=second_yel] (h) [below= of g]{};
+			\node[dot, rectangle, rounded corners] (Obj) [above right=2 of a] {$Obj$};
+			\node[dot, rectangle, rounded corners] (Bgd) [below right=2 of b] {$Bgd$};
+			
+			\path[edges]
+				(Obj) edge[bend right=10] (a)
+				(Obj) edge[bend right=70] (b)
+				(Obj) edge (c)
+				(Obj) edge[bend right=40, red] (d)
+				(Obj) edge[red] (e)
+				(Obj) edge[bend left=40, red] (f);
+			\path[edges]
+				(a) edge[bend right=70, red] (Bgd)
+				(b) edge[bend right=10, red] (Bgd)
+				(c) edge[bend left = 10, red] (Bgd)
+				(d) edge (Bgd)
+				(e) edge[bend right = 10] (Bgd)
+				(f) edge (Bgd)
+				(h) edge[bend left=10] (Bgd)
+				(g) edge[bend left=70] (Bgd);
+			\path[shorten <=2pt, shorten >=2pt]
+				(a) edge (b)
+				(a) edge (c)
+				(b) edge[red] (d)
+				(c) edge[red] (d)
+				(c) edge[red] (e)
+				(d) edge (f)
+				(e) edge (f)
+				(e) edge (g)
+				(f) edge (h)
+				(g) edge (h);
+			\draw[ultra thick, red] (-0.2,-1.5) -- (2,1.2);	
+		\end{tikzpicture}
