@@ -372,8 +372,8 @@ Neben den einzelnen Datenpunkten und den berechneten approximierenden Geraden is
 	\label{fig:data_edge_ratio}
 \end{figure}
 
-Als erstes wird festgestellt, dass die Graph-Kategorien jeweils ziemlich passend durch $|E| \approx a\cdot |V|^b$ beschrieben werden können, siehe Abbildung~\ref{fig:data_edge_ratio}. 
-Da beim Worst-Case-Szenario $|V|$ und $|E|$ quasi beliebig festgelegt werden können, wurde in der Versuchsreihe $|E| \approx |V|^{1.5}$ vorgegeben, was nach mehreren Abrundungsschritte schließlich in $|E| \approx 0.75\cdot |V|^{1.43})$ resultiert.
+Als Erstes wird festgestellt, dass die Graph-Kategorien jeweils ziemlich passend durch $|E| \approx a\cdot |V|^b$ beschrieben werden können, siehe Abbildung~\ref{fig:data_edge_ratio}. 
+Da beim Worst-Case-Szenario $|V|$ und $|E|$ quasi beliebig festgelegt werden können, wurde in der Versuchsreihe $|E| \approx |V|^{1.5}$ vorgegeben, was nach mehreren Abrundungsschritten schließlich in $|E| \approx 0.75\cdot |V|^{1.43})$ resultiert.
 Beim scheduling network steigt die Anzahl Kanten mit $|E| \approx 0.06\cdot |V|^{1.96})$ fast quadratisch an, während in den Graphen für GraphCut und FBB die Entwicklung der Kantenzahl mit $|E| \approx 8.18\cdot |V|^{1.02})$  und $|E| \approx 1.93\cdot |V|^{1.02})$ quasi linear ist.
 
 Die Messungen der Laufzeit in den verschiedenen Anwendungsfällen sind in Abbildung~\ref{fig:time_graphs} dargestellt.
@@ -433,7 +433,7 @@ Da die größeren Schaltkreise in dieser Hinsicht nicht komplexer werden, entwic
 Die erste Überraschung stellen die Laufzeitergebnisse im Worst-Case-Szenario dar.
 Mit $|E| \in \Omega(|V|^{1.5})$ wurde erwartet, dass sich die Laufzeiten für Edmonds-Karp und Dinic in der Ordnung um $\frac{|E|}{|V|} \in \Omega(|V|^{0.5})$ unterscheiden. 
 Stattdessen liegen die Laufzeiten etwa in der gleichen Ordnung und unterscheiden sich lediglich um einen (beachtlichen) konstanten Faktor.
-Die Analyse spezifischerer Daten ergibt, dass anders als in Abschnitt~\ref{sec:worst-case} angenommen, die Anzahl der Phasen in $\Omega(|V|^{0.88})$ liegt statt in $\Omega(|V|)$, siehe Abbildung~\ref{fig:data_worst_case_phases}, wobei dies auch durch eine Verzerrung im Bereich für kleine $|V|$ verursacht werden könnte.
+Die Analyse spezifischerer Daten ergibt, dass anders als im Abschnitt~\ref{sec:worst-case} angenommen, die Anzahl der Phasen in $\Omega(|V|^{0.88})$ liegt statt in $\Omega(|V|)$, siehe Abbildung~\ref{fig:data_worst_case_phases}, wobei dies auch durch eine Verzerrung im Bereich für kleine $|V|$ verursacht werden könnte.
 Es wird daher vermutet, dass die Schätzwerte für die Entwicklung bei diesem Anwendungsfall durch Messwerte auf kleinen Graphen eher nach unten verfälscht werden.
 Das liegt wahrscheinlich daran, dass für die Schätzung der Ordnung der Ergebnisse eine lineare Regression der Werte im Logarithmus vorgenommen wurde, wobei in Kauf genommen wurde, dass die kleineren Werte überproportional gewichtet werden~\cite{Fahrmeir.2009}.
 
@@ -465,22 +465,22 @@ Das liegt wahrscheinlich daran, dass für die Schätzung der Ordnung der Ergebni
 
 Immerhin stimmt die Anzahl der Phasen unter allen drei Algorithmen überein, sowie die Anzahl der Iterationen bei Edmonds-Karp und Dinic, was dem bisherigen Verständnis der Algorithmen entspricht.
 Der einzige Algorithmus, dessen Laufzeit in etwa den Voraussagen entspricht, ist der Dinic-Algorithmus mit $\Omega(|V|^{3.5}) \approx \Omega(|V|^2|E|)$.
-Karzanov läuft deutlich besser als erwartet, unter der Annahme, dass die Anzahl Phasen in $\Omega(|V|^{0.88})$ liegt, müssen die Push-Balance-Durchläufe einen Aufwand darstellen, der etwa in $\Omega(|V|^{1.5})$ liegt.
+Karzanov läuft deutlich besser als erwartet, unter der Annahme, dass die Anzahl der Phasen in $\Omega(|V|^{0.88})$ liegt, müssen die Push-Balance-Durchläufe einen Aufwand darstellen, der etwa in $\Omega(|V|^{1.5})$ liegt.
 Das ist geringer als die Schätzung von $\Omega(|V|^2)$, die von Galil geliefert wurde~\cite{Galil.1981}.
 Daraus folgt, dass entweder die Anzahl der Knoten, in denen eine Balance-Operation nötig ist, oder die jeweils durchgeführten Push-Operationen anders als angenommen nicht in $\Omega(|V|)$ liegen.
 Da die Anzahl der Iterationen bei Dinic und Edmonds-Karp übereinstimmen, folgt, dass die Laufzeitabschätzung der Pfadsuche bei Edmonds-Karp auch überschätzt wurde.
-Eine mögliche Erklärung wäre dafür, dass in Python durch geschickte Nutzung des Arbeitsspeicher, wie z.B. Residualkapazitäten, der Aufwand von Breitensuchen (zumindest im untersuchten, eingeschränkten Ausmaß) zeittechnisch irrelevant im Vergleich zu den Augmentierungen ist.
+Eine mögliche Erklärung wäre dafür, dass in Python durch geschickte Nutzung des Arbeitsspeichers, wie z.B. Residualkapazitäten, der Aufwand von Breitensuchen (zumindest im untersuchten, eingeschränkten Ausmaß) zeittechnisch irrelevant im Vergleich zu den Augmentierungen ist.
 
 Ein wichtiges Resultat der ersten Versuchsreihe ist, dass die Berechnung des maximalen Flusses mithilfe des Algorithmus von Karzanov und Edmonds-Karp trotz genauester Definition des Graphen schneller als erwartet durchgeführt werden kann, wobei sich das Wort "'schneller"' auf die Ordnung in der Entwicklung der Laufzeit bezieht.
 
 
 Im zweiten Anwendungsbeispiel gibt es kaum Ausreißer in den Ergebnissen, aber auch zwischen den Algorithmen entsprechen die Unterschiede nahezu einem konstanten Faktor.
-Dieser Umstand wird damit erklärt, dass bei scheduling networks die gesamte Durchführung ausschließlich in zwei, drei oder vier Phasen abgeschlossen wird, siehe Abbildung~\ref{fig:data_scheduling_network_phases}\footnote{Bei der Anzahl Phasen handelt es sich natürlich um ganze Zahlen, es wurde jedoch ein minimales Rauschen eingeführt um die Verteilung der Datenpunkte erkennen zu können}
-Damit war zwar die Idee von einer eingeschränkten Anzahl Phasen in der Hypothese richtig, jedoch die Vermutung falsch, dass die Anzahl der Phasen in $\Omega(\sqrt{|V|})$ liege.
+Dieser Umstand wird damit erklärt, dass bei scheduling networks die gesamte Durchführung ausschließlich in zwei, drei oder vier Phasen abgeschlossen wird, siehe Abbildung~\ref{fig:data_scheduling_network_phases}\footnote{Bei der Anzahl Phasen handelt es sich natürlich um ganze Zahlen, es wurde jedoch ein minimales Rauschen eingeführt um die Verteilung der Datenpunkte erkennen zu können}.
+Damit war zwar die Idee einer eingeschränkten Anzahl an Phasen in der Hypothese richtig, jedoch die Vermutung falsch, dass die Anzahl der Phasen in $\Omega(\sqrt{|V|})$ liege.
 Das ist damit zu erklären, dass wie in der Hypothese erwähnt, der Graph sehr flach ist, aber darüber hinaus explizit so konzipiert ist, dass ein minimaler Schnitt fast immer bereits durch $\{s\}$ gegeben ist. 
 Im Anwendungskontext bedeutet das nämlich, dass es immer mindestens eine Möglichkeit gibt für alle Veranstaltungen Zeitslots und Hörsäle zu finden.
 
-Bei GraphCut sind die Laufzeitabschätzung nicht so sauber abschätzbar wie bei den ersten beiden Anwendungsfällen. 
+Bei GraphCut ist die Laufzeitentwicklung nicht so klar abschätzbar wie bei den ersten beiden Anwendungsfällen. 
 Die Anzahl der Phasen steigt zwar mit wachsender Knotenzahl, jedoch extrem langsam, und ist stark gestreut, siehe Abbildung~\ref{fig:data_graphcut_phases}.
 Es fällt zudem die extrem hohe Varianz in den Ergebnissen bei Karzanov auf.
 Diese könnte daher rühren, dass hier erstmals nicht nur ganzzahlige Kapazitäten vorliegen und es durch die zahlreichen Push- und Balance-Operationen zu Auslöschungsfehlern kommt.
