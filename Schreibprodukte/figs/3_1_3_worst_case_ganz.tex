@@ -1,95 +1,98 @@
- \documentclass{article}
-
-\usepackage{graphicx}
-
-
-% Mathesymbole und Ähnliches
-\usepackage{amsmath}
-\usepackage{mathtools}
-\usepackage{amssymb}
-\usepackage{microtype}
-\usepackage{stmaryrd}
-\usepackage{amsthm}		%theorem-umgebungen etc
-
-
-% Blindtext, Grafiken und PDFs einfügen
-\usepackage{graphicx}
-\usepackage{pdfpages}
-\usepackage{blindtext}
-\numberwithin{figure}{section}
-\usepackage{subcaption}
-
-% Abbildungen von Graphen
-\usepackage{tikz}
-\usetikzlibrary{arrows,calc,arrows.meta} 
-\tikzset{dot/.style={circle, draw=black, fill=white}}
-\tikzset{point/.style={circle, fill=black, scale=0.5}}
-\tikzstyle{edges} = [thick, draw=black, -Stealth, shorten <=1pt, shorten >=1pt]
-\newcommand{\fandc}[2]{
-	${\color{green} #1}/{\color{red} #2}$
+\newcommand{\HEINHEIT}[5]{	
+	\coordinate (h_center) at ({#1}) {};
+	\begin{scope}[rotate={#5}]
+		\path (h_center) -- +(40:0.6) coordinate (rect_dw_left) -- +(220:0.6) coordinate (rect_up_rigt) {};
+		\path (h_center) -- +(150:0.6) coordinate (line_up_left) 
+						-- +(-150:0.6) coordinate (line_dw_left)  
+						-- +(30:0.6) coordinate (line_up_rigt)  
+						-- +(-30:0.6) coordinate (line_dw_rigt) {};
+	\end{scope}
+		\draw[rotate={#5}] (rect_dw_left) rectangle node[anchor=center, rotate={#5}]  {#2} (rect_up_rigt);
+	\path
+		({#3}) edge[edges, -] (line_up_left)
+		({#3}) edge[edges, -] (line_dw_left)
+		(line_up_rigt) edge[edges] ({#4})
+		(line_dw_rigt) edge[edges] ({#4});
 }
 
-% Reelle, Natürliche, Ganze, Rationale Zahlen
-\newcommand{\ex}{\text{ex}}
-\newcommand{\R}{\ensuremath{\mathbb{R}}}
-\newcommand{\N}{\ensuremath{\mathbb{N}}}
-\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
-\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
-\newcommand{\impl}{\ensuremath{\Rightarrow}}
-\renewcommand{\l}{\ensuremath{\ell}}
-\newcommand{\reduct}[1]{{#1}_f^{\text{(red)}}}
-\newcommand{\level}[1]{{#1}_f^{\text{(lev)}}}
-\newcommand{\old}[1]{{{#1}_{\text{old}}}}
-\newcommand{\new}[1]{{{#1}_{\text{new}}}}
-\newcommand*\intd{\mathop{}\!\mathrm{d}}
-
-
-
-\begin{document}
-\begin{figure}
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}
-	\node [dot] (q_strich) at (0,0) {$q'$};
-	\node [dot] (p) at (0,4) {$p$};
-	\node [dot] (q) at (6,0) {$q$};
-	\node [dot] (p_strich) at (6,4) {$p'$};
-	\node [point] (1) at (2,1){};	
-	\node [point] (2) at (2,1.5){};	
-	\node [point] (3) at (2,2){};	
-	\node [point] (4) at (2,2.5){};
-	\node [point] (5) at (2,3){};	
-	\node [point] (_1) at (4,1){};	
-	\node [point] (_2) at (4,1.5){};	
-	\node [point] (_3) at (4,2){};	
-	\node [point] (_4) at (4,2.5){};
-	\node [point] (_5) at (4,3){};	
-	\foreach \v in {1,2,3,4,5}{
-       \path[edges] (p) edge (\v);
-  	}	
-	\foreach \v in {_1,_2,_3,_4,_5}{
-       \path[edges] (\v) edge (q);
-  	}
-  	\path [edges, red]
-  		(1) edge (_1)
-  		(1) edge (_2)
-  		(2) edge (_1)
-  		(2) edge (_4)
-  		(3) edge (_2)
-  		(3) edge (_5)
-  		(4) edge (_3)
-  		(4) edge (_5)
-  		(5) edge (_3)
-  		(5) edge (_4);
-  		
 	
+	\node [dot] (s) at (0,0) {$s$};	
+	\path (s) -- +(50:1.1) coordinate (center_1) 
+			  -- +(50:2.2)  node[point] (v1) {};
+	\HEINHEIT{center_1}{{$H(1)$}}{s}{v1}{50}
+	\path (v1) -- +(20:1.1) coordinate (center_2) 
+			   -- +(20:2.2)  node[point] (v2) {};
+	\HEINHEIT{center_2}{{$H(2)$}}{v1}{v2}{20}
+	\path (v2) -- +(0.5,0) node (dots) {$\dots$} 
+			   -- +(1,0) node[point] (v3) {} ;
+	\path (v3) -- +(-15:1) coordinate (center_3) 
+			   -- +(-15:2.2)  node[dot] (p) {$p$};
+	\HEINHEIT{center_3}{{$H(\l)$}}{v3}{p}{-15}
+	
+	\path (s) -- +(-50:1.1) coordinate (center_1) 
+			  -- +(-50:2.2)  node[point] (v1) {};
+	\HEINHEIT{center_1}{{$H(1)$}}{s}{v1}{-50}
+	\path (v1) -- +(-20:1.1) coordinate (center_2) 
+			   -- +(-20:2.2)  node[point] (v2) {};
+	\HEINHEIT{center_2}{{$H(2)$}}{v1}{v2}{-20}
+	\path (v2) -- +(0.5,0) node (dots) {$\dots$} 
+			   -- +(1,0) node[point] (v3) {} ;
+	\path (v3) -- +(15:1) coordinate (center_3) 
+			   -- +(15:2.2)  node[dot,text height=4pt] (q_strich) {\small{$q'$}};
+	\HEINHEIT{center_3}{{$H(\l)$}}{v3}{q_strich}{15}
 
+
+	%\node [dot] (p) at (4.5,1.85) {$p$};
+	\node [point] (1) [below right=1 of p] {};	
+	\node [point] (2) [below=0.2 of 1]{};	
+	\node 		  (3) [below=0.2 of 2]{$\vdots$};
+	\node [point] (5) [below=0.2 of 3]{};	
+	\node [point] (_1) [right=1.5 of 1]{};	
+	\node 		 (_3) [below=0.2 of _1]{$\vdots$};	
+	\node [point] (_2) [below=0.2 of _3]{};
+	\node [point] (_5) [below=0.2 of _2]{};
+	%\node [dot,text height=4pt] (q_strich) [below left=1 of 5] {\small{$q'$}};
+	\node [dot] (q)  [below right=1 of _5] {$q$};
+	\node [dot,text height=4pt] (p_strich)  [above right=1 of _1] {\small{$p'$}};
+	\foreach \v in {1,2,5}{
+       \path[edges] (p) edge (\v);
+       \path[edges] (_\v) edge (q);
+  	}
+	\coordinate[right=0.25 of 1] (start_zig) {};
+	\coordinate[right=0.25 of 5] (start_lowzig) {};
+  	\draw (start_zig) -- ++(1,-0.15) -- ++(-1,-0.15) -- ++(1,-0.15);
+	\path (3) -- node {$\vdots$} (_3);
+  	\draw (start_lowzig) -- ++(1,0.15) -- ++(-1,0.15) -- ++(1,0.15);
+  					  
 	\path[edges] (p) edge node foreach \p in {0.25,0.5,0.75} [point, pos=\p] {} (p_strich);
 	\path[edges] (q_strich) edge node foreach \p in {0.25,0.5,0.75} [point, pos=\p] {} (q);
+	
+	
+	\path (p_strich) -- +(15:1.2) coordinate (center_3) 
+			   -- +(15:2.2) coordinate (v3);
+	\HEINHEIT{center_3}{{$H(\l)$}}{p_strich}{v3}{15}
+	\path (v3) -- +(0.5,0) node (dots) {$\dots$} 
+			   -- +(1,0) node[point] (v2) {} ;
+	\path (v2) -- +(-20:1.1) coordinate (center_2) 
+			   -- +(-20:2.2)  node[point] (v1) {};
+	\HEINHEIT{center_2}{{$H(2)$}}{v2}{v1}{-20}
+	\path (v1) -- +(-50:1) coordinate (center_1) 
+			  -- +(-50:2.2)  node[dot] (t) {$t$};
+	\HEINHEIT{center_1}{{$H(1)$}}{v1}{t}{-50}
+	
+	\path (q) -- +(-15:1.2) coordinate (center_3) 
+			   -- +(-15:2.2) coordinate (v3);
+	\HEINHEIT{center_3}{{$H(\l)$}}{q}{v3}{-15}
+	\path (v3) -- +(0.5,0) node (dots) {$\dots$} 
+			   -- +(1,0) node[point] (v2) {} ;
+	\path (v2) -- +(20:1) coordinate (center_2) 
+			   -- +(20:2.2)  node[point] (v1) {};
+	\HEINHEIT{center_2}{{$H(2)$}}{v2}{v1}{20}
+	\path (v1) -- +(50:1.1) coordinate (center_1);
+	\HEINHEIT{center_1}{{$H(1)$}}{v1}{t}{50}
+	
 
-	\node (blub) at (3,3.3) {\color{red}$c = 1$};
-	\node (blub) at (3,-.5) {$c = (\l + 1) \cdot m \cdot n$};
-
-\end{tikzpicture}	
-
-
-\end{figure}
-\end{document}
+\end{tikzpicture}
+}

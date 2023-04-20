@@ -1,0 +1,52 @@
+\resizebox{0.7\textwidth}{!}{%
+\begin{tikzpicture}
+	
+	\node [dot] (s) at (0,0) {$s$};
+	\node [dot] (t) at (12,0) {$t$};	
+	\node [dot, shape=rectangle, rounded corners] (m_2) [below right=0.25 and 1 of s] {$m_2$};	
+	\node [dot, shape=rectangle, rounded corners] (m_1) [above=1.5 of m_2] {$m_1$};
+	\node 		(m_dots) [below=-0.2 of m_2] {$\vdots$};	
+	\path[edges]
+		(s) edge (m_1)
+		(s) edge (m_2);
+	\node [dot, shape=rectangle, rounded corners] (m_1_w_2) [right=1.5 of m_1] {$m_1|w_2$};
+	\node [dot, shape=rectangle, rounded corners] (m_1_w_1) [above=0.15 of m_1_w_2] {$m_1|w_1$};
+	\node 		(m_w_dots) [below=-0.2 of m_1_w_2] {$\vdots$};
+	\path[edges]
+		(m_1) edge (m_1_w_1)
+		(m_1) edge (m_1_w_2);
+	\node [dot, rectangle, rounded corners] (m_2_w_2) [right=1.5 of m_2] {$m_2|w_2$};
+	\node [dot, shape=rectangle, rounded corners] (m_2_w_1) [above=0.15 of m_2_w_2] {$m_2|w_1$};
+	\node 		(m_w_dots) [below=-0.2 of m_2_w_2] {$\vdots$};
+	\path[edges]
+		(m_2) edge (m_2_w_1)
+		(m_2) edge (m_2_w_2);
+	\node [dot, rectangle, rounded corners] (w_z_h_2) [right=2.5 of m_1_w_1] {$w_1|z_2|h_1$};
+	\node [dot, rectangle, rounded corners] (w_z_h_1) [above=0.15 of w_z_h_2] {$w_1|z_1|h_1$};
+	\node 		(w_z_h_dots) [below=-0.2 of w_z_h_2] {$\vdots$};
+	\node [dot, rectangle, rounded corners] (w_z_h_3) [below=0.05 of w_z_h_dots] {$w_1|z_1|h_2$};
+	\node 		(w_z_h_dots) [below=-0.2 of w_z_h_3] {$\vdots$};
+	\path[edges]
+		(m_1_w_1) edge (w_z_h_3)
+		(m_2_w_1) edge (w_z_h_1)
+		(m_2_w_1) edge (w_z_h_2)
+		(m_2_w_1) edge (w_z_h_3)
+		(w_z_h_1) edge (t)
+		(w_z_h_2) edge (t)
+		(w_z_h_3) edge (t);	
+	\node [dot, rectangle, rounded corners] (w_z_h_1) [below=0.05 of w_z_h_dots] {$w_2|z_1|h_1$};
+	\node [dot, rectangle, rounded corners] (w_z_h_2) [below=0.15 of w_z_h_1] {$w_2|z_2|h_1$};
+	\node 		(w_z_h_dots) [below=-0.2 of w_z_h_2] {$\vdots$};
+	\node [dot, rectangle, rounded corners] (w_z_h_3) [below=0.05 of w_z_h_dots] {$w_2|z_1|h_2$};
+	\node 		(w_z_h_dots) [below=-0.2 of w_z_h_3] {$\vdots$};
+	\path[edges]
+		(m_1_w_2) edge (w_z_h_3)
+		(m_2_w_2) edge (w_z_h_1)
+		(m_2_w_2) edge (w_z_h_2)
+		(m_2_w_2) edge (w_z_h_3)
+		(w_z_h_1) edge (t)
+		(w_z_h_2) edge (t)
+		(w_z_h_3) edge (t);	
+
+\end{tikzpicture}
+}

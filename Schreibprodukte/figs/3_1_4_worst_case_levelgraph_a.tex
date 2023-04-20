@@ -1,0 +1,136 @@
+\newcommand{\highlight}[1]{{\setlength\fboxsep{1pt}\colorbox{white}{#1}}}
+
+\newcommand{\HEINHEITFULL}[5]{	
+	\coordinate (h_center) at ({#1}) {};
+	\begin{scope}[rotate={#5}]
+		\path (h_center) -- +(40:0.5) coordinate (rect_dw_left) -- +(220:0.5) coordinate (rect_up_rigt) {};
+		\path (h_center) -- +(155:0.45) coordinate (line_up_left) 
+						-- +(-155:0.45) coordinate (line_dw_left)  
+						-- +(25:0.45) coordinate (line_up_rigt)  
+						-- +(-25:0.45) coordinate (line_dw_rigt) {};
+	\end{scope}
+		\draw[rotate={#5}, red] (rect_dw_left) rectangle node[anchor=center, rotate={#5}] {\footnotesize{#2}} (rect_up_rigt);
+	\path
+		({#3}) edge[edges, -] (line_up_left)
+		(line_up_rigt) edge[edges] ({#4});
+}
+
+\newcommand{\HEINHEITNOTFULL}[6][40:0.5]{	
+	\coordinate (h_center) at ({#2}) {};
+	\begin{scope}[rotate={#6}]
+		\path (h_center) -- +(#1) coordinate (rect_dw_left) -- +($(0:0)-(#1)$) coordinate (rect_up_rigt) {};
+		\path (h_center) -- +(155:0.45) coordinate (line_up_left) 
+						-- +(-155:0.45) coordinate (line_dw_left)  
+						-- +(25:0.45) coordinate (line_up_rigt)  
+						-- +(-25:0.45) coordinate (line_dw_rigt) {};
+	\end{scope}
+	\path
+		({#4}) edge[edges, -] (line_up_left)
+		({#4}) edge[edges, -] (line_dw_left)
+		(line_dw_rigt) edge[edges] ({#5});
+	\draw[rotate={#6}, blue] (rect_dw_left) rectangle node[anchor=center, rotate={#6}] {\footnotesize{\highlight{#3}}} (rect_up_rigt);
+}
+
+
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+	
+	\node [dot] (s) at (0,0) {$s$};	
+	\path (s) -- +(40:0.9) coordinate (center_1) 
+			  -- +(40:1.8)  node[point] (v1) {};
+	\HEINHEITFULL{center_1}{{$H(1)$}}{s}{v1}{40}
+	\path (v1) -- +(20:0.5) node (dots) {$\dots$} 
+			   -- +(20:1) node[point] (vj) {} ;
+	\path (vj) -- +(0.9,0) coordinate (center_1) 
+			  -- +(1.8,0)  node[point] (vjp1) {};
+	\HEINHEITFULL{center_1}{{$H(j)$}}{vj}{vjp1}{0}
+	\path (vjp1) -- +(1,0) coordinate (center_1) 
+			  -- +(2.2,0)  node[point] (vjp2) {};
+	\HEINHEITNOTFULL[25:0.7]{center_1}{{$H(j+1)$}}{vjp1}{vjp2}{0}
+	\path (vjp2) -- +(-20:0.5) node (dots) {$\dots$} 
+			   -- +(-20:1) node[point] (vl) {} ;
+	\path (vl) -- +(0.7,0) coordinate (center_1) 
+			  -- +(1.8,0)  node [dot] (p) {$p$};
+	\HEINHEITNOTFULL{center_1}{{$H(\l)$}}{vl}{p}{0}
+	
+	\path (s) -- +(-40:0.9) coordinate (center_1) 
+			  -- +(-40:1.8)  node[point] (v1) {};
+	\HEINHEITFULL{center_1}{{$H(1)$}}{s}{v1}{-40}
+	\path (v1) -- +(-20:0.5) node (dots) {$\dots$} 
+			   -- +(-20:1) node[point] (vj) {} ;
+	\path (vj) -- +(0.9,0) coordinate (center_1) 
+			  -- +(1.8,0)  node[point] (vjp1) {};
+	\HEINHEITFULL{center_1}{{$H(j)$}}{vj}{vjp1}{0}
+	\path (vjp1) -- +(1,0) coordinate (center_1) 
+			  -- +(2.2,0)  node[point] (vjp2) {};
+	\HEINHEITNOTFULL[25:0.7]{center_1}{{$H(j+1)$}}{vjp1}{vjp2}{0}
+	\path (vjp2) -- +(20:0.5) node (dots) {$\dots$} 
+			   -- +(20:1) node[point] (vl) {} ;
+	\path (vl) -- +(0.7,0) coordinate (center_1) 
+			  -- +(1.8,0)  node[dot,text height=4pt] (q_strich) {\small{$q'$}};
+	\HEINHEITNOTFULL{center_1}{{$H(\l)$}}{vl}{q_strich}{0}
+
+
+	%\node [dot] (p) at (4.5,1.85) {$p$};
+	\node [point] (1) [above right=0.8 of p] {};	
+	\node [point] (2) [below=0.2 of 1]{};	
+	\node 		  (3) [below=0.2 of 2]{$\vdots$};
+	\node [point] (5) [below=0.2 of 3]{};	
+	\node [point] (_1) [right=.6 of 1]{};	
+	\node 		 (_3) [below=0.2 of _1]{$\vdots$};	
+	\node [point] (_2) [below=0.2 of _3]{};
+	\node [point] (_5) [below=0.2 of _2]{};
+	%\node [dot,text height=4pt] (q_strich) [below left=1 of 5] {\small{$q'$}};
+	\node [dot] (q)  [above right=0.8 of _5] {$q$};
+	\foreach \v in {1,2,5}{
+       \path[edges] (p) edge (\v);
+       \path[edges] (_\v) edge (q);
+  	}
+	\coordinate[right=0.05 of 1] (start_zig) {};
+	\coordinate[right=0.05 of 5] (start_lowzig) {};
+  	\draw (start_zig) -- ++(0.4,-0.15) -- ++(-0.4,-0.15) -- ++(0.4,-0.15);
+	\path (3) -- node {$\vdots$} (_3);
+  	\draw (start_lowzig) -- ++(0.4,0.15) -- ++(-0.4,0.15) -- ++(0.4,0.15);
+  	
+	\path[edges] (p) -- +(1,2) node[point] (vor_p) {} -- +(3.5,2) node [dot,text height=4pt] (p_strich) {\small{$p'$}};
+	\path[edges] (vor_p) edge node foreach \p in {0.33,0.67} [point, pos=\p] {} (p_strich);
+	\path[edges] (q_strich) -- node foreach \p in {0.33,0.67} [point, pos=\p] {} +(2.5,0)  node[point] (eol) {};
+	
+	
+	
+	\path (q) -- +(0:0.9) coordinate (center_1) 
+			  -- +(0:1.8)  node[point] (vl) {};
+	\HEINHEITNOTFULL{center_1}{{$H(\l)$}}{q}{vl}{0}
+	\path (vl) -- +(0:0.5) node (dots) {$\dots$} 
+			   -- +(0:1) node[point] (vjp2) {};
+	\path (vjp2) -- +(1,0) coordinate (center_1) 
+			  -- +(2.2,0)  node[point] (vjp1) {};
+	\HEINHEITNOTFULL[25:0.7]{center_1}{{$H(j+1)$}}{vjp2}{vjp1}{0}
+	\path (vjp1) -- +(0.9,0) coordinate (center_1) 
+			  -- +(1.8,0)  node[point] (vj) {};
+	\HEINHEITFULL{center_1}{{$H(j)$}}{vjp1}{vj}{0}
+	\path (vj) -- +(0:0.5) node (dots) {$\dots$} 
+			   -- +(0:1) node[point] (v1) {};
+	\path (v1) -- +(0:0.7) coordinate (center_1) 
+			  -- +(0:1.8)  node[dot] (t) {$t$};
+	\HEINHEITFULL{center_1}{{$H(1)$}}{v1}{t}{0}
+	
+	\path (p_strich) -- +(0:0.9) coordinate (center_1) 
+			  -- +(0:1.8)  node[point] (vl) {};
+	\HEINHEITNOTFULL{center_1}{{$H(\l)$}}{p_strich}{vl}{0}
+	\path (vl) -- +(0:0.5) node (dots) {$\dots$} 
+			   -- +(0:1) node[point] (vjp2) {};
+	\path (vjp2) -- +(1,0) coordinate (center_1) 
+			  -- +(2.2,0)  node[point] (vjp1) {};
+	\HEINHEITNOTFULL[25:0.7]{center_1}{{$H(j+1)$}}{vjp2}{vjp1}{0}
+	\path (vjp1) -- +(0.9,0) coordinate (center_1) 
+			  -- +(1.8,0)  node[point] (vj) {};
+	\HEINHEITFULL{center_1}{{$H(j)$}}{vjp1}{vj}{0}
+	\path (vj) -- +(0:0.5) node (dots) {$\dots$} 
+			   -- +(0:1) node[point] (v1) {};
+	\path (v1) -- +(0:0.9) coordinate (center_1) 
+			  -- +(0:1.8)  node[point] (last) {};
+	\HEINHEITFULL{center_1}{{$H(1)$}}{v1}{last}{0}
+
+\end{tikzpicture}
+}
