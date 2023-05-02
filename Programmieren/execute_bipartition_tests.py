@@ -30,11 +30,11 @@ def processing_fbb_comparison(alg_names,
                node_count = [100, 125, 150], 
                num_of_tries = 10,
                specifics = None):
-    graph_type = "graph_from_circuit"
+    graph_type = "fbb"
     data = {"alg_names":alg_names, "node_count":node_count, "graph_type":graph_type,
             "num_of_tries":num_of_tries, "specific_graphs":specifics}
-    if not os.path.exists("data\\results\\%s"%graph_type):
-        os.makedirs("data\\results\\%s"%graph_type)
+    if not os.path.exists("results\\%s"%graph_type):
+        os.makedirs("results\\%s"%graph_type)
     for out in comp.yield_comparison_fbb(alg_names, node_count, num_of_tries, specifics):
         if out[0]:
             alg_name, V, E, operations_count = out[1:]
@@ -55,7 +55,7 @@ all_circuits = [s for s in os.listdir(folder) if s.endswith(".bench")]
 lower, upper = 1600, 5000
 not_all_circuits = [s for s in all_circuits if lower < int(s.split(".")[0][1:]) and int(s.split(".")[0][1:]) < upper]
 rd.shuffle(not_all_circuits)
-processing_fbb_comparison(alg_names = ["Edmonds_Karp", "dinic"],#, "preflow_push"], 
+processing_fbb_comparison(alg_names = ["edmonds_karp", "dinic"],#, "karzanov"], 
                node_count = None,
                num_of_tries = 1,
                specifics = not_all_circuits)

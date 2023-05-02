@@ -16,7 +16,7 @@ def cls():
 
 def yield_comparison(alg_names, 
                node_count = [100, 125, 150], 
-               graph_type = "complicated_scheduling_network",
+               graph_type = "scheduling_network",
                num_of_tries = 10,
                specific_graphs = None):
     
@@ -63,7 +63,7 @@ def yield_comparison_fbb(alg_names,
                num_of_tries = 10,
                specifics = None):
     list_of_comb = [(getattr(impl, alg), getattr(count, alg), alg) for alg in alg_names]
-    graph_type = "graph_from_circuit"
+    graph_type = "fbb"
     
     if specifics:
         d = fbb.get_dict_with_sizes()
@@ -120,18 +120,18 @@ def yield_comparison_fbb(alg_names,
 
 def processing_comparison(alg_names, 
                node_count = [100, 125, 150], 
-               graph_type = "complicated_scheduling_network",
+               graph_type = "scheduling_network",
                num_of_tries = 10,
                specific_graphs = None):
     data = {"alg_names":alg_names, "node_count":node_count, "graph_type":graph_type,
             "num_of_tries":num_of_tries, "specific_graphs":specific_graphs}
-    if not os.path.exists("data\\results\\%s"%graph_type):
-        os.makedirs("data\\results\\%s"%graph_type)
+    if not os.path.exists("results\\%s"%graph_type):
+        os.makedirs("results\\%s"%graph_type)
     for out in yield_comparison(alg_names, node_count, graph_type, num_of_tries, specific_graphs):
         if out[0]:
             alg_name, V, E, operations_count = out[1:]
             for keyw in operations_count:
-                with open("data\\results\\%s\\%s_%s.txt"%(graph_type, alg_name, keyw), "a") as file:
+                with open("results\\%s\\%s_%s.txt"%(graph_type, alg_name, keyw), "a") as file:
                     file.write(f'{V}, {E}, {operations_count[keyw]}, {time.time()}, True\n')
         else:
             update_progress(data, out[1], **out[2])
@@ -140,16 +140,16 @@ def processing_fbb_comparison(alg_names,
                node_count = [100, 125, 150], 
                num_of_tries = 10,
                specifics = None):
-    graph_type = "graph_from_circuit"
+    graph_type = "fbb"
     data = {"alg_names":alg_names, "node_count":node_count, "graph_type":graph_type,
             "num_of_tries":num_of_tries, "specific_graphs":specifics}
-    if not os.path.exists("data\\results\\%s"%graph_type):
-        os.makedirs("data\\results\\%s"%graph_type)
+    if not os.path.exists("results\\%s"%graph_type):
+        os.makedirs("results\\%s"%graph_type)
     for out in yield_comparison_fbb(alg_names, node_count, num_of_tries, specifics):
         if out[0]:
             alg_name, V, E, operations_count = out[1:]
             for keyw in operations_count:
-                with open("data\\results\\%s\\%s_%s.txt"%(graph_type, alg_name, keyw), "a") as file:
+                with open("results\\%s\\%s_%s.txt"%(graph_type, alg_name, keyw), "a") as file:
                     file.write(f"{V}, {E}, {operations_count[keyw]}, {time.time()}, True\n")
         else:
             update_progress(data, out[1], **out[2])
@@ -238,9 +238,9 @@ def partial_block(part, empty_spaces):
     
 if __name__ == "__main__":
     # Standard-Arguments
-    alg_names = ["Edmonds_Karp", "dinic", "preflow_push"]
+    alg_names = ["edmonds_karp", "dinic", "karzanov"]
     node_count = range(500,1000,100)
-    graph_type = "complicated_scheduling_network"
+    graph_type = "scheduling_network"
     num_of_tries = 3
     lower, upper = np.inf, 0
     
@@ -252,7 +252,7 @@ if __name__ == "__main__":
         if keyword == "-type":
             try:
                 value = int(value)
-                graph_type = ["complicated_scheduling_network", "graph_from_image", "graph_from_circuit"][eval(value)]
+                graph_type = ["scheduling_network", "graphcut", "fbb"][eval(value)]
             except:
                 value = sys.argv[2*i + 2]
                 graph_type = value
@@ -265,7 +265,7 @@ if __name__ == "__main__":
             node_count = eval(value)
         elif keyword == "-bounds":
             lower, upper = eval(value)
-    if graph_type != "graph_from_circuit":
+    if graph_type != "fbb":
         processing_comparison(alg_names = alg_names, 
                    node_count = node_count,
                    graph_type = graph_type,
